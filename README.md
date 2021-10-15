@@ -1,0 +1,2 @@
+# Blanco Wordpress Theme
+
