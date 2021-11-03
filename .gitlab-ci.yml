@@ -1,5 +1,6 @@
 image: ubuntu:18.04
-before_script:
+before_script:  
+  - apt-get clean
   - apt-get update -qy
   - apt-get install -y lftp=4.8.1-1ubuntu0.1 --allow-downgrades
 
