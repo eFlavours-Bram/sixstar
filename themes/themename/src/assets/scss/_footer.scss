@@ -1,0 +1,88 @@
+.footer {
+  background-color: $black;
+  color: white;
+  p,
+  a,
+  span {
+    line-height: 1.5;
+  }
+  a {
+    color: white;
+  }
+  .mail,
+  .tel {
+    display: block;
+  }
+  &-top {
+    padding: 50px 0;
+    border-top: 1px solid $white;
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 0 10%;
+    }
+    .column {
+      margin-top: 25px;
+      span {
+        display: block;
+      }
+    }
+    h3 {
+      margin-bottom: 1.2em;
+    }
+    @media screen and(min-width:$break-tablet) {
+      .wrap {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 0;
+      }
+      .column {
+        margin-top: 0;
+      }
+    }
+  }
+  &-bottom {
+    padding: 10px 0;
+    border-top: 1px solid $white;
+    font-weight: 200;
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .backto {
+      font-weight: 500;
+    }
+    .right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    &-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    @media screen and(min-width:$break-tablet) {
+      .wrap {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .right {
+        flex-direction: row;
+        align-items: center;
+      }
+      &-menu {
+        flex-direction: row;
+        align-items: center;
+        li {
+          margin-left: 30px;
+        }
+      }
+    }
+  }
+}

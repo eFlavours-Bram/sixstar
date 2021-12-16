@@ -1,0 +1,179 @@
+.product {
+  margin-top: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  & > * {
+    width: 100%;
+  }
+  .product-name {
+    font-family: 'Fixture-Medium';
+    font-weight: 500;
+  }
+  @media screen and(min-width:$break-tablet) {
+    flex-direction: row;
+  }
+  //product foto
+  &-fotos {
+    .current-img-cont {
+      border: 1px solid #e0e0e0;
+      padding: 20px;
+      width: 100%;
+      min-height: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+      .img-cont {
+        display: block;
+        width: 60%;
+        img {
+          display: block;
+          width: 100%;
+          object-fit: contain;
+        }
+      }
+    }
+    .loop-img-cont {
+      display: flex;
+      margin: 5px -5px;
+      .loop-img {
+        border: 1px solid #e0e0e0;
+        width: 100%;
+        margin: 5px;
+        padding: 5px;
+        img {
+          width: 100%;
+          min-height: 100px;
+          object-fit: contain;
+        }
+      }
+    }
+    @media screen and (min-width: $break-tablet) {
+      .current-img-cont {
+        min-height: 550px;
+        margin-top: 0;
+      }
+      .loop-img-cont {
+        margin: 15px -15px;
+        .loop-img {
+          margin: 15px;
+          padding: 15px;
+          img {
+            min-height: 160px;
+          }
+        }
+      }
+    }
+  }
+  // product detail
+  &-detail {
+    padding-left: 0px;
+    //to be able to place the 'zoekwoorden at the bottom',i have set it to grid
+    display: grid;
+    grid-template-rows: repeat(5, auto) 1fr;
+    justify-content: start;
+    //
+    .product-name {
+      display: none;
+    }
+    .product-category {
+      display: none;
+    }
+    .prijs {
+      font-family: 'Fixture-SemiBold';
+      font-weight: 600;
+      font-size: 3rem;
+    }
+    @media screen and (min-width: $break-tablet) {
+      padding-left: 50px;
+      .product-name {
+        display: block;
+      }
+      .product-category {
+        display: block;
+      }
+      .add-btn {
+        margin: 60px 0;
+      }
+    }
+  }
+  //size selection at product detail
+  &-select {
+    display: flex;
+    form label {
+      display: block;
+    }
+    form,
+    .available {
+      width: 100%;
+    }
+    .check {
+      font-family: 'Fixture-Medium';
+      font-weight: 500;
+      font-size: 2.2rem;
+    }
+  }
+}
+.product-detail-header {
+  text-transform: uppercase;
+  font-family: 'Fixture-Medium';
+  font-weight: 500;
+  font-size: 2rem;
+}
+.zoekwoorden {
+  align-self: end;
+  margin-bottom: 25px;
+  margin-top: 25px;
+  a {
+    display: inline-block;
+    border: 1px solid #e0e0e0;
+    border-radius: 7px;
+    padding: 0em 0.5em 0.2em 0.5em;
+    margin: 5px;
+  }
+}
+
+//product info section
+.product-info {
+  display: flex;
+  flex-direction: column;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  .left,
+  .right {
+    width: 100%;
+  }
+  ul {
+    margin-top: 20px;
+    padding: 0 21px;
+    li {
+      list-style: circle;
+    }
+  }
+  .shipping {
+    margin-top: 20px;
+    p span {
+      text-transform: uppercase;
+      display: inline-block;
+      margin-right: 5px;
+    }
+  }
+  .right {
+    @media screen and (min-width: $break-tablet) {
+      padding-left: 50px;
+    }
+  }
+  @media screen and (min-width: $break-tablet) {
+    flex-direction: row;
+    margin-top: 70px;
+    margin-bottom: 70px;
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+}
