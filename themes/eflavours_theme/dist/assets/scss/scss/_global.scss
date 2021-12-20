@@ -1,0 +1,198 @@
+*,
+*::before,
+*::after {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+*:focus {
+  outline: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 50%; // text is small
+  @media screen and (min-width: $break-phone) {
+    font-size: 62.5%; // 1rem = 10pixels
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: $primary-font;
+  font-weight: $regular;
+  color: $primary-color;
+  // line-height: ;
+  font-size: 1.6rem;
+  margin: 0;
+  padding: 0;
+
+  a {
+    font-family: $primary-font;
+    color: $primary-color;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: $bold;
+  }
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0;
+    a {
+      display: inline-block;
+      width: 100%;
+      color: $primary-color;
+    }
+  }
+}
+// ---------- TYPO -----------
+
+h1 {
+  font-size: 3rem;
+  line-height: 4rem;
+  font-family: $poppins;
+  font-weight: $bold;
+}
+h2 {
+  font-size: 2.9rem;
+  line-height: 3.4rem;
+  font-weight: $bold;
+  margin-bottom: 1.8rem;
+}
+h3 {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: $regular;
+}
+@media screen and (min-width: $break-phone) {
+  h1 {
+    font-size: 5.4rem;
+    line-height: 7.4rem;
+  }
+}
+
+.btn, .button {
+  font-size: 1.4rem;
+  padding: 1em 3em;
+  border-radius: 5px;
+  text-transform: uppercase;
+  font-family: $poppins;
+  border: none;
+  height: 48px;
+  color: $white;
+  background-color: $red;
+  transition: $transition;
+  &:hover {
+    background-color: $black;
+  }
+}
+.link {
+  color: $red;
+  font-size: 1.6rem;
+  text-decoration: underline;
+  text-decoration-color: $red;
+  transition: $transition;
+
+  &:hover {
+  }
+}
+.red {
+  color: $red;
+  font-size: 2rem;
+  font-weight: $bold;
+  margin-bottom: 1.8rem;
+}
+p.small {
+  font-size: 1.3rem;
+  opacity: 50%;
+  font-weight: $bold;
+}
+p.title,
+span.title {
+  font-size: 2.6rem;
+  font-weight: $bold;
+  margin-bottom: 0.8rem;
+}
+p.prijs {
+  font-size: 1.3rem;
+  font-weight: $bold;
+  margin-bottom: 0.8rem;
+}
+p.bigger {
+  font-size: 1.8rem;
+  margin-bottom: 1em;
+}
+span.oud {
+  opacity: 50%;
+  text-decoration: line-through;
+}
+
+// colors ============================
+
+.bg-offwhite {
+  background-color: $offwhite;
+}
+
+// =========================
+.wrap {
+  width: 90%;
+  margin-right: auto;
+  margin-left: auto;
+  max-width: 1280px;
+  @media screen and (min-width: $break-phone) {
+    width: 90%;
+  }
+}
+
+.social {
+  a {
+    display: inline-block;
+    width: unset;
+    padding-left: 10px;
+  }
+}
+
+.hide-mobile {
+  @media screen and (max-width: $break-phone) {
+    display: none !important;
+  }
+}
+.hide-after-tablet {
+  @media screen and (min-width: $break-tablet) {
+    display: none !important;
+  }
+}
+.hide-tot-tablet {
+  @media screen and (max-width: $break-tablet) {
+    display: none !important;
+  }
+}
+.hide-desktop {
+  @media screen and (min-width: $break-phone) {
+    display: none !important;
+  }
+}
+
+.woocommerce-breadcrumb{
+  display: none;
+}
+.woocommerce-loop-category__title{
+  text-align: center;
+}
+
+.count{
+  display: none;
+}
+
+.term-description{
+  padding: 2rem 0;
+  line-height: 24px;
+}

@@ -1,0 +1,167 @@
+.product-pagina {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  & > * {
+    width: 100%;
+  }
+  img {
+    object-fit: contain;
+    width: 100%;
+    max-height: 100%;
+  }
+
+  .left {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .right {
+    & > div {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  .current-img-cont {
+    background-color: #fbfafb;
+    padding: 20px;
+    height: 280px;
+  }
+  .loop-img {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 10px -10px;
+    & > * {
+      position: relative;
+      height: 60px;
+      width: calc(25% - 20px);
+      margin: 10px;
+      padding: 10px;
+      background-color: #fbfafb;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: rgba($color: #fff, $alpha: 0.6);
+        transition: $transition;
+      }
+      &:hover::before {
+        background-color: rgba($color: #fff, $alpha: 0);
+      }
+      @media screen and (min-width: $break-phone) {
+        height: 100px;
+      }
+    }
+  }
+  .loop-img .current {
+    &::before {
+      background-color: rgba($color: #fff, $alpha: 0);
+    }
+  }
+  .prijs {
+    color: $red;
+    font-size: 2rem;
+    order: 2;
+    del {
+      color: grey;
+    }
+  }
+  .prijs + .woocommerce-product-details__short-description ul {
+    list-style-type: square;
+    opacity: 0.5;
+    padding: 1em;
+    order: 3;
+  }
+
+  @media screen and(min-width:$break-tablet) {
+    padding: 100px 0;
+    flex-direction: row;
+    justify-content: space-between;
+    & > * {
+      width: 45%;
+    }
+    .current-img-cont {
+      height: 450px;
+      padding: 30px;
+    }
+  }
+}
+.selectie {
+  margin: 20px 0;
+}
+select {
+  margin-right: 1em;
+  background-color: #fff;
+  text-align: center;
+  //reset
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: $primary-font;
+  font-size: 1.4rem;
+  border: solid 1px #e5e5e5;
+  border-radius: 5px;
+  padding: 1em 3em;
+  background-image: url(../icons/icon-down-chevron.svg);
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  cursor: pointer;
+}
+option {
+  text-align: center;
+  cursor: pointer;
+}
+
+.right .cart {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  & button {
+    font-size: 1.4rem;
+    padding: 1em 2em;
+    border: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    background-color: #d20023;
+    transition: all 400ms ease-in-out;
+    height: 48px;
+    cursor: pointer;
+  }
+}
+
+.onsale {
+  position: absolute;
+  top: 28px;
+  right: -33px;
+  overflow: hidden;
+  transform: rotate(45deg);
+  background: #d20023;
+  padding: 5px 0;
+  color: white;
+  text-align: center;
+  width: 152px;
+}
+@media screen and (min-width: $break-phone) {
+  .prijs {
+    order: initial;
+  }
+  .prijs + .woocommerce-product-details__short-description ul {
+    order: initial;
+  }
+}
+// suggesties
+.suggesties {
+  margin-top: 50px;
+  margin-bottom: 100px;
+  h2 {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+}

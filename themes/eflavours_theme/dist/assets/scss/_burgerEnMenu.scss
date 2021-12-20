@@ -1,0 +1,130 @@
+.burger {
+  cursor: pointer;
+  div {
+    height: 2px;
+    width: 20px;
+    margin-bottom: 4px;
+    border-radius: 3px;
+    background-color: $black;
+    transition: $transition;
+  }
+}
+.burger.open {
+  div:first-child {
+    transform: translate(0, 7px) rotate(135deg);
+  }
+  div:last-child {
+    transform: translate(0, -5px) rotate(-135deg);
+  }
+  div:nth-child(2) {
+    transform: rotateY(-90deg);
+  }
+}
+// mobile menu (main menu, top menu, lang-menu, social icons)
+
+#mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 25px 5%;
+  text-transform: none;
+
+  background-color: $red;
+  color: $white;
+  font-size: 2rem;
+  font-weight: $bold;
+
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  transition: $transition;
+}
+#mobile-menu.open {
+  transform: rotateX(0deg);
+  transition: $transition;
+}
+.mobile-main-menu,
+.mobile-top-menu,
+.mobile-langmenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin-bottom: 25px;
+
+  a {
+    color: $white;
+  }
+
+  > li {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    margin: 10px 0;
+    z-index: 2;
+
+    > a {
+      padding: 10px;
+      background-color: $red;
+      position: relative;
+      display: inline;
+      z-index: 10;
+    }
+  }
+  .submenu {
+    height: 0;
+    max-height: 0;
+    overflow: hidden;
+    text-transform: none;
+
+    transform-origin: top;
+    transform: rotateX(-90deg);
+    transition: $transition;
+  }
+  .submenu.open {
+    transform: rotateX(0deg);
+    transition: $transition;
+    margin: 15px 0;
+    height: 100%;
+    max-height: 400px;
+    overflow: visible;
+  }
+  > li.active {
+    &::before {
+      content: '';
+      position: absolute;
+      height: 1px;
+      width: 100%;
+      background-color: $white;
+      top: 1.2rem;
+      left: 50%;
+      z-index: 0;
+      transform: translateX(-50%);
+      transition: $transition;
+    }
+  }
+}
+
+.mobile-top-menu {
+  margin-bottom: 35px;
+  a {
+    font-weight: $regular;
+  }
+}
+.mobile-bottom-cont {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.mobile-langmenu {
+  align-items: flex-end;
+  .submenu {
+    display: flex;
+    li {
+      margin-left: 10px;
+    }
+  }
+  p {
+    cursor: pointer;
+  }
+}

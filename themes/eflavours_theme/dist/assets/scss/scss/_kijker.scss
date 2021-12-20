@@ -1,0 +1,157 @@
+.kijker {
+  padding: 100px 0;
+  h2 {
+    margin-bottom: 1.8rem;
+  }
+}
+.kijker-shop{
+  @media screen and (min-width:$break-tablet) {
+    padding-top:0 ;
+  }
+}
+
+#kijker-shop-tabs {
+  > ul {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 50px;
+    li {
+      margin-right: 30px;
+    }
+    a {
+      font-size: 2rem;
+      position: relative;
+      display: inline;
+    }
+    a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      background-color: $red;
+      height: 2px;
+      transition: $transition;
+      width: 0;
+    }
+    a:hover::after {
+      width: 100%;
+    }
+  }
+
+  @media screen and (min-width: $break-tablet) {
+    >ul {
+      flex-direction: row;
+    }
+  }
+}
+
+.kijker-shop-products {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10px;
+}
+.product {
+  width: calc(50% - 20px);
+  margin: 10px;
+
+  .img-cont {
+    width: 100%;
+    padding-bottom: 100%;
+    background-color: $wit-gray;
+    position: relative;
+    margin-bottom: 1rem;
+    img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 90%;
+      max-height: 90%;
+    }
+  }
+  @media screen and(min-width:$break-tablet) {
+    width: calc(25% - 20px);
+  }
+}
+//=======================================================
+// kijker testimonials  //  SLICK
+//=======================================================
+
+.team-card {
+  padding: 20px;
+  padding-top: 0;
+  width: 100%;
+  background-color: $white;
+  box-shadow: 0 12px 24px 0 rgba(0, 0, 0, 0.16);
+  .foto {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    position: relative;
+    margin: -100px auto 50px auto;
+  }
+  .foto img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .info {
+    opacity: 0.5;
+    margin-bottom: 30px;
+  }
+  .name {
+    font-size: 2rem;
+    font-weight: $bold;
+  }
+  .stars {
+    float: right;
+    display: flex;
+    img {
+      margin-left: 3px;
+    }
+  }
+  @media screen and(min-width:$break-tablet) {
+    padding: 50px;
+    padding-top: 0;
+  }
+}
+.team-slider {
+  margin-top: 50px;
+  .slick-track {
+    width: 100%;
+  }
+  .slick-list {
+    margin: 0 -30px;
+  }
+  .slick-slide {
+    width: 100%;
+    height: 100%;
+    margin: 100px 30px 40px 30px;
+  }
+  .slick-prev::before {
+    content: url(../img/chevron-black-left.svg);
+  }
+  .slick-next::before {
+    content: url(../img/chevron-black-right.svg);
+  }
+  .slick-prev::before,
+  .slick-next::before {
+    color: $primary-color;
+  }
+  @media screen and (min-width: $break-tablet) {
+    margin-top: 100px;
+  }
+  @media screen and (min-width: $break-desktop) {
+    margin-top: 150px;
+    .slick-prev {
+      left: -6%;
+    }
+    .slick-next {
+      right: -6%;
+    }
+  }
+}
