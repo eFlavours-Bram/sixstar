@@ -26,21 +26,21 @@
       margin-right: 11px;
       margin-bottom: 20px;
       span:nth-child(1) {
-        font-family: 'Fixture-CondensedBold';
+        font-family: 'Fixture-CondensedBold', sans-serif;
         // font-weight: 600;
       }
       span:nth-child(2) {
-        font-family: 'Fixture-CondensedRegular';
+        font-family: 'Fixture-CondensedRegular', sans-serif;
         font-weight: 400;
       }
       span:nth-child(3) {
-        font-family: 'Fixture-Black';
+        font-family: 'Fixture-Black', sans-serif;
         // font-weight: 800;
       }
     }
   }
   p {
-    font-family: 'Fixture-Light';
+    font-family: 'Fixture-Light', sans-serif;
     max-width: 32ch;
     font-size: 19px;
     line-height: 1.5;
@@ -49,7 +49,7 @@
   &-form {
     margin-top: 10px;
     input::placeholder {
-      font-family: 'Fixture-Light';
+      font-family: 'Fixture-Light', sans-serif;
       font-size: 2rem;
       color: $black;
     }
@@ -70,7 +70,7 @@
       color: $white;
       font-size: 2rem;
       padding: 1em 2em 23px 2em;
-      font-family: 'Fixture-Medium';
+      font-family: 'Fixture-Medium', sans-serif;
       transition: $transition;
       line-height: 1;
       margin: 20px 0px;
