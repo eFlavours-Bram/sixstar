@@ -224,3 +224,25 @@
   transform: rotateY(0deg);
   transition: $transition;
 }
+
+.winkel-btn img{
+  padding-top: 10px;
+}
+
+.search-container .aws-container .aws-search-form{
+	width: 0%;
+	float: right !important;
+	overflow: hidden;
+	transition: width 300ms ease-in-out;
+}
+
+.search-container .aws-container .aws-search-form.active{
+	width: 100%;
+	transition: width 300ms ease-in-out;
+}
+
+.aws-container .aws-search-field{
+	border: none;
+	border-top: 1px solid black;
+	border-bottom: 1px solid black;
+}
