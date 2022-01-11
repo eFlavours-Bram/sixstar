@@ -1,23 +1,5 @@
 <footer id="footer">
-<div class="newsletter">
-  <div class="wrap">
-    <div class="newsletter-header">
-      <h2>
-        <span>check out</span>
-        <span>our</span>
-        <span>newsletter</span>
-      </h2>
-      <p>
-        Sign up here for our newsletter and receive interesting monthly updates.
-      </p>
-    </div>
-    <div class="newsletter-form">
-      <input type="text" placeholder="Your name*" />
-      <input type="text" placeholder="Your Email-adress*" />
-      <button class="btn">Subscribe</button>
-    </div>
-  </div>
-</div>
+<?php echo do_shortcode('[mc4wp_form id="145"]'); ?>
  <footer class="footer">
   <div class="footer-top">
     <div class="wrap">
