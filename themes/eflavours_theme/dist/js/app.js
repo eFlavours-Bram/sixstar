@@ -4838,6 +4838,11 @@ jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).ready(function () {
     arrows: false
   });
 });
+jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).ready(function () {
+  jquery__WEBPACK_IMPORTED_MODULE_0___default()(".search-btn").click(function () {
+    jquery__WEBPACK_IMPORTED_MODULE_0___default()('.aws-search-form').toggleClass("active");
+  });
+});
 
 /***/ }),
 
