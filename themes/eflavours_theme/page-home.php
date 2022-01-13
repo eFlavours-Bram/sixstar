@@ -46,88 +46,40 @@ get_header();
     <h3>HIGHLIGHTED PRODUCTS</h3>
   </div>
   <div class="kijker">
-    <!-- exemple kijker PRODUCT KAART -->
-    <div class="kijker-kaart-product">
-      <a href="./product-detail.html" class="foto-cont">
-        <img src="./assets/img/kask.png" alt="" />
-      </a>
-      <p class="product-name">Kenny Performance Helmet Black</p>
-      <p class="product-prijs">€58</p>
-    </div>
-    <div class="kijker-kaart-product">
-      <a href="#" class="foto-cont">
-        <img src="./assets/img/home-landing.png" alt="" />
-      </a>
-      <p class="product-name">Kenny Performance Helmet Black</p>
-      <p class="product-prijs">€58</p>
-    </div>
-    <div class="kijker-kaart-product">
-      <a href="#" class="foto-cont">
-        <img src="./assets/img/home-landing.png" alt="" />
-      </a>
-      <p class="product-name">Kenny Performance Helmet Black</p>
-      <p class="product-prijs">€58</p>
-    </div>
-    <div class="kijker-kaart-product">
-      <a href="#" class="foto-cont">
-        <img src="./assets/img/bril.png" alt="" />
-      </a>
-      <p class="product-name">100% Accuri 2 Black Goggle Silver Mirror</p>
-      <p class="product-prijs">€58</p>
-    </div>
-    <div class="kijker-kaart-product">
-      <a href="#" class="foto-cont">
-        <img src="./assets/img/suit.png" alt="" />
-      </a>
-      <p class="product-name">Moto-Master V2 Gold Motocross Chain 520x120</p>
-      <p class="product-prijs">€58</p>
-    </div>
+    <?php 
+    $tax_query[] = array(
+      'taxonomy' => 'product_visibility',
+      'field'    => 'name',
+      'terms'    => 'featured',
+      'operator' => 'IN', // or 'NOT IN' to exclude feature products
+    );
+    $query = new WP_Query( array(
+      'post_type'           => 'product',
+      'post_status'         => 'publish',
+      'ignore_sticky_posts' => 1,
+      'posts_per_page'      => 9,
+      'order'               => 'ASC',
+      'tax_query'           => $tax_query // <===
+    ) );
+      if ($query->have_posts()) :
+        while ($query->have_posts()) :
+          $query->the_post(); 
+          get_template_part('loop','productcard');
+        endwhile;
+        wp_reset_postdata();
+      endif;
+    ?>
     <!-- exemple kijker CTA KAART -->
-    <div class="kaart-cta">
-      <a href="#" class="foto-cont">
-        <img src="./assets/img/moto-klein.png" alt="" />
-      </a>
-      <div class="content">
-        <h3>
-          <span>DISCOVER</span>
-          <span>OUR</span>
-          <span>BRANDS</span>
-        </h3>
-        <div class="brands">
-          <img src="./assets/icons/insta-wit.svg" alt="" />
-          <img src="./assets/icons/insta-wit.svg" alt="" />
-          <img src="./assets/icons/insta-wit.svg" alt="" />
-          <img src="./assets/icons/insta-wit.svg" alt="" />
-        </div>
-        <a href="#" class="btn"> Discover all brands </a>
-      </div>
-    </div>
-    <div class="kaart-cta">
-      <a href="#" class="foto-cont">
-        <img src="./assets/img/moto-klein.png" alt="" />
-      </a>
-      <div class="content">
-        <h3>
-          <span>CHECK OUT</span>
-          <span>OUR</span>
-          <span>PARTSFINDER</span>
-        </h3>
-        <div class="brands"></div>
-        <a href="#" class="btn"> Discover all brands </a>
-      </div>
-    </div>
-    <div class="kaart-cta">
-      <a href="#" class="foto-cont"></a>
-      <div class="content">
-        <h3>
-          <span>CHECK OUT</span>
-          <span>ALL</span>
-          <span>PRODUCTS</span>
-        </h3>
-        <div class="brands"></div>
-        <a href="#" class="btn"> Discover all brands </a>
-      </div>
-    </div>
+    <?php 
+    
+    if (have_rows('highlight_discover')) :
+      while (have_rows('highlight_discover')) :
+        the_row();
+        get_template_part('loop', 'discover');
+      endwhile;
+    endif;
+
+    ?>
   </div>
 </section>
 <section class="home-collections">
@@ -180,7 +132,21 @@ get_header();
   </div>
   <div class="product-categories">
     <!-- exemple Category KAART -->
-    <?php do_shortcode('[product_categories hide_empty="0"]'); ?>
+    <?php 
+    $cats = get_categories('taxonomy=product_cat&type=product');
+    foreach ($cats as $cat) : ?>
+      <div class="kaart-category">
+        <a href="/product-category/<?php echo $cat->slug; ?>" class="foto-cont">
+        <?php $thumbnail_id = get_woocommerce_term_meta( $cat->term_id, 'thumbnail_id', true );
+              $image = wp_get_attachment_url( $thumbnail_id ); ?>
+          <img src="<?php echo $image; ?>" alt="" />
+        </a>
+        <p class="category-name"><?php echo $cat->name; ?></p>
+      </div>
+    <?php 
+    endforeach;
+    ?>
+    
   </div>
 </section>
 

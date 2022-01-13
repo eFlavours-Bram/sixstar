@@ -20,13 +20,12 @@
       display: inline-block;
       width: 100%;
       height: 200px;
-
-      img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
     .product-name {
       font-size: 2rem;
@@ -34,9 +33,16 @@
       margin: 20px auto;
       line-height: 1.5;
     }
-    .product-prijs {
-      font-family: 'Fixture-Semibold', sans-serif;
+    .product-prijs, .price, ins {
+      font-family: 'Fixture-Semibold';
       font-size: 3rem;
+      text-decoration: none;
+       .reg-price, del{
+          text-decoration: line-through;
+          font-size: 2rem;
+          padding-right: 1rem;
+          opacity: 0.6;
+       }
     }
   }
 
