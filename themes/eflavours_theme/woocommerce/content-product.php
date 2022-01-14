@@ -31,9 +31,11 @@ if ( empty( $product ) || ! $product->is_visible() ) {
 	 *
 	 * @hooked woocommerce_template_loop_product_link_open - 10
 	 */
-	do_action( 'woocommerce_before_shop_loop_item' );
+	echo '<a href="' . get_the_permalink() . '" class="foto-cont">'; 
 
     the_post_thumbnail();
+
+    
 ?>
     <p class="product-name"><?php the_title(); ?></p>
 	<p class="product-price"><?php wc_get_template( 'loop/price.php' );?></p>
@@ -53,5 +55,6 @@ if ( empty( $product ) || ! $product->is_visible() ) {
 	 * @hooked woocommerce_template_loop_product_link_close - 5
 	 * @hooked woocommerce_template_loop_add_to_cart - 10
 	 */
+    echo '</a>';
 	?>
 </div>

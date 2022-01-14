@@ -214,7 +214,7 @@ add_theme_support('woocommerce');
 
 add_filter( 'woocommerce_enqueue_styles', '__return_false' );
 
-/*function woocommerce_quantity_input($data = null) {
+function woocommerce_quantity_input($data = null) {
 	global $product;
 	if (!$data) {
 	$defaults = array(
@@ -248,7 +248,7 @@ add_filter( 'woocommerce_enqueue_styles', '__return_false' );
 	$options .= '<option value="' . $count . '"'.$selected.'>' . $count . '</option>';
 	}
 	echo '<div class="selectie"><select name="' . esc_attr( $defaults['input_name'] ) . '" title="' . _x( 'Qty', 'Product Description', 'woocommerce' ) . '">' . $options . '</select></div>';
-}*/
+}
 
 if (function_exists('acf_add_options_page')) {
 	acf_add_options_page();
