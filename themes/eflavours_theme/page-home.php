@@ -87,42 +87,35 @@ get_header();
     <h3>Our collections</h3>
   </div>
   <div class="banners">
-    <div class="banner">
-      <div class="banner-content">
+  <?php 
+    $args = array(
+      'orderby' => 'name',
+      'order' => 'ASC',
+    );
+    $collections = get_terms('collection', $args);
+    if (!empty($collections)) :
+      foreach ($collections as $collection) : ?>
+        <div class="banner <?php if( $wp_query->current_post%2 == 1 ){echo 'right';} ?>">
+    <div class="banner-content">
         <h2>
-          <span> FOX </span>
-          <span> RACING</span>
-          <span>LAUNCHES</span>
-          <span>MX21 </span>
-          <span> COLLECTION</span>
+            <?php echo the_field('collection_title', $collection); ?>
         </h2>
         <p>
-          New Racewear, All New V3 Rs And Legion Off-Road Products Highlight New
-          Product Line
+            <?php echo $collection->description; ?>
         </p>
-        <a href="#" class="btn">Shop the MX21 Collection</a>
-      </div>
-      <div class="banner-foto">
-        <img src="./assets/img/flying-motor.png" alt="" />
-      </div>
+        <a href="<?php echo get_term_link($collection); ?>" class="btn">Shop the <?php echo $collection->name; ?> Collection</a>
     </div>
-    <div class="banner right">
-      <div class="banner-content">
-        <h2>
-          <span> ALPINESTARTS</span>
-          <span> TECHSTAR</span>
-          <span> VENOM</span>
-        </h2>
-        <p>
-          New Racewear, All New V3 Rs And Legion Off-Road Products Highlight New
-          Product Line
-        </p>
-        <a href="#" class="btn">Shop the MX21 Collection</a>
-      </div>
-      <div class="banner-foto">
-        <img src="./assets/img/collection-black.png" alt="" />
-      </div>
+    <div class="banner-foto">
+        <img src="<?php echo the_field('collection_image', $collection); ?>" alt="" />
     </div>
+</div>
+     <?php
+      endforeach;
+      wp_reset_postdata();
+    endif;
+  ?>
+   
+   
   </div>
 </section>
 <!-- categories -->

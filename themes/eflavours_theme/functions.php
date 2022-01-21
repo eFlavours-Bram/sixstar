@@ -182,6 +182,33 @@ function hours_func( $atts ){
 // custom taxonomy
 function taxonomy_function(){
 	$labels = array(
+		'name'                       => 'Collections',
+		'singular_name'              => 'Collection',
+		'menu_name'                  => 'Collections',
+		'all_items'                  => 'All Collections',
+		'parent_item'                => 'Parent Collection',
+		'parent_item_colon'          => 'Parent Collection:',
+		'new_item_name'              => 'New Collection Name',
+		'add_new_item'               => 'Add New Collection',
+		'edit_item'                  => 'Edit Collection',
+		'update_item'                => 'Update Collection',
+		'separate_items_with_commas' => 'Separate Collection with commas',
+		'search_items'               => 'Search Collections',
+		'add_or_remove_items'        => 'Add or remove Collections',
+		'choose_from_most_used'      => 'Choose from the most used Collections',
+	);
+	$args = array(
+		'labels'                     => $labels,
+		'hierarchical'               => true,
+		'public'                     => true,
+		'show_ui'                    => true,
+		'show_admin_column'          => true,
+		'show_in_nav_menus'          => true,
+		'show_tagcloud'              => true,
+	);
+	register_taxonomy( 'collection', 'product', $args );
+
+	$labels = array(
 		'name'                       => 'Brands',
 		'singular_name'              => 'Brand',
 		'menu_name'                  => 'Brands',
@@ -207,6 +234,86 @@ function taxonomy_function(){
 		'show_tagcloud'              => true,
 	);
 	register_taxonomy( 'brands', 'product', $args );
+
+	$labels = array(
+		'name'                       => 'Collections',
+		'singular_name'              => 'Collection',
+		'menu_name'                  => 'Collections',
+		'all_items'                  => 'All Collections',
+		'parent_item'                => 'Parent Collection',
+		'parent_item_colon'          => 'Parent Collection:',
+		'new_item_name'              => 'New Collection Name',
+		'add_new_item'               => 'Add New Collection',
+		'edit_item'                  => 'Edit Collection',
+		'update_item'                => 'Update Collection',
+		'separate_items_with_commas' => 'Separate Collection with commas',
+		'search_items'               => 'Search Collections',
+		'add_or_remove_items'        => 'Add or remove Collections',
+		'choose_from_most_used'      => 'Choose from the most used Collections',
+	);
+	$args = array(
+		'labels'                     => $labels,
+		'hierarchical'               => true,
+		'public'                     => true,
+		'show_ui'                    => true,
+		'show_admin_column'          => true,
+		'show_in_nav_menus'          => true,
+		'show_tagcloud'              => true,
+	);
+	register_taxonomy( 'collection', 'product', $args );
+	$labels = array(
+		'name'                       => 'Types',
+		'singular_name'              => 'Type',
+		'menu_name'                  => 'Types',
+		'all_items'                  => 'All Types',
+		'parent_item'                => 'Parent Type',
+		'parent_item_colon'          => 'Parent Type:',
+		'new_item_name'              => 'New Type Name',
+		'add_new_item'               => 'Add New Type',
+		'edit_item'                  => 'Edit Type',
+		'update_item'                => 'Update Type',
+		'separate_items_with_commas' => 'Separate Type with commas',
+		'search_items'               => 'Search Types',
+		'add_or_remove_items'        => 'Add or remove Types',
+		'choose_from_most_used'      => 'Choose from the most used Types',
+	);
+	$args = array(
+		'labels'                     => $labels,
+		'hierarchical'               => true,
+		'public'                     => true,
+		'show_ui'                    => true,
+		'show_admin_column'          => true,
+		'show_in_nav_menus'          => true,
+		'show_tagcloud'              => true,
+	);
+	register_taxonomy( 'type', 'product', $args );
+	$labels = array(
+		'name'                       => 'Bouwjaren',
+		'singular_name'              => 'Bouwjaar',
+		'menu_name'                  => 'Bouwjaren',
+		'all_items'                  => 'All Bouwjaren',
+		'parent_item'                => 'Parent Bouwjaar',
+		'parent_item_colon'          => 'Parent Bouwjaar:',
+		'new_item_name'              => 'New Bouwjaar Name',
+		'add_new_item'               => 'Add New Bouwjaar',
+		'edit_item'                  => 'Edit Bouwjaar',
+		'update_item'                => 'Update Bouwjaar',
+		'separate_items_with_commas' => 'Separate Bouwjaar with commas',
+		'search_items'               => 'Search Bouwjaren',
+		'add_or_remove_items'        => 'Add or remove Bouwjaren',
+		'choose_from_most_used'      => 'Choose from the most used Bouwjaren',
+	);
+	$args = array(
+		'labels'                     => $labels,
+		'hierarchical'               => true,
+		'public'                     => true,
+		'show_ui'                    => true,
+		'show_admin_column'          => true,
+		'show_in_nav_menus'          => true,
+		'show_tagcloud'              => true,
+	);
+	register_taxonomy( 'bouwjaar', 'product', $args );
+	
 }
 add_action( 'init', 'taxonomy_function', 0 );
 
@@ -254,4 +361,32 @@ if (function_exists('acf_add_options_page')) {
 	acf_add_options_page();
 }
 
+add_filter('template_include', 'tax_set_template');
+function tax_set_template( $template ){
+  if(is_tax('collection')) :
+    $taxonomy = 'collection';
+    $term = get_query_var($taxonomy);
+    $prod_term = get_terms($taxonomy, 'slug='.$term.''); 
+    $term_slug = $prod_term[0]->slug;
+    $t_id = $prod_term[0]->term_id;
+    $term_meta = get_option( "taxonomy_$t_id" );
+    $term_meta['collection_access_pin'];  
+
+    wc_get_template( 'archive-product.php' );
+	elseif(is_tax('brands')) :
+		$taxonomy = 'brands';
+		$term = get_query_var($taxonomy);
+		$prod_term = get_terms($taxonomy, 'slug='.$term.''); 
+		$term_slug = $prod_term[0]->slug;
+		$t_id = $prod_term[0]->term_id;
+		$term_meta = get_option( "taxonomy_$t_id" );
+		$term_meta['brands_access_pin'];  
 	
+		wc_get_template( 'archive-product.php' );
+ else : 
+
+    wc_get_template( 'archive-product.php' );
+
+ endif; 
+
+}

@@ -73,14 +73,31 @@ if ( post_password_required() ) {
            
     </div>
 </section>
-<?php
-            /**
-             * Hook: woocommerce_after_single_product_summary.
-             *
-             * @hooked woocommerce_output_product_data_tabs - 10
-             * @hooked woocommerce_upsell_display - 15
-             * @hooked woocommerce_output_related_products - 20
-             */
-            do_action( 'woocommerce_after_single_product_summary' );
-            ?>
+<section class="product-info wrap">
+    <div class="left">
+        <?php wc_get_template( 'single-product/short-description.php' );  ?>
+    </div>
+    <div class="right">
+    <p class="product-detail-header">Shipping</p>
+    <ul>
+      <li>Ordered before 23:59, delivered tomorrow for free</li>
+      <li>2 year warranty on your abdominal trainer</li>
+      <li>Free exchange within 30 days</li>
+    </ul>
+    <div class="shipping">
+      <p class="product-detail-header">
+        Shipping is free if your order fits specs below:
+      </p>
+      <div>
+        <p><span>Benalux</span> <span> > </span> <span> €99</span></p>
+        <p><span>EUROPE</span> <span> > </span> <span> €199</span></p>
+        <p><span>world</span> <span> > </span> <span> €499</span></p>
+      </div>
+    </div>
+    </div>
+</section>
+<section class="wrap sec-margin">
+    <?php echo woocommerce_output_related_products(); ?>
+</section>
+
 <?php do_action( 'woocommerce_after_single_product' ); ?>
