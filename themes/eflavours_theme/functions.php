@@ -360,33 +360,3 @@ function woocommerce_quantity_input($data = null) {
 if (function_exists('acf_add_options_page')) {
 	acf_add_options_page();
 }
-
-add_filter('template_include', 'tax_set_template');
-function tax_set_template( $template ){
-  if(is_tax('collection')) :
-    $taxonomy = 'collection';
-    $term = get_query_var($taxonomy);
-    $prod_term = get_terms($taxonomy, 'slug='.$term.''); 
-    $term_slug = $prod_term[0]->slug;
-    $t_id = $prod_term[0]->term_id;
-    $term_meta = get_option( "taxonomy_$t_id" );
-    $term_meta['collection_access_pin'];  
-
-    wc_get_template( 'archive-product.php' );
-	elseif(is_tax('brands')) :
-		$taxonomy = 'brands';
-		$term = get_query_var($taxonomy);
-		$prod_term = get_terms($taxonomy, 'slug='.$term.''); 
-		$term_slug = $prod_term[0]->slug;
-		$t_id = $prod_term[0]->term_id;
-		$term_meta = get_option( "taxonomy_$t_id" );
-		$term_meta['brands_access_pin'];  
-	
-		wc_get_template( 'archive-product.php' );
- else : 
-
-    wc_get_template( 'archive-product.php' );
-
- endif; 
-
-}
