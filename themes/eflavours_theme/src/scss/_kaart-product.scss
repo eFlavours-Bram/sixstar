@@ -33,16 +33,19 @@
       margin: 20px auto;
       line-height: 1.5;
     }
-    .product-prijs, .price, ins {
-      font-family: 'Fixture-Semibold';
+    .product-prijs,
+    .price,
+    ins {
+      font-family: 'fixturesemibold';
       font-size: 3rem;
       text-decoration: none;
-       .reg-price, del{
-          text-decoration: line-through;
-          font-size: 2rem;
-          padding-right: 1rem;
-          opacity: 0.6;
-       }
+      .reg-price,
+      del {
+        text-decoration: line-through;
+        font-size: 2rem;
+        padding-right: 1rem;
+        opacity: 0.6;
+      }
     }
   }
 
