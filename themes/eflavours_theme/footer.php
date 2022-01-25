@@ -3,42 +3,13 @@
  <footer class="footer">
   <div class="footer-top">
     <div class="wrap">
-      <div class="column">
-        <h3>
-          CONTACT <br />
-          DETAILS
-        </h3>
-        <div class="contact-detail">
-          <p class="adres">
-          <?php echo get_field('adres', 'options'); ?>
-          </p>
-          <a href="mailto:<?php echo get_field('mail', 'options'); ?>" class="mail">mail: <?php echo get_field('mail', 'options'); ?></a>
-          <a href="tel:<?php echo get_field('mobile', 'options'); ?>" class="tel">mobile: <?php echo get_field('mobile', 'options'); ?></a>
-        </div>
-        <div class="social">
-        <a href="<?php echo get_field('facebook', 'options'); ?>" target="_blank" rel="noopener"><img src="<?php echo get_template_directory_uri() ; ?>/dist/icons/iconmonstr-facebook-1.svg" alt="" /></a>
-		<a href="<?php echo get_field('instagram', 'options'); ?>" target="_blank" rel="noopener"><img src="<?php echo get_template_directory_uri() ; ?>/dist/icons/iconmonstr-instagram-11.svg" alt="" /></a>
-        </div>
-      </div>
-      <div class="column">
-        <h3>
-          FREE SHIPPING <br />
-          AND RETURN*
-        </h3>
-        <p>* IF YOUR ORDER FITS SPECS BELOW</p>
-        <p class="specs">
-        <?php echo get_field('specs', 'options'); ?>
-        </p>
-      </div>
-      <div class="column">
-        <h3>
-          SHOP <br />
-          HOURS
-        </h3>
-        <p>
-          <?php echo get_field('opening_hours', 'options'); ?>
-        </p>
-      </div>
+      <?php if (have_rows('footer', 'options')) :
+        while (have_rows('footer', 'options')) : the_row();
+          get_template_part('loop', 'footer');
+        endwhile;
+      endif;
+       
+       ?>
     </div>
   </div>
   <div class="footer-bottom">
