@@ -29,6 +29,7 @@ $(document).ready(function () {
   });
   $(".cross-img").click(function () {
     $(".mini-popup").toggleClass("close");
+    Cookies.set('mini_banner', "true");
   });
 });
 
@@ -36,5 +37,11 @@ $(document).ready(function () {
   $('.landing-slider').slick({
     dots: true,
     arrows: false,
+  });
+});
+
+$(document).ready(function () {
+  $('.search-btn').click(function () {
+    $('.aws-search-form').toggleClass('active');
   });
 });

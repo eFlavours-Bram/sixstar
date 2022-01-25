@@ -37,7 +37,7 @@
 					<div class="search-container">
 						<?php aws_get_search_form(true); ?>
 					</div>
-					<a href="#" class="search-btn">
+					<a class="search-btn">
 						<img src="<?php echo get_template_directory_uri(); ?>/dist/img/search-button.svg" alt="">
 					</a>
 					</div>
@@ -71,7 +71,7 @@
 		</div>
 		<!-- header 3rd section / menu / MOBILE HEADER-->
 		<?php if (get_field('show_banner', 'options')): ?>
-		<div class="mini-popup">
+		<div class="mini-popup <?php if(($_COOKIE["mini_banner"])) : ?>close<?php endif; ?>">
 			<div class="wrap">
 			<div class="mini-popup-content">
 				<p><?php echo get_field('banner_text', 'options'); ?></p>
