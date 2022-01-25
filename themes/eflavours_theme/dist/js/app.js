@@ -4838,11 +4838,6 @@ jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).ready(function () {
     arrows: false
   });
 });
-jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).ready(function () {
-  jquery__WEBPACK_IMPORTED_MODULE_0___default()(".search-btn").click(function () {
-    jquery__WEBPACK_IMPORTED_MODULE_0___default()('.aws-search-form').toggleClass("active");
-  });
-});
 
 /***/ }),
 
@@ -4853,7 +4848,7 @@ jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).ready(function () {
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! /Users/akbelcolak/Desktop/projects/sixstarracingcom/themes/eflavours_theme/src/js/app.js */"./src/js/app.js");
+module.exports = __webpack_require__(/*! /Users/akbelcolak/Desktop/projects/git sites/sixstarracingcom/themes/eflavours_theme/src/js/app.js */"./src/js/app.js");
 
 
 /***/ }),
