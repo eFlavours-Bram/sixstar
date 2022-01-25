@@ -29,7 +29,9 @@
 		<!-- header 1st section / top menu & language menu-->
 		<div class="header-top">
 			<div class="wrap">
-
+				<a href="home.html" class="logo">
+					<?php echo the_custom_logo() ?>
+				</a>
 				<div class="right">
 					<div class="icon-cont">
 						<div class="search-container">
