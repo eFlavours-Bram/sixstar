@@ -1,4 +1,5 @@
 <footer id="footer">
+<<<<<<< HEAD
   <?php echo do_shortcode('[mc4wp_form id="145"]'); ?>
   <footer class="footer">
     <div class="footer-top">
@@ -40,6 +41,19 @@
           </p>
         </div>
       </div>
+=======
+<?php echo do_shortcode('[mc4wp_form id="145"]'); ?>
+ <footer class="footer">
+  <div class="footer-top">
+    <div class="wrap">
+      <?php if (have_rows('footer', 'options')) :
+        while (have_rows('footer', 'options')) : the_row();
+          get_template_part('loop', 'footer');
+        endwhile;
+      endif;
+       
+       ?>
+>>>>>>> fbcb82fe34469abd9962c39ef34a523f4080451f
     </div>
     <div class="footer-bottom">
       <div class="wrap">
