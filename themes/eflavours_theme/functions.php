@@ -160,6 +160,18 @@ function special_nav_class ($classes, $item) {
   return $classes;
 }
 
+//logo class
+
+add_filter( 'get_custom_logo', 'change_logo_class' );
+
+
+function change_logo_class( $html ) {
+
+    $html = str_replace( 'custom-logo-link', 'logo-cont', $html );
+
+    return $html;
+}
+
 add_filter( 'woocommerce_subcategory_count_html', '__return_null' );
 
 //custom shortcodes
