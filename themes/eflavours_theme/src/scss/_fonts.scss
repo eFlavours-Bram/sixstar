@@ -9,14 +9,6 @@
 }
 
 @font-face {
-  font-family: 'fixtureblack';
-  src: url('../webfonts/fixture-black-webfont.woff2') format('woff2'),
-    url('../webfonts/fixture-black-webfont.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
   font-family: 'fixturebold';
   src: url('../webfonts/fixture-bold-webfont.woff2') format('woff2'),
     url('../webfonts/fixture-bold-webfont.woff') format('woff');
@@ -53,14 +45,6 @@
   src: url('../webfonts/fixture-condensedsemibold-webfont.woff2')
       format('woff2'),
     url('../webfonts/fixture-condensedsemibold-webfont.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'fixturecondensed_thin';
-  src: url('../webfonts/fixture-condensedthin-webfont.woff2') format('woff2'),
-    url('../webfonts/fixture-condensedthin-webfont.woff') format('woff');
   font-weight: normal;
   font-style: normal;
 }
