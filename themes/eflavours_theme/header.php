@@ -34,12 +34,12 @@
 				</a>
 				<div class="right">
 					<div class="icon-cont">
-					<div class="search-container">
-						<?php aws_get_search_form(true); ?>
-					</div>
-					<a class="search-btn">
-						<img src="<?php echo get_template_directory_uri(); ?>/dist/img/search-button.svg" alt="">
-					</a>
+						<div class="search-container">
+							<?php aws_get_search_form(true); ?>
+						</div>
+						<a class="search-btn">
+							<img src="<?php echo get_template_directory_uri(); ?>/dist/img/search-button.svg" alt="">
+						</a>
 					</div>
 					<?php if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_option('active_plugins')))) {
 
@@ -85,6 +85,5 @@
 			<div class="texture">
 			<img src="<?php echo get_template_directory_uri(); ?>/dist/img/textuur-bl.svg" alt="" />
 			</div>
-		</div>
 		<?php endif; ?>
 	</header>
