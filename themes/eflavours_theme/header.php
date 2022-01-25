@@ -29,17 +29,15 @@
 		<!-- header 1st section / top menu & language menu-->
 		<div class="header-top">
 			<div class="wrap">
-				<a href="home.html" class="logo">
-					<?php echo the_custom_logo() ?>
-				</a>
+
 				<div class="right">
 					<div class="icon-cont">
-					<div class="search-container">
-						<?php aws_get_search_form(true); ?>
-					</div>
-					<a href="#" class="search-btn">
-						<img src="<?php echo get_template_directory_uri(); ?>/dist/img/search-button.svg" alt="">
-					</a>
+						<div class="search-container">
+							<?php aws_get_search_form(true); ?>
+						</div>
+						<a href="#" class="search-btn">
+							<img src="<?php echo get_template_directory_uri(); ?>/dist/img/search-button.svg" alt="">
+						</a>
 					</div>
 					<?php if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_option('active_plugins')))) {
 
@@ -70,21 +68,21 @@
 			</div>
 		</div>
 		<!-- header 3rd section / menu / MOBILE HEADER-->
-		<?php if (get_field('show_banner', 'options')): ?>
-		<div class="mini-popup">
-			<div class="wrap">
-			<div class="mini-popup-content">
-				<p><?php echo get_field('banner_text', 'options'); ?></p>
-				<?php $link = get_field('banner_link', 'options'); ?>
-				<a href="<?php echo $link['url']; ?>" class="shop-now"><?php echo $link['title']; ?></a>
+		<?php if (get_field('show_banner', 'options')) : ?>
+			<div class="mini-popup">
+				<div class="wrap">
+					<div class="mini-popup-content">
+						<p><?php echo get_field('banner_text', 'options'); ?></p>
+						<?php $link = get_field('banner_link', 'options'); ?>
+						<a href="<?php echo $link['url']; ?>" class="shop-now"><?php echo $link['title']; ?></a>
+					</div>
+					<a class="cross-img">
+						<img src="<?php echo get_template_directory_uri(); ?>/dist/icons/cross.png" alt="" />
+					</a>
+				</div>
+				<div class="texture">
+					<img src="<?php echo get_template_directory_uri(); ?>/dist/img/textuur-bl.svg" alt="" />
+				</div>
 			</div>
-			<a class="cross-img">
-				<img src="<?php echo get_template_directory_uri(); ?>/dist/icons/cross.png" alt="" />
-			</a>
-			</div>
-			<div class="texture">
-			<img src="<?php echo get_template_directory_uri(); ?>/dist/img/textuur-bl.svg" alt="" />
-			</div>
-		</div>
 		<?php endif; ?>
 	</header>
