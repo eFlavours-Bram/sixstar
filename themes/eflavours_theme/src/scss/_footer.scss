@@ -34,10 +34,10 @@
     }
     @media screen and(min-width:$break-tablet) {
       .wrap {
-        flex-direction: row;
-        align-items: flex-start;
-        justify-content: space-between;
-        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-gap: 5%;
+        justify-content: center;
       }
       .column {
         margin-top: 0;
@@ -87,21 +87,25 @@
   }
 }
 
-.nf-form-fields-required{
-	display: none;
+.nf-form-fields-required {
+  display: none;
 }
-.ninja-forms-req-symbol{
-	color: black !important;
-}
-
-.nf-form-content button, .nf-form-content input[type=button], .nf-form-content input[type=submit]{
-	background: black !important;
-	color: white !important;
-	border: 1px solid black !important;
+.ninja-forms-req-symbol {
+  color: black !important;
 }
 
-.nf-form-content button:hover, .nf-form-content input[type=button]:hover, .nf-form-content input[type=submit]:hover{
-	background: white !important;
-	color: black !important;
-	border: 1px solid black !important;
+.nf-form-content button,
+.nf-form-content input[type='button'],
+.nf-form-content input[type='submit'] {
+  background: black !important;
+  color: white !important;
+  border: 1px solid black !important;
+}
+
+.nf-form-content button:hover,
+.nf-form-content input[type='button']:hover,
+.nf-form-content input[type='submit']:hover {
+  background: white !important;
+  color: black !important;
+  border: 1px solid black !important;
 }
