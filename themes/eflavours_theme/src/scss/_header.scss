@@ -13,11 +13,12 @@
     }
     .logo-cont {
       img {
-        width: 65%;
-        max-height: 110px;
+        width: 100%;
+        height: 90px;
         display: block;
+        object-fit: contain;
         @media screen and (min-width: $break-tablet) {
-          width: 100%;
+          height: 110px;
         }
       }
     }
@@ -225,24 +226,24 @@
   transition: $transition;
 }
 
-.winkel-btn img{
+.winkel-btn img {
   padding-top: 10px;
 }
 
-.search-container .aws-container .aws-search-form{
-	width: 0%;
-	float: right !important;
-	overflow: hidden;
-	transition: width 300ms ease-in-out;
+.search-container .aws-container .aws-search-form {
+  width: 0%;
+  float: right !important;
+  overflow: hidden;
+  transition: width 300ms ease-in-out;
 }
 
-.search-container .aws-container .aws-search-form.active{
-	width: 100%;
-	transition: width 300ms ease-in-out;
+.search-container .aws-container .aws-search-form.active {
+  width: 100%;
+  transition: width 300ms ease-in-out;
 }
 
-.aws-container .aws-search-field{
-	border: none;
-	border-top: 1px solid black;
-	border-bottom: 1px solid black;
+.aws-container .aws-search-field {
+  border: none;
+  border-top: 1px solid black;
+  border-bottom: 1px solid black;
 }
