@@ -61,3 +61,9 @@
     grid-template-columns: 1fr 1fr 1fr 1fr;
   }
 }
+
+.kijker.cta {
+  @media screen and (min-width: $break-tablet) {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
