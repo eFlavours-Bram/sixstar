@@ -131,7 +131,7 @@ get_header();
   <div class="product-categories">
     <!-- exemple Category KAART -->
     <?php
-    $cats = get_categories('taxonomy=product_cat&type=product');
+    $cats = get_categories('taxonomy=product_cat&type=product&parent=0');
     foreach ($cats as $cat) : ?>
       <div class="kaart-category">
         <a href="/product-category/<?php echo $cat->slug; ?>" class="foto-cont">
