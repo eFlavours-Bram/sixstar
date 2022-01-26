@@ -2,6 +2,7 @@
 get_header(); ?>
 
 <section class="wrap">
+<?php echo do_shortcode("[breadcrumb]"); ?>
   <div class="headers">
     <h3>Brands</h3>
   </div>

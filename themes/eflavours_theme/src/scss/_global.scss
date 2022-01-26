@@ -181,7 +181,7 @@ img {
     max-height: unset;
   }
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -209,13 +209,11 @@ figcaption {
   margin-top: 10px;
 }
 
-//additions
-
-.kt-blocks-accordion-title {
-  font-family: 'fixturemedium', sans-serif !important;
+.breadcrumb-container ul {
+  display: flex;
 }
-.kt-accordion-id_1a9da5-50
-  .kt-accordion-header-wrap
-  .kt-blocks-accordion-header.kt-accordion-panel-active {
-  border-color: #eeeeee #eeeeee #eeeeee #87cced !important;
+
+.breadcrumb-container li {
+  display: flex;
+  align-items: center;
 }

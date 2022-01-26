@@ -22,6 +22,7 @@ get_header( 'shop' );
 ?>
 <section class="breadcrumbs wrap">
     <?php do_action( 'woocommerce_before_main_content' ); ?>
+	<?php echo do_shortcode("[breadcrumb]"); ?>
 </section>
 <section class="wrap sec-margin">
     <div class="headers">
