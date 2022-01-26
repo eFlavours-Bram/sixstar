@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 *
 	 * @hooked woocommerce_template_loop_category_link_open - 10
 	 */
-	echo '<a href="' . get_the_permalink($category) . '" class="foto-cont">'; 
+	echo '<a href="' . get_term_link( $woo_cat_id, 'product_cat' ) . '" class="foto-cont">'; 
 
     do_action( 'woocommerce_before_subcategory_title', $category );
 
