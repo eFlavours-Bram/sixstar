@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 */
 	echo '<a href="' . get_the_permalink() . '" class="foto-cont">'; 
 
-    the_post_thumbnail();
+    do_action( 'woocommerce_before_subcategory_title', $category );
 
 	/**
 	 * The woocommerce_shop_loop_subcategory_title hook.
