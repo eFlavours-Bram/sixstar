@@ -19,21 +19,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<li class="kijker-kaart-product">
+<div class="kijker-kaart-product">
 	<?php
 	/**
 	 * The woocommerce_before_subcategory hook.
 	 *
 	 * @hooked woocommerce_template_loop_category_link_open - 10
 	 */
-	do_action( 'woocommerce_before_subcategory', $category );
+	echo '<a href="' . get_the_permalink() . '" class="foto-cont">'; 
 
-	/**
-	 * The woocommerce_before_subcategory_title hook.
-	 *
-	 * @hooked woocommerce_subcategory_thumbnail - 10
-	 */
-	do_action( 'woocommerce_before_subcategory_title', $category );
+    the_post_thumbnail();
 
 	/**
 	 * The woocommerce_shop_loop_subcategory_title hook.
@@ -47,11 +42,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 */
 	do_action( 'woocommerce_after_subcategory_title', $category );
 
-	/**
-	 * The woocommerce_after_subcategory hook.
-	 *
-	 * @hooked woocommerce_template_loop_category_link_close - 10
-	 */
-	do_action( 'woocommerce_after_subcategory', $category );
+	echo '</a>';
 	?>
-</li>
+</div>
