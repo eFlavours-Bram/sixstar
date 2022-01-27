@@ -45,6 +45,20 @@
         margin-top: 0;
       }
     }
+    .social {
+      display: flex;
+      a {
+        display: block;
+        margin-right: 15px;
+        padding: 0;
+        line-height: 1;
+        img {
+          display: block;
+          width: 18px;
+          height: 18px;
+        }
+      }
+    }
   }
   &-bottom {
     padding: 10px 0;
