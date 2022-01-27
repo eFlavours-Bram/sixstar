@@ -5,7 +5,6 @@ import objectFitImages from "object-fit-images";
 // import { polyfill } from "seamless-scroll-polyfill";
 import { elementScrollIntoView } from "seamless-scroll-polyfill";
 
-
 // $(document).on("click", 'a[href^="#"]', function (event) {
 //   event.preventDefault();
 
@@ -18,10 +17,6 @@ import { elementScrollIntoView } from "seamless-scroll-polyfill";
 // });
 
 $(document).ready(function () {
-
-  // polyfill();
-  elementScrollIntoView(document.querySelector("#top"), { behavior: "smooth", block: "center", inline: "center" });
-
   $(function () {
     objectFitImages();
   });
@@ -38,6 +33,9 @@ $(document).ready(function () {
     $(".mini-popup").toggleClass("close");
     Cookies.set('mini_banner', "true");
   });
+
+  // polyfill();
+  elementScrollIntoView(document.querySelector("#top"), { behavior: "smooth", block: "center", inline: "center" });
 });
 
 $(document).ready(function () {
