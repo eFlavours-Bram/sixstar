@@ -228,6 +228,19 @@
 
 .winkel-btn {
   transition: $transition;
+  position: relative;
+}
+
+.winkel-btn span {
+  position: absolute;
+  top: 12px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  font-size: 6px;
+  background-color: yellow;
+  color: red;
+  z-index: 2;
 }
 .winkel-btn img {
   padding-top: 10px;

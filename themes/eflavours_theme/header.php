@@ -29,7 +29,7 @@
 		<!-- header 1st section / top menu & language menu-->
 		<div class="header-top">
 			<div class="wrap">
-					<?php echo the_custom_logo(); ?>
+				<?php echo the_custom_logo(); ?>
 				<div class="right">
 					<div class="icon-cont">
 						<div class="search-container">
@@ -43,6 +43,7 @@
 
 						$count = WC()->cart->cart_contents_count; ?>
 						<a class="winkel-btn" href="<?php echo wc_get_cart_url() ?>" title="<?php _e('View your shopping cart'); ?>">
+							<span>2</span>
 							<img src="<?php echo get_template_directory_uri(); ?>/dist/img/winkel-bag.svg" alt="#" />
 						</a>
 					<?php } ?>
@@ -61,31 +62,31 @@
 		</div>
 		<!-- header 2nd section / input and shopping bag-->
 		<div class="header-mid hide-tot-tablet">
-			<?php if(function_exists('ubermenu')): 
-				 ubermenu( 'main' , array( 'theme_location' => 'menu-1' ) );
-			 else : ?>
-			<div class="wrap">
-				<nav class="main-menu-nav">
-					<?php wp_nav_menu(array('theme_location' => 'menu-1', 'menu_class' => 'main-menu', 'container' => false));  ?>
-				</nav>
-			</div>
+			<?php if (function_exists('ubermenu')) :
+				ubermenu('main', array('theme_location' => 'menu-1'));
+			else : ?>
+				<div class="wrap">
+					<nav class="main-menu-nav">
+						<?php wp_nav_menu(array('theme_location' => 'menu-1', 'menu_class' => 'main-menu', 'container' => false));  ?>
+					</nav>
+				</div>
 			<?php endif; ?>
 		</div>
 		<!-- header 3rd section / menu / MOBILE HEADER-->
-		<?php if (get_field('show_banner', 'options')): ?>
-		<div class="mini-popup <?php if(($_COOKIE["mini_banner"])) : ?>close<?php endif; ?>">
-			<div class="wrap">
-			<div class="mini-popup-content">
-				<p><?php echo get_field('banner_text', 'options'); ?></p>
-				<?php $link = get_field('banner_link', 'options'); ?>
-				<a href="<?php echo $link['url']; ?>" class="shop-now"><?php echo $link['title']; ?></a>
-			</div>
-			<a class="cross-img">
-				<img src="<?php echo get_template_directory_uri(); ?>/dist/icons/cross.png" alt="" />
-			</a>
-			</div>
-			<div class="texture">
-			<img src="<?php echo get_template_directory_uri(); ?>/dist/img/textuur-bl.svg" alt="" />
-			</div>
-		<?php endif; ?>
+		<?php if (get_field('show_banner', 'options')) : ?>
+			<div class="mini-popup <?php if (($_COOKIE["mini_banner"])) : ?>close<?php endif; ?>">
+				<div class="wrap">
+					<div class="mini-popup-content">
+						<p><?php echo get_field('banner_text', 'options'); ?></p>
+						<?php $link = get_field('banner_link', 'options'); ?>
+						<a href="<?php echo $link['url']; ?>" class="shop-now"><?php echo $link['title']; ?></a>
+					</div>
+					<a class="cross-img">
+						<img src="<?php echo get_template_directory_uri(); ?>/dist/icons/cross.png" alt="" />
+					</a>
+				</div>
+				<div class="texture">
+					<img src="<?php echo get_template_directory_uri(); ?>/dist/img/textuur-bl.svg" alt="" />
+				</div>
+			<?php endif; ?>
 	</header>
