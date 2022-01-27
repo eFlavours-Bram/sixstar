@@ -233,14 +233,15 @@
 
 .winkel-btn span {
   position: absolute;
-  top: 12px;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  font-size: 6px;
-  background-color: yellow;
-  color: red;
-  z-index: 2;
+  top: 19px;
+  bottom: 12px;
+  left: 50%;
+  right: 3px;
+  font-size: 16px;
+  line-height: 1;
+  color: #f00;
+  z-index: -1;
+  transform: translate(-50%, 0px);
 }
 .winkel-btn img {
   padding-top: 10px;
