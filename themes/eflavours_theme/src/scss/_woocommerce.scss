@@ -1,0 +1,49 @@
+.shop_table {
+  width: 100%;
+  max-width: 1300px;
+  padding: 10px;
+  border: 1px solid #000;
+  border-spacing: 10px;
+  border-collapse: separate;
+  margin: 50px auto;
+  @media screen and (min-width: $break-tablet) {
+    padding: 30px;
+  }
+  .coupon {
+    label {
+    }
+    input {
+      margin: 0 10px;
+      font: inherit;
+      background-color: transparent;
+      border: 1px solid #000;
+      color: $primary-color;
+    }
+    input::placeholder {
+      font: inherit;
+      background-color: transparent;
+    }
+    button {
+      font: inherit;
+      background-color: transparent;
+      border: 1px solid #000;
+      color: $primary-color;
+      &:hover {
+        background-color: #000;
+        color: $white;
+      }
+    }
+  }
+}
+.woocommerce-cart-form__cart-item.cart_item {
+  td {
+    text-align: center;
+  }
+  .product-thumbnail {
+    height: 60px;
+    max-width: 130px;
+    img {
+      object-fit: contain;
+    }
+  }
+}
