@@ -184,8 +184,8 @@ add_shortcode('address', 'adres_func');
 
 function socials_func($atts)
 {
-	return '<div class="social"><a href="' . get_field('facebook', 'options') . ' " target="_blank" rel="noopener"><img src="' . get_template_directory_uri() . '/dist/icons/iconmonstr-facebook-wit.svg" alt="" /></a>
-	<a href="' . get_field('instagram', 'options') . '" target="_blank" rel="noopener"><img src="' . get_template_directory_uri() . '/dist/icons/iconmonstr-instagram-wit.svg" alt="" /></a></div>';
+	return '<div class="social"><a href="' . get_field('facebook', 'options') . ' " target="_blank" rel="noopener"><img src="' . get_template_directory_uri() . '/dist/icons/iconmonstr-facebook-1.svg" alt="" /></a>
+	<a href="' . get_field('instagram', 'options') . '" target="_blank" rel="noopener"><img src="' . get_template_directory_uri() . '/dist/icons/iconmonstr-instagram-11.svg" alt="" /></a></div>';
 }
 add_shortcode('socials', 'socials_func');
 
