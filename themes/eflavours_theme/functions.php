@@ -138,17 +138,6 @@ function eflavours_theme_scripts() {
 }
 add_action( 'wp_enqueue_scripts', 'eflavours_theme_scripts' );
 
-//add socials to menu
-
-add_filter('wp_nav_menu_items', 'add_socials_to_menu', 10, 2);
-function add_socials_to_menu($items, $args)
-{
-	if ($args->theme_location == 'menu-1' || $args->theme_location == 'menu-2') {
-		$items .= '<li class="social"><a href="'. get_field('facebook', 'options') .' " target="_blank" rel="noopener"><img src="'. get_template_directory_uri() .'/dist/icons/iconmonstr-facebook-1.svg" alt="" /></a>
-		<a href="'. get_field('instagram', 'options') .'" target="_blank" rel="noopener"><img src="'. get_template_directory_uri() .'/dist/icons/iconmonstr-instagram-11.svg" alt="" /></a></li>';
-	}
-	return $items;
-}
 
 //active state menu class
 add_filter('nav_menu_css_class' , 'special_nav_class' , 10 , 2);
