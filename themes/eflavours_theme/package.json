@@ -43,12 +43,13 @@
     "webpack-stream": "^6.1.2"
   },
   "dependencies": {
+    "graceful-fs": "4.2.2",
     "jquery": "^3.5.1",
     "jquery-ui": "^1.12.1",
     "node-sass": "^6.0.1",
     "object-fit-images": "^3.2.4",
-    "slick-carousel": "^1.8.1",
-    "graceful-fs": "4.2.2"
+    "seamless-scroll-polyfill": "^2.1.6",
+    "slick-carousel": "^1.8.1"
   },
   "rtlcssConfig": {
     "options": {

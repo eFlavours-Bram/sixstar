@@ -2,6 +2,8 @@ import $ from "jquery";
 import "jquery-ui/ui/widgets/tabs";
 import "slick-carousel";
 import objectFitImages from "object-fit-images";
+import { polyfill } from "seamless-scroll-polyfill";
+
 
 // $(document).on("click", 'a[href^="#"]', function (event) {
 //   event.preventDefault();
@@ -15,6 +17,9 @@ import objectFitImages from "object-fit-images";
 // });
 
 $(document).ready(function () {
+
+  polyfill();
+
   $(function () {
     objectFitImages();
   });
