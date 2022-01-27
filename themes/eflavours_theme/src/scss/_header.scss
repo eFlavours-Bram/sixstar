@@ -51,8 +51,15 @@
       margin-left: 10px;
       li {
         margin-left: 25px;
+        transition: $transition;
         a {
           text-transform: none;
+          transition: $transition;
+        }
+      }
+      li:hover {
+        a {
+          color: $blue;
         }
       }
     }

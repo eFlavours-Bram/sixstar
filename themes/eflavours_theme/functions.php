@@ -1,4 +1,5 @@
 <?php
+
 /**
  * eflavours_theme functions and definitions
  *
@@ -7,12 +8,12 @@
  * @package eflavours_theme
  */
 
-if ( ! defined( '_S_VERSION' ) ) {
+if (!defined('_S_VERSION')) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.0.0' );
+	define('_S_VERSION', '1.0.0');
 }
 
-if ( ! function_exists( 'eflavours_theme_setup' ) ) :
+if (!function_exists('eflavours_theme_setup')) :
 	/**
 	 * Sets up theme defaults and registers support for various WordPress features.
 	 *
@@ -20,17 +21,18 @@ if ( ! function_exists( 'eflavours_theme_setup' ) ) :
 	 * runs before the init hook. The init hook is too late for some features, such
 	 * as indicating support for post thumbnails.
 	 */
-	function eflavours_theme_setup() {
+	function eflavours_theme_setup()
+	{
 		/*
 		 * Make theme available for translation.
 		 * Translations can be filed in the /languages/ directory.
 		 * If you're building a theme based on eflavours_theme, use a find and replace
 		 * to change 'eflavours_theme' to the name of your theme in all the template files.
 		 */
-		load_theme_textdomain( 'eflavours_theme', get_template_directory() . '/languages' );
+		load_theme_textdomain('eflavours_theme', get_template_directory() . '/languages');
 
 		// Add default posts and comments RSS feed links to head.
-		add_theme_support( 'automatic-feed-links' );
+		add_theme_support('automatic-feed-links');
 
 		/*
 		 * Let WordPress manage the document title.
@@ -38,22 +40,22 @@ if ( ! function_exists( 'eflavours_theme_setup' ) ) :
 		 * hard-coded <title> tag in the document head, and expect WordPress to
 		 * provide it for us.
 		 */
-		add_theme_support( 'title-tag' );
+		add_theme_support('title-tag');
 
 		/*
 		 * Enable support for Post Thumbnails on posts and pages.
 		 *
 		 * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
 		 */
-		add_theme_support( 'post-thumbnails' );
+		add_theme_support('post-thumbnails');
 
 		// This theme uses wp_nav_menu() in one location.
 		register_nav_menus(
 			array(
-				'menu-1' => esc_html__( 'Primary', 'eflavours_theme' ),
-				'menu-2' => esc_html__( 'Mobile Primary', 'eflavours_theme' ),
-				'header-menu' => esc_html__( 'Header', 'eflavours_theme' ),
-				'voorwaarden' => esc_html__( 'conditions', 'eflavours_theme' ),
+				'menu-1' => esc_html__('Primary', 'eflavours_theme'),
+				'menu-2' => esc_html__('Mobile Primary', 'eflavours_theme'),
+				'header-menu' => esc_html__('Header', 'eflavours_theme'),
+				'voorwaarden' => esc_html__('conditions', 'eflavours_theme'),
 			)
 		);
 
@@ -87,7 +89,7 @@ if ( ! function_exists( 'eflavours_theme_setup' ) ) :
 		);
 
 		// Add theme support for selective refresh for widgets.
-		add_theme_support( 'customize-selective-refresh-widgets' );
+		add_theme_support('customize-selective-refresh-widgets');
 
 		/**
 		 * Add support for core custom logo.
@@ -103,16 +105,16 @@ if ( ! function_exists( 'eflavours_theme_setup' ) ) :
 				'flex-height' => true,
 			)
 		);
-		function _themename_admin_menu(){
+		function _themename_admin_menu()
+		{
 
-			remove_menu_page( 'edit.php' );                   //Posts
-			remove_menu_page( 'edit-comments.php' );          //Comments			 
-		  }
+			remove_menu_page('edit.php');                   //Posts
+			remove_menu_page('edit-comments.php');          //Comments			 
+		}
 		add_action('admin_menu', '_themename_admin_menu');
-
 	}
 endif;
-add_action( 'after_setup_theme', 'eflavours_theme_setup' );
+add_action('after_setup_theme', 'eflavours_theme_setup');
 
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.
@@ -121,67 +123,75 @@ add_action( 'after_setup_theme', 'eflavours_theme_setup' );
  *
  * @global int $content_width
  */
-function eflavours_theme_content_width() {
-	$GLOBALS['content_width'] = apply_filters( 'eflavours_theme_content_width', 640 );
+function eflavours_theme_content_width()
+{
+	$GLOBALS['content_width'] = apply_filters('eflavours_theme_content_width', 640);
 }
-add_action( 'after_setup_theme', 'eflavours_theme_content_width', 0 );
+add_action('after_setup_theme', 'eflavours_theme_content_width', 0);
 
 
 /**
  * Enqueue scripts and styles.
  */
-function eflavours_theme_scripts() {
-	wp_enqueue_style( '_themename-stylesheet', get_template_directory_uri() . '/dist/css/app.css', array(), '1.0.0', 'all' );
+function eflavours_theme_scripts()
+{
+	wp_enqueue_style('_themename-stylesheet', get_template_directory_uri() . '/dist/css/app.css', array(), '1.0.0', 'all');
 
-	wp_register_script( '_themename-scripts', get_template_directory_uri() . '/dist/js/app.js', array("jquery"), '1.0.0', true);
-	wp_enqueue_script( '_themename-scripts' );  
+	wp_register_script('_themename-scripts', get_template_directory_uri() . '/dist/js/app.js', array("jquery"), '1.0.0', true);
+	wp_enqueue_script('_themename-scripts');
 }
-add_action( 'wp_enqueue_scripts', 'eflavours_theme_scripts' );
+add_action('wp_enqueue_scripts', 'eflavours_theme_scripts');
 
 
 //active state menu class
-add_filter('nav_menu_css_class' , 'special_nav_class' , 10 , 2);
+add_filter('nav_menu_css_class', 'special_nav_class', 10, 2);
 
-function special_nav_class ($classes, $item) {
-  if (in_array('current-menu-item', $classes) ){
-    $classes[] = 'active ';
-  }
-  return $classes;
+function special_nav_class($classes, $item)
+{
+	if (in_array('current-menu-item', $classes)) {
+		$classes[] = 'active ';
+	}
+	return $classes;
 }
 
 //logo class
 
-add_filter( 'get_custom_logo', 'change_logo_class' );
+add_filter('get_custom_logo', 'change_logo_class');
 
 
-function change_logo_class( $html ) {
+function change_logo_class($html)
+{
 
-    $html = str_replace( 'custom-logo-link', 'logo-cont', $html );
+	$html = str_replace('custom-logo-link', 'logo-cont', $html);
 
-    return $html;
+	return $html;
 }
 
-add_filter( 'woocommerce_subcategory_count_html', '__return_null' );
+add_filter('woocommerce_subcategory_count_html', '__return_null');
 
 //custom shortcodes
-function hours_func( $atts ){
-    return get_field('opening_hours', 'options') ;
-  }
-  add_shortcode( 'hours', 'hours_func' );
+function hours_func($atts)
+{
+	return get_field('opening_hours', 'options');
+}
+add_shortcode('hours', 'hours_func');
 
-  function adres_func( $atts ){
-    return get_field('adres', 'options').'</br><a href="mailto:' . get_field('mail', 'options') . '">'. get_field('mail', 'options') .'</a></br><a href="tel:' . get_field('mobile', 'options') . '">'. get_field('mobile', 'options') .'</a>';
-  }
-  add_shortcode( 'address', 'adres_func' );
-  
-  function socials_func( $atts ){
-    return '<div class="social"><a href="'. get_field('facebook', 'options') .' " target="_blank" rel="noopener"><img src="'. get_template_directory_uri() .'/dist/icons/iconmonstr-facebook-1.svg" alt="" /></a>
-	<a href="'. get_field('instagram', 'options') .'" target="_blank" rel="noopener"><img src="'. get_template_directory_uri() .'/dist/icons/iconmonstr-instagram-11.svg" alt="" /></a></div>';
-  }
-  add_shortcode( 'socials', 'socials_func' );
+function adres_func($atts)
+{
+	return get_field('adres', 'options') . '</br><a href="mailto:' . get_field('mail', 'options') . '">' . get_field('mail', 'options') . '</a></br><a href="tel:' . get_field('mobile', 'options') . '">' . get_field('mobile', 'options') . '</a>';
+}
+add_shortcode('address', 'adres_func');
+
+function socials_func($atts)
+{
+	return '<div class="social"><a href="' . get_field('facebook', 'options') . ' " target="_blank" rel="noopener"><img src="' . get_template_directory_uri() . '/dist/icons/iconmonstr-facebook-wit.svg" alt="" /></a>
+	<a href="' . get_field('instagram', 'options') . '" target="_blank" rel="noopener"><img src="' . get_template_directory_uri() . '/dist/icons/iconmonstr-instagram-wit.svg" alt="" /></a></div>';
+}
+add_shortcode('socials', 'socials_func');
 
 // custom taxonomy
-function taxonomy_function(){
+function taxonomy_function()
+{
 	$labels = array(
 		'name'                       => 'Collections',
 		'singular_name'              => 'Collection',
@@ -207,7 +217,7 @@ function taxonomy_function(){
 		'show_in_nav_menus'          => true,
 		'show_tagcloud'              => true,
 	);
-	register_taxonomy( 'collection', 'product', $args );
+	register_taxonomy('collection', 'product', $args);
 
 	$labels = array(
 		'name'                       => 'Brands',
@@ -234,7 +244,7 @@ function taxonomy_function(){
 		'show_in_nav_menus'          => true,
 		'show_tagcloud'              => true,
 	);
-	register_taxonomy( 'brands', 'product', $args );
+	register_taxonomy('brands', 'product', $args);
 
 	$labels = array(
 		'name'                       => 'Collections',
@@ -261,7 +271,7 @@ function taxonomy_function(){
 		'show_in_nav_menus'          => true,
 		'show_tagcloud'              => true,
 	);
-	register_taxonomy( 'collection', 'product', $args );
+	register_taxonomy('collection', 'product', $args);
 	$labels = array(
 		'name'                       => 'Types',
 		'singular_name'              => 'Type',
@@ -287,7 +297,7 @@ function taxonomy_function(){
 		'show_in_nav_menus'          => true,
 		'show_tagcloud'              => true,
 	);
-	register_taxonomy( 'type', 'product', $args );
+	register_taxonomy('type', 'product', $args);
 	$labels = array(
 		'name'                       => 'Bouwjaren',
 		'singular_name'              => 'Bouwjaar',
@@ -313,49 +323,49 @@ function taxonomy_function(){
 		'show_in_nav_menus'          => true,
 		'show_tagcloud'              => true,
 	);
-	register_taxonomy( 'bouwjaar', 'product', $args );
-	
+	register_taxonomy('bouwjaar', 'product', $args);
 }
-add_action( 'init', 'taxonomy_function', 0 );
+add_action('init', 'taxonomy_function', 0);
 
 add_theme_support('woocommerce');
 
-add_filter( 'woocommerce_enqueue_styles', '__return_false' );
+add_filter('woocommerce_enqueue_styles', '__return_false');
 
-function woocommerce_quantity_input($data = null) {
+function woocommerce_quantity_input($data = null)
+{
 	global $product;
 	if (!$data) {
-	$defaults = array(
-	'input_name'   => 'quantity',
-	'input_value'   => '1',
-	'max_value'     => apply_filters( 'woocommerce_quantity_input_max', '', $product ),
-	'min_value'     => apply_filters( 'woocommerce_quantity_input_min', '', $product ),
-	'step'         => apply_filters( 'woocommerce_quantity_input_step', '1', $product ),
-	);
+		$defaults = array(
+			'input_name'   => 'quantity',
+			'input_value'   => '1',
+			'max_value'     => apply_filters('woocommerce_quantity_input_max', '', $product),
+			'min_value'     => apply_filters('woocommerce_quantity_input_min', '', $product),
+			'step'         => apply_filters('woocommerce_quantity_input_step', '1', $product),
+		);
 	} else {
-	$defaults = array(
-	'input_name'   => $data['input_name'],
-	'input_value'   => $data['input_value'],
-	'step'         => apply_filters( 'cw_woocommerce_quantity_input_step', '1', $product ),
-	'max_value'     => apply_filters( 'cw_woocommerce_quantity_input_max', '', $product ),
-	'min_value'     => apply_filters( 'cw_woocommerce_quantity_input_min', '', $product ),
-	);
+		$defaults = array(
+			'input_name'   => $data['input_name'],
+			'input_value'   => $data['input_value'],
+			'step'         => apply_filters('cw_woocommerce_quantity_input_step', '1', $product),
+			'max_value'     => apply_filters('cw_woocommerce_quantity_input_max', '', $product),
+			'min_value'     => apply_filters('cw_woocommerce_quantity_input_min', '', $product),
+		);
 	}
-	if ( ! empty( $defaults['min_value'] ) )
-	$min = $defaults['min_value'];
+	if (!empty($defaults['min_value']))
+		$min = $defaults['min_value'];
 	else $min = 1;
-	if ( ! empty( $defaults['max_value'] ) )
-	$max = $defaults['max_value'];
+	if (!empty($defaults['max_value']))
+		$max = $defaults['max_value'];
 	else $max = 15;
-	if ( ! empty( $defaults['step'] ) )
-	$step = $defaults['step'];
+	if (!empty($defaults['step']))
+		$step = $defaults['step'];
 	else $step = 1;
 	$options = '';
-	for ( $count = $min; $count <= $max; $count = $count+$step ) {
-	$selected = $count === $defaults['input_value'] ? ' selected' : '';
-	$options .= '<option value="' . $count . '"'.$selected.'>' . $count . '</option>';
+	for ($count = $min; $count <= $max; $count = $count + $step) {
+		$selected = $count === $defaults['input_value'] ? ' selected' : '';
+		$options .= '<option value="' . $count . '"' . $selected . '>' . $count . '</option>';
 	}
-	echo '<div class="selectie"><select name="' . esc_attr( $defaults['input_name'] ) . '" title="' . _x( 'Qty', 'Product Description', 'woocommerce' ) . '">' . $options . '</select></div>';
+	echo '<div class="selectie"><select name="' . esc_attr($defaults['input_name']) . '" title="' . _x('Qty', 'Product Description', 'woocommerce') . '">' . $options . '</select></div>';
 }
 
 if (function_exists('acf_add_options_page')) {
