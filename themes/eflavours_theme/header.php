@@ -61,9 +61,15 @@
 		</div>
 		<!-- header 2nd section / input and shopping bag-->
 		<div class="header-mid hide-tot-tablet">
+			<?php if(function_exists('ubermenu')): 
+				 ubermenu( 'main' , array( 'theme_location' => 'menu-1' ) );
+			 else : ?>
+			<div class="wrap">
 				<nav class="main-menu-nav">
 					<?php wp_nav_menu(array('theme_location' => 'menu-1', 'menu_class' => 'main-menu', 'container' => false));  ?>
 				</nav>
+			</div>
+			<?php endif; ?>
 		</div>
 		<!-- header 3rd section / menu / MOBILE HEADER-->
 		<?php if (get_field('show_banner', 'options')): ?>
