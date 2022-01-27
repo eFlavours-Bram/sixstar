@@ -181,7 +181,7 @@ img {
     max-height: unset;
   }
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
@@ -217,3 +217,5 @@ figcaption {
   display: flex !important;
   align-items: center;
 }
+
+// ============================================
