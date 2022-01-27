@@ -48,8 +48,6 @@ $(document).ready(function () {
 $(document).ready(function () {
   $('.search-btn').click(function () {
     $('.aws-search-form').toggleClass('active');
-    $('.search-btn img').css(
-      "transform", "rotate(45deg)"
-    );
+    $(this).toggleClass('open');
   });
 });

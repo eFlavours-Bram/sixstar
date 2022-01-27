@@ -257,3 +257,12 @@
   border-bottom: 1px solid black;
   background-color: transparent;
 }
+.search-btn {
+  transition: $transition;
+}
+.search-btn.open {
+  transition: $transition;
+  img {
+    transform: rotate(45deg);
+  }
+}
