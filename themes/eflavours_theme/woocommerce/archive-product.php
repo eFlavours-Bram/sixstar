@@ -30,6 +30,11 @@ get_header( 'shop' );
 		<h3><?php woocommerce_page_title(); ?></h3>
 	<?php endif; ?> 
     </div>
+	<div class="filters">
+	<?php $filter_hook = get_category_filter(get_queried_object_id()); 
+		if ($filter_hook) { do_action( $filter_hook ); } else { do_action( 'filter_default' ); }
+	?>				
+	</div>		
     <div class="kijker">
 <?php
 if ( woocommerce_product_loop() ) {

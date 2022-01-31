@@ -371,3 +371,24 @@ function woocommerce_quantity_input($data = null)
 if (function_exists('acf_add_options_page')) {
 	acf_add_options_page();
 }
+
+function get_category_filter($catid) {
+	$filterhook = "";
+	$filterhook = get_field('product_cat_filter_hook', 'product_cat_'.$catid); 
+	if (!$filterhook) {
+		$cat_parent_id=0;
+		while ($catid!=null & $catid!=0) {
+			$current_term = get_term($catid); 
+			$catid = $current_term->parent; 
+			if($catid!=null & $catid!=0){
+				$cat_parent_id = $catid;
+			} else;{
+				$cat_parent_id = $current_term->term_id;
+			}
+		}
+		$filterhook = get_field('product_cat_filter_hook', 'product_cat_'.$cat_parent_id);
+	}
+	return $filterhook;
+}
+
+?>
