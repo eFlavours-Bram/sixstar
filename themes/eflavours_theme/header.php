@@ -43,7 +43,9 @@
 
 						$count = WC()->cart->cart_contents_count; ?>
 						<a class="winkel-btn" href="<?php echo wc_get_cart_url() ?>" title="<?php _e('View your shopping cart'); ?>">
-							<span>2</span>
+							<?php if($count > 0): ?>
+							<span><?php echo esc_html($count); ?></span>
+							<?php endif; ?>
 							<img src="<?php echo get_template_directory_uri(); ?>/dist/img/winkel-bag.svg" alt="#" />
 						</a>
 					<?php } ?>
