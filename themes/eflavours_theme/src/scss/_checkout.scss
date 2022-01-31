@@ -15,7 +15,7 @@
   }
 }
 .woocommerce-checkout-review-order {
-  table {
+  &-table {
     margin: 1em 0;
     tbody {
       font-size: inherit;
@@ -27,6 +27,7 @@
     margin: 1em 0;
   }
 }
+
 //place order button
 #place_order {
   margin: 0;
@@ -122,10 +123,6 @@
   margin: 0 20px !important;
 }
 
-#order_review_heading {
-  margin-bottom: 1rem;
-}
-
 .woocommerce-notice {
   margin-bottom: 2rem;
 }
@@ -136,8 +133,10 @@
 }
 .woocommerce .col2-set .col-1,
 .woocommerce-page .col2-set .col-1 {
-  float: left;
-  width: 48%;
+  @media screen and (min-width: $break-tablet) {
+    float: left;
+    width: 48%;
+  }
 }
 .woocommerce form .form-row {
   padding: 3px;
@@ -145,18 +144,24 @@
 }
 .woocommerce form .form-row-first,
 .woocommerce-page form .form-row-first {
-  float: left;
+  @media screen and (min-width: $break-tablet) {
+    float: left;
+  }
 }
 .woocommerce form .form-row-first,
 .woocommerce form .form-row-last,
 .woocommerce-page form .form-row-first,
 .woocommerce-page form .form-row-last {
-  width: 47%;
-  overflow: visible;
+  @media screen and (min-width: $break-tablet) {
+    width: 47%;
+    overflow: visible;
+  }
 }
 .woocommerce form .form-row-last,
 .woocommerce-page form .form-row-last {
-  float: right;
+  @media screen and (min-width: $break-tablet) {
+    float: right;
+  }
 }
 
 .woocommerce form .form-row label {
@@ -188,17 +193,22 @@
 #add_payment_method .checkout .col-2 .notes,
 .woocommerce-cart .checkout .col-2 .notes,
 .woocommerce-checkout .checkout .col-2 .notes {
-  clear: left;
+  @media screen and (min-width: $break-tablet) {
+    clear: left;
+  }
 }
 
 .woocommerce .col2-set .col-2,
 .woocommerce-page .col2-set .col-2 {
-  float: right;
-  width: 48%;
+  @media screen and (min-width: $break-tablet) {
+    float: right;
+    width: 48%;
+  }
 }
 
 .woocommerce #order_review_heading {
   clear: both;
+  padding-top: 2em;
 }
 
 .wc_payment_methods.payment_methods {
