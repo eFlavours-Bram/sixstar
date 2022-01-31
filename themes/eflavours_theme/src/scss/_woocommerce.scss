@@ -1,49 +1,104 @@
-.shop_table {
-  width: 100%;
-  max-width: 1300px;
-  padding: 10px;
-  border: 1px solid #000;
-  border-spacing: 10px;
-  border-collapse: separate;
-  margin: 50px auto;
-  @media screen and (min-width: $break-tablet) {
-    padding: 30px;
+//cart page tables
+
+// .shop_table {
+//   width: 100%;
+//   max-width: 1300px;
+//   padding: 10px;
+//   border: 1px solid #000;
+//   border-spacing: 10px;
+//   border-collapse: separate;
+//   margin: 50px auto;
+//   @media screen and (min-width: $break-tablet) {
+//     padding: 30px;
+//   }
+//   .coupon {
+//     label {
+//     }
+//     input {
+//       margin: 0 10px;
+//       font: inherit;
+//       background-color: transparent;
+//       border: 1px solid #000;
+//       color: $primary-color;
+//     }
+//     input::placeholder {
+//       font: inherit;
+//       background-color: transparent;
+//     }
+//     button {
+//       font: inherit;
+//       background-color: transparent;
+//       border: 1px solid #000;
+//       color: $primary-color;
+//       &:hover {
+//         background-color: #000;
+//         color: $white;
+//       }
+//     }
+//   }
+// }
+// .woocommerce-cart-form__cart-item.cart_item {
+//   td {
+//     text-align: center;
+//     vertical-align: middle;
+//   }
+//   .product-remove {
+//     vertical-align: middle;
+//     a.remove {
+//       display: block;
+//       font-size: 1.5em;
+//       height: 1em;
+//       width: 1em;
+//       text-align: center;
+//       line-height: 1;
+//       border-radius: 100%;
+//       color: $primary-color !important;
+//       text-decoration: none;
+//       font-weight: 700;
+//       border: 0;
+//     }
+//   }
+//   .product-thumbnail {
+//     min-width: 32px;
+//     vertical-align: middle;
+//     img {
+//       object-fit: contain;
+//       width: 32px;
+//       box-shadow: none;
+//       height: auto;
+//     }
+//   }
+// }
+
+//single-product page message
+.woocommerce-notices-wrapper {
+  // wrap
+  width: 90%;
+  margin-right: auto;
+  margin-left: auto;
+  @media screen and (min-width: $break-phone) {
+    width: 85%;
   }
-  .coupon {
-    label {
-    }
-    input {
-      margin: 0 10px;
-      font: inherit;
-      background-color: transparent;
-      border: 1px solid #000;
-      color: $primary-color;
-    }
-    input::placeholder {
-      font: inherit;
-      background-color: transparent;
-    }
-    button {
-      font: inherit;
-      background-color: transparent;
-      border: 1px solid #000;
-      color: $primary-color;
-      &:hover {
-        background-color: #000;
-        color: $white;
-      }
-    }
+
+  .woocommerce-message {
+    padding: 1em 2em 1em 3.5em;
+    position: relative;
+    background-color: #f7f6f7;
+    color: #515151;
+    border-top: 3px solid $blue;
+    list-style: none outside;
+    word-wrap: break-word;
+    width: auto;
+    margin: 0 0 2em;
   }
-}
-.woocommerce-cart-form__cart-item.cart_item {
-  td {
-    text-align: center;
-  }
-  .product-thumbnail {
-    height: 60px;
-    max-width: 130px;
-    img {
-      object-fit: contain;
-    }
+  .woocommerce-message::before {
+    font-family: WooCommerce;
+    // content: '\e028';
+    content: '\e015';
+    display: inline-block;
+    position: absolute;
+    top: 1em;
+    left: 1.5em;
+    color: $blue;
   }
 }
