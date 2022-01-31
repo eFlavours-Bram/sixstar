@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The template for displaying product category thumbnails within loops
  *
@@ -15,10 +16,11 @@
  * @version 4.7.0
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
 	exit;
 }
 ?>
+<!-- <div class="kijker"> -->
 <div class="kijker-kaart-product">
 	<?php
 	/**
@@ -26,22 +28,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 *
 	 * @hooked woocommerce_template_loop_category_link_open - 10
 	 */
-	echo '<a href="' . get_term_link( $category, 'product_cat' ) . '" class="foto-cont">'; 
+	echo '<a href="' . get_term_link($category, 'product_cat') . '" class="foto-cont">';
 
-    do_action( 'woocommerce_before_subcategory_title', $category );
+	do_action('woocommerce_before_subcategory_title', $category);
 
 	/**
 	 * The woocommerce_shop_loop_subcategory_title hook.
 	 *
 	 * @hooked woocommerce_template_loop_category_title - 10
 	 */
-	do_action( 'woocommerce_shop_loop_subcategory_title', $category );
+	do_action('woocommerce_shop_loop_subcategory_title', $category);
 
 	/**
 	 * The woocommerce_after_subcategory_title hook.
 	 */
-	do_action( 'woocommerce_after_subcategory_title', $category );
+	do_action('woocommerce_after_subcategory_title', $category);
 
 	echo '</a>';
 	?>
 </div>
+<!-- </div> -->
