@@ -146,12 +146,19 @@ input[type='number']::-webkit-outer-spin-button {
 }
 
 .cart-collaterals {
-  @media screen and (min-width: $break-tablet) {
-    width: 50%;
-    align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  .cart_totals {
+    @media screen and (min-width: $break-tablet) {
+      width: 50%;
+      align-self: flex-end;
+    }
   }
   table {
     margin: 50px auto;
+  }
+  h2 {
+    margin: 1em 0;
   }
 }
 
