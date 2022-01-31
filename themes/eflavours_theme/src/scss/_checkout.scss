@@ -17,8 +17,12 @@
 .woocommerce-checkout-review-order {
   &-table {
     margin: 1em 0;
-    tbody {
-      font-size: inherit;
+    tbody,
+    tfoot {
+      font-size: 1.4rem;
+      @media screen and (min-width: $break-tablet) {
+        font-size: inherit;
+      }
     }
   }
 }
