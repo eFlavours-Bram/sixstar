@@ -1,4 +1,4 @@
-.winkel-form {
+.woocommerce-cart-form {
   margin: 100px auto;
 }
 
@@ -11,7 +11,11 @@ table {
   width: 100%;
   border-collapse: collapse;
 }
-
+th,
+td {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
 .shop_table {
   thead {
     font-size: 1.6rem;
@@ -37,6 +41,8 @@ table {
       }
     }
     .product-thumbnail {
+      min-width: 32px;
+      vertical-align: middle;
       a {
         display: inline-block;
 
@@ -44,13 +50,18 @@ table {
           display: inline-block;
           object-fit: contain;
           max-height: 100%;
+          height: auto;
+          width: 32px;
+          box-shadow: none;
         }
       }
       @media screen and (max-width: $break-phone) {
         display: none;
       }
     }
+
     .product-remove {
+      vertical-align: middle;
       font-size: 3rem;
       padding-left: 16px;
       color: $blue;
@@ -86,87 +97,13 @@ table {
   }
 }
 
-.totaal-table,
-.order-table,
-.order-det-table {
-  margin-bottom: 100px;
-  width: 100%;
-  float: right;
-  text-align: left;
-  margin-top: 2rem;
-  > p {
-    text-align: end;
-  }
-  .btn-cont {
-    text-align: end;
-  }
-  th,
-  td {
-    width: 50%;
-    padding: 10px;
-  }
-  th {
-    border: 1px solid #58595b;
-    font-weight: normal;
-  }
-}
-.totaal-table {
-  p.bigger {
-    font-size: 1.8rem;
-    margin-bottom: 25px;
-    color: #58595b;
-  }
+//coupon
 
-  .btn-cont {
-    margin-top: 50px;
-  }
-}
-.product-quantity {
-  input {
-    border: 1px solid $primary-color;
-    width: 30px;
-    height: 30px;
-    text-align: center;
-  }
-}
-input[type='number']::-webkit-inner-spin-button,
-input[type='number']::-webkit-outer-spin-button {
-  -webkit-appearance: none !important;
-  appearance: none !important;
-  margin: 0;
-}
-
-th,
-td {
-  overflow-wrap: anywhere;
-}
-// order
-
-.order-table,
-.order-det-table {
-  width: 100%;
-  float: unset;
-  margin: 50px 0;
-  > p {
-    text-align: start;
-  }
-  .btn-cont {
-    text-align: start;
-    margin-top: 50px;
-  }
-}
-
-@media screen and (min-width: $break-tablet) {
-  .totaal-table,
-  .order-table,
-  .order-det-table {
-    width: 48%;
-  }
-}
 .actions {
   position: relative;
   margin: 1rem 0;
   text-align: right;
+  padding: 2em;
   .coupon {
     display: inline-block;
     label {
@@ -181,18 +118,79 @@ td {
       border-radius: 5px;
       border: solid 1px #b9b9b9;
       padding: 10px;
-      margin-right: 25px;
-      margin-top: 4px;
+      margin: 5px 25px 5px 0;
     }
-
-    button {
-      position: relative;
-      margin-left: 20px;
-    }
-  }
-  button {
-    display: inline-block;
-    position: relative;
-    margin: 5px 0;
   }
 }
+
+// product quantity
+
+.product-quantity {
+  input,
+  select {
+    border: 1px solid $primary-color;
+    width: 40px;
+    height: 25px;
+    text-align: center;
+  }
+}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  margin: 0;
+}
+
+.cart-collaterals {
+  table {
+    margin: 50px auto;
+  }
+}
+
+// .totaal-table,
+// .order-table,
+// .order-det-table {
+//   margin-bottom: 100px;
+//   width: 100%;
+//   float: right;
+//   text-align: left;
+//   margin-top: 2rem;
+//   > p {
+//     text-align: end;
+//   }
+//   .btn-cont {
+//     text-align: end;
+//   }
+//   th,
+//   td {
+//     width: 50%;
+//     padding: 10px;
+//   }
+//   th {
+//     border: 1px solid #58595b;
+//     font-weight: normal;
+//   }
+// }
+// @media screen and (min-width: $break-tablet) {
+//   .totaal-table,
+//   .order-table,
+//   .order-det-table {
+//     width: 48%;
+//   }
+// }
+
+// order
+
+// .order-table,
+// .order-det-table {
+//   width: 100%;
+//   float: unset;
+//   margin: 50px 0;
+//   > p {
+//     text-align: start;
+//   }
+//   .btn-cont {
+//     text-align: start;
+//     margin-top: 50px;
+//   }
+// }
