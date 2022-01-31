@@ -3,7 +3,10 @@
   flex-direction: column;
 }
 .woocommerce-cart-form {
-  margin: 100px 0;
+  margin: 30px 0;
+  @media screen and (max-width: $break-phone) {
+    margin: 50px 0 100px 0;
+  }
 }
 
 table,
@@ -73,34 +76,6 @@ td {
   }
 }
 
-.bottom-td {
-  text-align: start;
-  padding: 20px;
-  font-size: 1.3rem;
-
-  color: #58595b;
-  input {
-    float: left;
-    font-family: inherit;
-    font-size: inherit;
-    color: inherit;
-
-    box-shadow: none;
-    border-radius: 5px;
-    border: solid 1px #b9b9b9;
-    padding: 10px;
-    margin-right: 25px;
-  }
-  > p {
-    padding: 10px 0;
-    display: inline-block;
-  }
-  span {
-    float: right;
-    padding: 10px 0;
-  }
-}
-
 //coupon
 
 .actions {
@@ -155,12 +130,41 @@ input[type='number']::-webkit-outer-spin-button {
     }
   }
   table {
-    margin: 50px auto;
+    margin: 1em auto;
   }
   h2 {
     margin: 1em 0;
+    font-size: 3rem;
   }
 }
+
+// .bottom-td {
+//   text-align: start;
+//   padding: 20px;
+//   font-size: 1.3rem;
+
+//   color: #58595b;
+//   input {
+//     float: left;
+//     font-family: inherit;
+//     font-size: inherit;
+//     color: inherit;
+
+//     box-shadow: none;
+//     border-radius: 5px;
+//     border: solid 1px #b9b9b9;
+//     padding: 10px;
+//     margin-right: 25px;
+//   }
+//   > p {
+//     padding: 10px 0;
+//     display: inline-block;
+//   }
+//   span {
+//     float: right;
+//     padding: 10px 0;
+//   }
+// }
 
 // .totaal-table,
 // .order-table,
