@@ -52,17 +52,13 @@
 .input-text#coupon_code {
   max-width: 200px;
   font-family: $primary-font;
-  background-color: #f7f7f7;
-  border: 1px solid #c4c4c4;
+  background-color: rgba($color: $yellow, $alpha: 0.1);
+  border: 1px solid $primary-color;
 }
 
 .woocommerce-Price-amount.amount {
   color: $blue;
   font-weight: 600;
-}
-
-.button {
-  font-family: $primary-font;
 }
 
 .checkout.woocommerce-checkout {
