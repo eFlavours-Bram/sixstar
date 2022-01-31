@@ -9,7 +9,7 @@
     list-style: none outside;
     word-wrap: break-word;
     width: auto;
-    margin: 0 0 2em;
+    margin: 1em 0;
   }
   .woocommerce-message::before {
     font-family: WooCommerce;
@@ -22,7 +22,17 @@
     color: $blue;
   }
 }
-
+.woocommerce-error {
+  padding: 1em 2em 1em 3.5em;
+  position: relative;
+  background-color: #f7f6f7;
+  color: #515151;
+  border-top: 3px solid $yellow;
+  list-style: none outside;
+  word-wrap: break-word;
+  width: auto;
+  margin: 1em 0;
+}
 button,
 .button {
   display: inline-block;

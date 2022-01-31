@@ -1,5 +1,9 @@
+.woocommerce-cart .woocommerce {
+  display: flex;
+  flex-direction: column;
+}
 .woocommerce-cart-form {
-  margin: 100px auto;
+  margin: 100px 0;
 }
 
 table,
@@ -142,6 +146,10 @@ input[type='number']::-webkit-outer-spin-button {
 }
 
 .cart-collaterals {
+  @media screen and (min-width: $break-tablet) {
+    width: 50%;
+    align-self: flex-end;
+  }
   table {
     margin: 50px auto;
   }
