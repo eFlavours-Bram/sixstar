@@ -20,7 +20,7 @@
       border: 1px solid #e0e0e0;
       padding: 20px;
       width: 100%;
-      min-height: 300px;
+      // min-height: 300px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -30,6 +30,7 @@
         display: block;
         width: 100%;
         object-fit: contain;
+        height: unset;
       }
     }
     .loop-img-cont {
@@ -174,10 +175,13 @@
     padding-bottom: 70px;
   }
 }
-
+// single product select size tables
 .variations_form.cart {
   table.variations {
     width: unset;
     border: none;
   }
+}
+.single-product .details {
+  font-size: 1.5rem;
 }
