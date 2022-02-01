@@ -42,7 +42,7 @@
         padding: 5px;
         img {
           width: 100%;
-          min-height: 100px;
+          // min-height: 80px;
           object-fit: contain;
         }
       }
@@ -54,11 +54,11 @@
       }
       .loop-img-cont {
         margin: 15px -15px;
-        .loop-img {
+        .woocommerce-product-gallery__image {
           margin: 15px;
           padding: 15px;
           img {
-            min-height: 160px;
+            // min-height: 120px;
           }
         }
       }
@@ -172,5 +172,12 @@
     margin-bottom: 70px;
     padding-top: 70px;
     padding-bottom: 70px;
+  }
+}
+
+.variations_form.cart {
+  table.variations {
+    width: unset;
+    border: none;
   }
 }
