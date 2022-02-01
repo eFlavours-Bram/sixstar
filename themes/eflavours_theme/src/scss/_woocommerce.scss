@@ -67,3 +67,22 @@ button,
 .prdctfltr_filter {
   z-index: 1 !important;
 }
+
+//ninja forms contact
+#nf-form-1-cont {
+  .nf-field-label label {
+    font: inherit;
+    font-weight: 500;
+  }
+  .nf-form-content input[type='button'] {
+    font-family: 'fixturemedium', sans-serif;
+    font-size: inherit;
+    height: unset;
+  }
+
+  .nf-after-form-content {
+    padding: 5px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+}
