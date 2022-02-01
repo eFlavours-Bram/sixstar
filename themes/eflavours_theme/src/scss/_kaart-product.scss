@@ -28,7 +28,7 @@
       object-fit: contain;
     }
     .product-name {
-      font-size: 2rem;
+      font-size: 1.8rem;
       max-width: 20ch;
       margin: 20px auto;
       line-height: 1.5;
@@ -37,12 +37,12 @@
     .price,
     ins {
       font-family: 'fixturesemibold';
-      font-size: 3rem;
+      font-size: 2.5rem;
       text-decoration: none;
       .reg-price,
       del {
         text-decoration: line-through;
-        font-size: 2rem;
+        font-size: 1.8rem;
         padding-right: 1rem;
         opacity: 0.6;
       }
@@ -51,14 +51,21 @@
 
   @media screen and (min-width: $break-phone) {
     grid-template-columns: 1fr 1fr;
-    &-kaart-product {
-      .foto-cont {
-        // height: 300px;
-      }
-    }
   }
   @media screen and (min-width: $break-tablet) {
     grid-template-columns: 1fr 1fr 1fr 1fr;
+    .product-name {
+      font-size: 2rem;
+    }
+    .product-prijs,
+    .price,
+    ins {
+      font-size: 3rem;
+      .reg-price,
+      del {
+        font-size: 2rem;
+      }
+    }
   }
 }
 
@@ -67,4 +74,9 @@
   @media screen and (min-width: $break-tablet) {
     grid-template-columns: 1fr 1fr 1fr;
   }
+}
+
+ins .woocommerce-Price-amount.amount {
+  color: $primary-color;
+  font-weight: 600;
 }
