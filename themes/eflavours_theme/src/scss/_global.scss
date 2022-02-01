@@ -13,9 +13,9 @@
 html {
   scroll-behavior: smooth;
   font-size: 62.5%; // 1rem = 10pixels
-  // @media screen and (max-width: $break-phone) {
-  //   font-size: 50%; // text is smaller
-  // }
+  @media screen and (max-width: $break-phone) {
+    font-size: 50%; // text is smaller
+  }
 }
 
 body {
