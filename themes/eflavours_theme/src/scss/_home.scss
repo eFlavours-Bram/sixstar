@@ -19,22 +19,6 @@
   flex-wrap: wrap;
   margin-top: 50px;
   font-size: 1.6rem;
-  a.btn {
-    margin-top: 0;
-    border: 1px solid #e0e0e0;
-    font-size: 1.6rem;
-    margin-right: 30px;
-    background-image: url(../icons/left-chevron.png);
-    background-repeat: no-repeat;
-    background-position-y: center;
-    background-position-x: 15%;
-    background-size: 16px;
-    transition: $transition;
-    &:hover {
-      border-color: $primary-color;
-      background-position-x: 10%;
-    }
-  }
   div a,
   div span {
     color: #9a9a9a;
@@ -49,24 +33,43 @@
 }
 
 .add-btn {
-  background-color: #090909;
-  border: 1px solid #090909;
-  border-radius: 7px;
-  font-weight: 400;
-  color: $white;
-  background-image: url(../icons/winkel-bag-wit.svg);
-  background-size: 25px;
-  background-repeat: no-repeat;
-  background-position-y: center;
-  background-position-x: 20px;
-  padding: 0.7em 2em 0.7em 3.5em;
-  transition: $transition;
-  display: inline-block;
-  margin: 30px 0;
+  font-family: 'fixtureregular', sans-serif;
+  background-color: #090909 !important;
+  border: 1px solid #090909 !important;
+  border-radius: 7px !important;
+  font-weight: 400 !important;
+  color: $white !important;
+  background-image: url(../icons/winkel-bag-wit.svg) !important;
+  background-size: 25px !important;
+  background-repeat: no-repeat !important;
+  background-position-y: center !important;
+  background-position-x: 20px !important;
+  padding: 0.7em 2em 0.7em 3.5em !important;
+  transition: $transition !important;
+  display: inline-block !important;
+  margin: 30px 0 !important;
   width: 181.75px;
   &:hover {
-    background-color: transparent;
-    color: $primary-color;
-    background-image: url(../img/winkel-bag.svg);
+    background-color: transparent !important;
+    color: $primary-color !important;
+    background-image: url(../img/winkel-bag.svg) !important;
+  }
+}
+
+.terug-btn {
+  font-family: 'fixtureregular', sans-serif;
+  margin-top: 0;
+  border: 1px solid #e0e0e0;
+  font-size: 1.6rem;
+  margin-right: 30px;
+  background-image: url(../icons/left-chevron.png);
+  background-repeat: no-repeat;
+  background-position-y: center;
+  background-position-x: 15%;
+  background-size: 16px;
+  transition: $transition;
+  &:hover {
+    border-color: $primary-color;
+    background-position-x: 10%;
   }
 }
