@@ -217,6 +217,15 @@
   }
 }
 .selectie select {
+  display: inline-block;
+  margin-right: 10px;
+  font: inherit;
+  font-size: 1.5rem;
+  padding: 3px;
+  border: 1px solid $primary-color;
+  color: $primary-color;
+  background-color: transparent;
+  border-radius: 3px;
 }
 .single-product .details {
   font-size: 1.5rem;
