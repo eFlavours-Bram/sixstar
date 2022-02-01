@@ -54,6 +54,8 @@
   }
   @media screen and (min-width: $break-tablet) {
     grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+  @media screen and (min-width: $break-desktop) {
     .product-name {
       font-size: 2rem;
     }
