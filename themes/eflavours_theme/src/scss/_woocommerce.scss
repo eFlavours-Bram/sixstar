@@ -52,3 +52,12 @@ button,
     background-color: $primary-color;
   }
 }
+.single-product .woocommerce-notices-wrapper {
+  // max-width: 1400px;
+  width: 90%;
+  margin-right: auto;
+  margin-left: auto;
+  @media screen and (min-width: $break-phone) {
+    width: 85%;
+  }
+}

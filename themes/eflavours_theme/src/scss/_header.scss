@@ -287,3 +287,7 @@
     transform: rotate(45deg);
   }
 }
+
+#menu-header li.active a {
+  color: $blue;
+}
