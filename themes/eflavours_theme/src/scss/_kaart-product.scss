@@ -5,7 +5,7 @@
 
   //Product Kaart
   &-kaart-product {
-    padding: 30px;
+    padding: 15px;
     text-align: center;
     box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
       rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
@@ -54,18 +54,25 @@
   }
   @media screen and (min-width: $break-tablet) {
     grid-template-columns: 1fr 1fr 1fr 1fr;
+    &-kaart-product {
+      padding: 20px;
+    }
   }
   @media screen and (min-width: $break-desktop) {
-    .product-name {
-      font-size: 2rem;
-    }
-    .product-prijs,
-    .price,
-    ins {
-      font-size: 3rem;
-      .reg-price,
-      del {
+    &-kaart-product {
+      padding: 30px;
+
+      .product-name {
         font-size: 2rem;
+      }
+      .product-prijs,
+      .price,
+      ins {
+        font-size: 3rem;
+        .reg-price,
+        del {
+          font-size: 2rem;
+        }
       }
     }
   }
