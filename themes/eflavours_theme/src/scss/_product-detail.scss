@@ -84,6 +84,18 @@
       font-family: 'fixturesemibold', sans-serif;
       font-weight: 600;
       font-size: 3rem;
+      ins {
+        font-family: 'fixturesemibold';
+        font-size: 3rem;
+        text-decoration: none;
+        .reg-price,
+        del {
+          text-decoration: line-through;
+          font-size: 2rem;
+          padding-right: 1rem;
+          opacity: 0.6;
+        }
+      }
     }
     @media screen and (min-width: $break-tablet) {
       padding-left: 50px;
@@ -181,7 +193,30 @@
   table.variations {
     width: unset;
     border: none;
+    box-shadow: none;
+    tr {
+      border: none;
+    }
+    td {
+      padding-right: 10px;
+    }
+    select {
+      display: inline-block;
+      margin-right: 10px;
+      font: inherit;
+      font-size: 1.5rem;
+      padding: 3px;
+      border: 1px solid $primary-color;
+      color: $primary-color;
+      background-color: transparent;
+      border-radius: 3px;
+    }
+    .reset_variations {
+      display: inline-block;
+    }
   }
+}
+.selectie select {
 }
 .single-product .details {
   font-size: 1.5rem;
