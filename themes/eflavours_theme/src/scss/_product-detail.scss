@@ -189,44 +189,50 @@
   }
 }
 // single product select size tables
-.variations_form.cart {
-  table.variations {
-    width: unset;
+
+table.variations {
+  width: unset;
+  border: none;
+  box-shadow: none;
+  tr {
     border: none;
-    box-shadow: none;
-    tr {
-      border: none;
-    }
-    td {
-      padding-right: 10px;
-    }
-    select {
-      display: inline-block;
-      margin-right: 10px;
-      font: inherit;
-      font-size: 1.5rem;
-      padding: 3px;
-      border: 1px solid $primary-color;
-      color: $primary-color;
-      background-color: transparent;
-      border-radius: 3px;
-    }
-    .reset_variations {
-      display: inline-block;
-    }
+  }
+  td {
+    padding-right: 10px;
+  }
+  select {
+    display: inline-block;
+    margin-right: 10px;
+    font: inherit;
+    font-size: 1.5rem;
+    padding: 10px;
+    border: 1px solid $primary-color;
+    color: $primary-color;
+    background-color: transparent;
+    border-radius: 3px;
+  }
+  .reset_variations {
+    display: inline-block;
+  }
+  th,
+  td {
+    text-align: left;
+    overflow-wrap: anywhere;
   }
 }
+
 .selectie select {
   display: inline-block;
   margin-right: 10px;
   font: inherit;
   font-size: 1.5rem;
-  padding: 3px;
+  padding: 10px;
   border: 1px solid $primary-color;
   color: $primary-color;
   background-color: transparent;
   border-radius: 3px;
 }
-.single-product .details {
+.single-product .details,
+.single-product .bundle_error {
   font-size: 1.5rem;
 }
