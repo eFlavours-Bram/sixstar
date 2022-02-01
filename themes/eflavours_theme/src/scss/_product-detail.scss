@@ -88,13 +88,13 @@
         font-family: 'fixturesemibold';
         font-size: 3rem;
         text-decoration: none;
-        .reg-price,
-        del {
-          text-decoration: line-through;
-          font-size: 2rem;
-          padding-right: 1rem;
-          opacity: 0.6;
-        }
+      }
+      .reg-price,
+      del {
+        text-decoration: line-through;
+        font-size: 2rem;
+        padding-right: 1rem;
+        opacity: 0.6;
       }
     }
     @media screen and (min-width: $break-tablet) {
