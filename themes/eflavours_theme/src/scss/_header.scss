@@ -291,3 +291,9 @@
 #menu-header li.active a {
   color: $blue;
 }
+
+.breadcrumb-container {
+  @media screen and (max-width: $break-phone) {
+    display: none;
+  }
+}
