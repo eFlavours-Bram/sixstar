@@ -1,7 +1,7 @@
 .kijker {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 50px;
+  gap: 30px;
 
   //Product Kaart
   &-kaart-product {
@@ -59,6 +59,7 @@
     }
   }
   @media screen and (min-width: $break-desktop) {
+    gap: 50px;
     &-kaart-product {
       padding: 30px;
 
