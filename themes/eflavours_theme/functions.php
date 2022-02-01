@@ -56,6 +56,7 @@ if (!function_exists('eflavours_theme_setup')) :
 				'menu-2' => esc_html__('Mobile Primary', 'eflavours_theme'),
 				'header-menu' => esc_html__('Header', 'eflavours_theme'),
 				'voorwaarden' => esc_html__('conditions', 'eflavours_theme'),
+				'sidebar' => esc_html__('sidebar', 'eflavours_theme'),
 			)
 		);
 
