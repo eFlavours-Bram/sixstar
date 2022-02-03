@@ -22,13 +22,13 @@
       grid-template-columns: 1fr 1fr;
     }
     @media screen and (min-width: $break-phone) {
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
     }
     @media screen and (min-width: $break-tablet) {
       grid-template-columns: 1fr 1fr 1fr;
     }
   }
-  @media screen and (min-width: $break-tablet) {
+  @media screen and (min-width: 1024px) {
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: flex-start;
