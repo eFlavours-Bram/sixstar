@@ -19,5 +19,8 @@
     .sidebar_sub_submenu li a {
       color: grey;
     }
+    .sidebar_sub_submenu li a:hover {
+      color: $black;
+    }
   }
 }
