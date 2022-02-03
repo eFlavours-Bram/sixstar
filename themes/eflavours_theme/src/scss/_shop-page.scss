@@ -22,10 +22,14 @@
       grid-template-columns: 1fr 1fr;
     }
     @media screen and (min-width: $break-phone) {
-      grid-template-columns: 1fr 1fr;
+      .kijker {
+        grid-template-columns: 1fr 1fr;
+      }
     }
     @media screen and (min-width: $break-tablet) {
-      grid-template-columns: 1fr 1fr 1fr;
+      .kijker {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
     }
   }
   @media screen and (min-width: 1024px) {
@@ -35,13 +39,13 @@
     align-items: flex-start;
     margin-top: 80px;
     margin-bottom: 80px;
-  }
-  .side-menu {
-    flex-basis: 25%;
-    max-width: 25%;
-  }
-  .shop-page-products {
-    flex-basis: 75%;
-    max-width: 75%;
+    .side-menu {
+      flex-basis: 25%;
+      max-width: 25%;
+    }
+    .shop-page-products {
+      flex-basis: 75%;
+      max-width: 75%;
+    }
   }
 }
