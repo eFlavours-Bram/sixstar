@@ -5,8 +5,11 @@
     color: $blue !important;
     text-decoration: underline;
   }
-  .sidebar_menu a {
+  .sidebar_menu a:hover {
     text-decoration: underline;
+  }
+  .mb-menu {
+    margin-bottom: 3rem;
   }
   .sidebar_menu ul {
     margin-left: 2rem;
