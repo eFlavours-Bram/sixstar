@@ -1,0 +1,10 @@
+.side-menu {
+  font-size: 2.2rem;
+  color: $black;
+  .active {
+    color: $blue !important;
+  }
+  .sidebar_menu ul {
+    margin-left: 2rem;
+  }
+}
