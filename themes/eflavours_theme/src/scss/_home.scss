@@ -124,15 +124,15 @@
   z-index: 2;
 }
 
-@media screen and (min-width: $break-phone) {
+@media screen and (min-width: 640px) {
   .prdctfltr_wc_regular.prdctfltr_wc.prdctfltr_woocommerce.prdctfltr_scroll_default
     .prdctfltr_terms_customized_select
     .prdctfltr_add_scroll,
   .prdctfltr_wc.prdctfltr_woocommerce.pf_select.prdctfltr_scroll_default
     .prdctfltr_add_scroll {
-    position: absolute;
+    position: absolute !important;
     display: none;
-    top: 48px;
+    top: 48px !important;
     margin-top: -1px;
     background-color: #fff;
     width: 90%;
