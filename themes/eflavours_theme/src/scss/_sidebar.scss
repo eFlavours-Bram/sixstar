@@ -3,8 +3,18 @@
   color: $black;
   .active {
     color: $blue !important;
+    text-decoration: underline;
+  }
+  .sidebar_menu a {
+    text-decoration: underline;
   }
   .sidebar_menu ul {
     margin-left: 2rem;
+    .sidebar_submenu {
+      font-size: 1.8rem;
+      .sidebar_sub_submenu {
+        color: grey;
+      }
+    }
   }
 }

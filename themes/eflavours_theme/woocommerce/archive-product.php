@@ -52,8 +52,8 @@ get_header( 'shop' );
 		?>
 
 		<ul class="sidebar_menu">
-			<li ><a class="<?php echo ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>"
-					href="<?php echo get_category_link($topParent->term_id); ?>"><?php echo $topParent->name; ?></a>
+			<li ><b><a class="mb-menu <?php echo ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>"
+					href="<?php echo get_category_link($topParent->term_id); ?>"><?php echo $topParent->name; ?></a></b>
 				<?php 
 				$children = get_terms( array(
 					'orderby'  => 'name',
@@ -68,7 +68,7 @@ get_header( 'shop' );
 					echo '<li ><a class="'. (($child->term_id === $cat->term_id) ? 'active' : '') .'" href="'.get_category_link($child->term_id).'">'.$child->name.'</a>';
 					if ($cat->parent == $child->term_id) {
 						$sub_children = get_term_children($child->term_id, 'product_cat');
-						echo '<ul>';
+						echo '<ul class="sidebar_sub_submenu">';
 						foreach ($sub_children as $subChildID) {
 							$subChild = get_term_by('id', $subChildID, 'product_cat');
 							echo '<li ><a class="'. (($subChild->term_id === $cat->term_id) ? 'active' : '') .'" href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
@@ -76,7 +76,7 @@ get_header( 'shop' );
 						echo '</ul>';
 					}elseif ($cat->term_id == $child->term_id) {
 						$sub_children = get_term_children($child->term_id, 'product_cat');
-						echo '<ul>';
+						echo '<ul class="sidebar_sub_submenu">';
 						foreach ($sub_children as $subChildID) {
 							$subChild = get_term_by('id', $subChildID, 'product_cat');
 							echo '<li><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
