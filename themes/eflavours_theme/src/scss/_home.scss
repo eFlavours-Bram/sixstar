@@ -81,3 +81,17 @@
     background-position-x: 10%;
   }
 }
+
+.loadmore-cont {
+  padding-top: 100px;
+  margin-bottom: 100px;
+  text-align: center;
+
+  .loadmore {
+    display: inline-block;
+    cursor: pointer;
+    img {
+      transform: rotate(90deg);
+    }
+  }
+}
