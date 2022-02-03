@@ -63,18 +63,18 @@
     &-kaart-product {
       padding: 30px;
 
-      .product-name {
-        font-size: 2rem;
-      }
-      .product-prijs,
-      .price,
-      ins {
-        font-size: 3rem;
-        .reg-price,
-        del {
-          font-size: 2rem;
-        }
-      }
+      // .product-name {
+      //   font-size: 2rem;
+      // }
+      // .product-prijs,
+      // .price,
+      // ins {
+      //   font-size: 3rem;
+      //   .reg-price,
+      //   del {
+      //     font-size: 2rem;
+      //   }
+      // }
     }
   }
 }
@@ -83,7 +83,10 @@
   margin-top: 50px;
   @media screen and (min-width: $break-tablet) {
     grid-template-columns: 1fr 1fr 1fr;
-    margin-top: 120px;
+    margin-top: 150px;
+  }
+  @media screen and (min-width: $break-desktop) {
+    margin-top: 200px;
   }
 }
 
