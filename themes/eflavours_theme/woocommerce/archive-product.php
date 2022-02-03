@@ -28,12 +28,14 @@ get_header( 'shop' );
 		</div>
 	</div>
 </section>
-<section class="wrap sec-margin">
-	<div class="headers">
+<section class="wrap">
+<div class="headers">
 		<?php if ( apply_filters( 'woocommerce_show_page_title', true ) ) : ?>
 		<h3><?php woocommerce_page_title(); ?></h3>
 		<?php endif; ?>
 	</div>
+</section>
+<section class="wrap shop-page">
 	<div class="side-menu">
 		<?php 
 		if (is_product_category()) {
