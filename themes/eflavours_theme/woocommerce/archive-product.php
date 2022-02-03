@@ -62,16 +62,20 @@ get_header( 'shop' );
 								echo '<li class="'. (($child->term_id === $cat->term_id) ? 'active' : '') .'"><a href="'.get_category_link($childID).'">'.$child->name.'</a></li>';
 								if ($cat->parent == $child->term_id) {
 									$sub_children = get_term_children($child->term_id, 'product_cat');
+									echo '<ul>';
 									foreach ($sub_children as $subChildID) {
 										$subChild = get_term_by('id', $subChildID, 'product_cat');
 										echo '<li class="'. (($subChild->term_id === $cat->term_id) ? 'active' : '') .'"><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
 									}
+									echo '</ul>';
 								}elseif ($cat->term_id == $child->term_id) {
 									$sub_children = get_term_children($child->term_id, 'product_cat');
+									echo '<ul>';
 									foreach ($sub_children as $subChildID) {
 										$subChild = get_term_by('id', $subChildID, 'product_cat');
 										echo '<li><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
 									}
+									echo '</ul>';
 								}
 							}
 						?>
