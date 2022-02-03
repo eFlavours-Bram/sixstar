@@ -34,7 +34,48 @@ get_header( 'shop' );
 	<?php $filter_hook = get_category_filter(get_queried_object_id()); 
 		if ($filter_hook) { do_action( $filter_hook ); } else { do_action( 'filter_default' ); }
 	?>				
-	</div>		
+	</div>
+	<div class="sidebar">
+		<?php 
+		if (is_product_category()) {
+			global $wp_query;
+			$cat = $wp_query->get_queried_object();
+			if ($cat->parent != 0) {
+				$topParentId = end( get_ancestors( $cat->term_id, 'product_cat' ) );
+				$topParent = get_term( $topParentId, 'product_cat' );
+			}
+			else{
+				$topParent = $cat;
+			}		
+		}
+		?>
+		<ul class="sidebar_menu">
+			<li class="<?php ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>"><a href="<?php echo get_category_link($topParent->term_id) ?>"><?php echo $topParent->name ?></a>
+				<?php 
+					$children = get_term_children($topParentId, 'product_cat');
+					if (!empty($children)) :?>
+					<ul class="sidebar_submenu">
+						<?php 
+							foreach ($children as $childID) {
+								$child = get_term_by('id', $childID, 'product_cat');
+								//var_dump($child);
+								echo '<li class="'. (($child->term_id === $cat->term_id) ? 'active' : '') .'"><a href="'.get_category_link($childID).'">'.$child->name.'</a></li>';
+								if ($cat->parent == $child->term_id) {
+									$sub_children = get_term_children($child->term_id, 'product_cat');
+									foreach ($sub_children as $subChildID) {
+										$subChild = get_term_by('id', $subChildID, 'product_cat');
+										echo '<li class="'. (($subChild->term_id === $cat->term_id) ? 'active' : '') .'"><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
+									}
+								}
+							}
+						?>
+					</ul>
+				<?php		
+					endif;
+				?>
+			</li>
+		</ul>
+	</div>	
     <div class="kijker">
 <?php
 wp_nav_menu(array('theme_location' => 'sidebar', 'menu_class' => 'sidebar-menu', 'container' => false));  
