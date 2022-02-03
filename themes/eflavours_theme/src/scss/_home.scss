@@ -4,6 +4,12 @@
   align-items: center;
   margin: 70px 0;
   text-transform: uppercase;
+  @media screen and (min-width: $break-phone) {
+    margin: 100px 0 70px 0;
+  }
+  @media screen and (min-width: $break-laptop) {
+    margin: 150px 0 70px 0;
+  }
 
   h3 {
     padding-bottom: 1rem;
