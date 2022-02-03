@@ -46,13 +46,13 @@ get_header( 'shop' );
 			}
 			else{
 				$topParent = $cat;
-			}		
+			}	
 		}
 		?>
 		<ul class="sidebar_menu">
-			<li class="<?php ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>"><a href="<?php echo get_category_link($topParent->term_id) ?>"><?php echo $topParent->name ?></a>
+			<li class="<?php echo ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>"><a href="<?php echo get_category_link($topParent->term_id) ?>"><?php echo $topParent->name ?></a>
 				<?php 
-					$children = get_term_children($topParentId, 'product_cat');
+					$children = get_term_children($topParent->term_id, 'product_cat');
 					if (!empty($children)) :?>
 					<ul class="sidebar_submenu">
 						<?php 
@@ -62,10 +62,20 @@ get_header( 'shop' );
 								echo '<li class="'. (($child->term_id === $cat->term_id) ? 'active' : '') .'"><a href="'.get_category_link($childID).'">'.$child->name.'</a></li>';
 								if ($cat->parent == $child->term_id) {
 									$sub_children = get_term_children($child->term_id, 'product_cat');
+									echo '<ul>';
 									foreach ($sub_children as $subChildID) {
 										$subChild = get_term_by('id', $subChildID, 'product_cat');
 										echo '<li class="'. (($subChild->term_id === $cat->term_id) ? 'active' : '') .'"><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
 									}
+									echo '</ul>';
+								}elseif ($cat->term_id == $child->term_id) {
+									$sub_children = get_term_children($child->term_id, 'product_cat');
+									echo '<ul>';
+									foreach ($sub_children as $subChildID) {
+										$subChild = get_term_by('id', $subChildID, 'product_cat');
+										echo '<li><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
+									}
+									echo '</ul>';
 								}
 							}
 						?>
@@ -75,10 +85,9 @@ get_header( 'shop' );
 				?>
 			</li>
 		</ul>
-	</div>	
+	</div>
     <div class="kijker">
 <?php
-wp_nav_menu(array('theme_location' => 'sidebar', 'menu_class' => 'sidebar-menu', 'container' => false));  
 if ( woocommerce_product_loop() ) {
 
 	/**
