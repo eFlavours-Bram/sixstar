@@ -111,7 +111,7 @@ td {
     min-height: 36px;
     margin: 5px 5px 5px 0;
   }
-  @media screen and (max-width: $break-phone) {
+  @media screen and (min-width: $break-phone) {
     text-align: right;
     .coupon {
       input {
@@ -131,7 +131,7 @@ td {
     height: 25px;
     text-align: center;
     padding: 0;
-    @media screen and (max-width: $break-phone) {
+    @media screen and (min-width: $break-phone) {
       width: 40px;
     }
   }
