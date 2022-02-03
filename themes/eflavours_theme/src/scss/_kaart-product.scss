@@ -37,12 +37,12 @@
     .price,
     ins {
       font-family: 'fixturesemibold';
-      font-size: 2.5rem;
+      font-size: 2.4rem;
       text-decoration: none;
       .reg-price,
       del {
         text-decoration: line-through;
-        font-size: 1.8rem;
+        font-size: 1.6rem;
         padding-right: 1rem;
         opacity: 0.6;
       }
@@ -83,10 +83,11 @@
   margin-top: 50px;
   @media screen and (min-width: $break-tablet) {
     grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 120px;
   }
 }
 
 ins .woocommerce-Price-amount.amount {
-  color: $primary-color;
+  color: $blue;
   font-weight: 600;
 }

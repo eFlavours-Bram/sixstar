@@ -1,0 +1,47 @@
+.shop-page {
+  display: flex;
+  flex-direction: column;
+  margin-top: 50px;
+  margin-bottom: 50px;
+
+  .side-menu {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+  .shop-page-products {
+    flex-basis: 100%;
+    max-width: 100%;
+    .filters {
+      width: 100%;
+    }
+  }
+
+  .products-container {
+    width: 100%;
+    .kijker {
+      grid-template-columns: 1fr 1fr;
+    }
+    @media screen and (min-width: $break-phone) {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    @media screen and (min-width: $break-tablet) {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+  @media screen and (min-width: $break-tablet) {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-top: 80px;
+    margin-bottom: 80px;
+  }
+  .side-menu {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+  .shop-page-products {
+    flex-basis: 75%;
+    max-width: 75%;
+  }
+}
