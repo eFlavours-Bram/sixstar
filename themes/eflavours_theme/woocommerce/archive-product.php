@@ -49,42 +49,45 @@ get_header( 'shop' );
 			}	
 		}
 		?>
-		<ul class="sidebar_menu">
-			<li class="<?php echo ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>"><a href="<?php echo get_category_link($topParent->term_id) ?>"><?php echo $topParent->name ?></a>
-				<?php 
-					$children = get_term_children($topParent->term_id, 'product_cat');
-					if (!empty($children)) :?>
-					<ul class="sidebar_submenu">
-						<?php 
-							foreach ($children as $childID) {
-								$child = get_term_by('id', $childID, 'product_cat');
-								//var_dump($child);
-								echo '<li class="'. (($child->term_id === $cat->term_id) ? 'active' : '') .'"><a href="'.get_category_link($childID).'">'.$child->name.'</a></li>';
-								if ($cat->parent == $child->term_id) {
-									$sub_children = get_term_children($child->term_id, 'product_cat');
-									echo '<ul>';
-									foreach ($sub_children as $subChildID) {
-										$subChild = get_term_by('id', $subChildID, 'product_cat');
-										echo '<li class="'. (($subChild->term_id === $cat->term_id) ? 'active' : '') .'"><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
-									}
-									echo '</ul>';
-								}elseif ($cat->term_id == $child->term_id) {
-									$sub_children = get_term_children($child->term_id, 'product_cat');
-									echo '<ul>';
-									foreach ($sub_children as $subChildID) {
-										$subChild = get_term_by('id', $subChildID, 'product_cat');
-										echo '<li><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
-									}
-									echo '</ul>';
-								}
-							}
-						?>
-					</ul>
-				<?php		
-					endif;
-				?>
+
+<ul class="sidebar_menu">
+			<li class="<?php echo ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>"><a href="<?php echo get_category_link($topParent->term_id); ?>"><?php echo $topParent->name; ?></a>
+			<?php 
+				$children = get_terms( array(
+					'orderby'  => 'name',
+					'taxonomy' => 'product_cat',
+					'parent'   => $topParent->term_id,
+					'title_li' => '',
+					'depth'    => 1,
+					'echo'     => false,
+				));	
+				echo '<ul class="sidebar_submenu">';
+				foreach ($children as $child) {
+					echo '<li class="'. (($child->term_id === $cat->term_id) ? 'active' : '') .'"><a href="'.get_category_link($child->term_id).'">'.$child->name.'</a>';
+					if ($cat->parent == $child->term_id) {
+						$sub_children = get_term_children($child->term_id, 'product_cat');
+						echo '<ul>';
+						foreach ($sub_children as $subChildID) {
+							$subChild = get_term_by('id', $subChildID, 'product_cat');
+							echo '<li class="'. (($subChild->term_id === $cat->term_id) ? 'active' : '') .'"><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
+						}
+						echo '</ul>';
+					}elseif ($cat->term_id == $child->term_id) {
+						$sub_children = get_term_children($child->term_id, 'product_cat');
+						echo '<ul>';
+						foreach ($sub_children as $subChildID) {
+							$subChild = get_term_by('id', $subChildID, 'product_cat');
+							echo '<li><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
+						}
+						echo '</ul>';
+					}
+				}
+
+			?>
+				</ul>
 			</li>
 		</ul>
+
 	</div>
     <div class="kijker">
 <?php
