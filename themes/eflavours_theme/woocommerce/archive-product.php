@@ -21,21 +21,22 @@ get_header( 'shop' );
 
 ?>
 <section class="breadcrumbs wrap">
-    <?php do_action( 'woocommerce_before_main_content' ); ?>
-	<?php echo do_shortcode("[breadcrumb]"); ?>
-</section>
-<section class="wrap sec-margin">
-    <div class="headers">
-    <?php if ( apply_filters( 'woocommerce_show_page_title', true ) ) : ?>
-		<h3><?php woocommerce_page_title(); ?></h3>
-	<?php endif; ?> 
-    </div>
-	<div class="filters">
-	<?php $filter_hook = get_category_filter(get_queried_object_id()); 
-		if ($filter_hook) { do_action( $filter_hook ); } else { do_action( 'filter_default' ); }
-	?>				
+	<div id="primary">
+		<div id="main">
+			<?php do_action( 'woocommerce_before_main_content' ); ?>
+			<?php echo do_shortcode("[breadcrumb]"); ?>
+		</div>
 	</div>
-	<div class="sidebar">
+</section>
+<section class="wrap">
+<div class="headers">
+		<?php if ( apply_filters( 'woocommerce_show_page_title', true ) ) : ?>
+		<h3><?php woocommerce_page_title(); ?></h3>
+		<?php endif; ?>
+	</div>
+</section>
+<section class="wrap shop-page">
+	<div class="side-menu">
 		<?php 
 		if (is_product_category()) {
 			global $wp_query;
@@ -50,9 +51,10 @@ get_header( 'shop' );
 		}
 		?>
 
-<ul class="sidebar_menu">
-			<li class="<?php echo ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>"><a href="<?php echo get_category_link($topParent->term_id); ?>"><?php echo $topParent->name; ?></a>
-			<?php 
+		<ul class="sidebar_menu">
+			<li class="<?php echo ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>"><a
+					href="<?php echo get_category_link($topParent->term_id); ?>"><?php echo $topParent->name; ?></a>
+				<?php 
 				$children = get_terms( array(
 					'orderby'  => 'name',
 					'taxonomy' => 'product_cat',
@@ -84,13 +86,21 @@ get_header( 'shop' );
 				}
 
 			?>
-				</ul>
-			</li>
+		</ul>
+		</li>
 		</ul>
 
 	</div>
-    <div class="kijker">
-<?php
+	<div class="shop-page-products">
+		<div class="filters">
+			<?php $filter_hook = get_category_filter(get_queried_object_id()); 
+			if ($filter_hook) { do_action( $filter_hook ); } else { do_action( 'filter_default' ); }
+		?>
+		</div>
+	
+	<div class="products-container">
+		<div class="kijker">
+		<?php
 if ( woocommerce_product_loop() ) {
 
 	/**
@@ -141,7 +151,9 @@ if ( woocommerce_product_loop() ) {
 do_action( 'woocommerce_after_main_content' );
 
 ?>
-    </div>
+		</div>
+	</div>
+	</div>
 </section>
 <?php
 get_footer( 'shop' );
