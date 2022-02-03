@@ -84,7 +84,6 @@ get_header( 'shop' );
 	</div>
     <div class="kijker">
 <?php
-wp_nav_menu(array('theme_location' => 'sidebar', 'menu_class' => 'sidebar-menu', 'container' => false));  
 if ( woocommerce_product_loop() ) {
 
 	/**
