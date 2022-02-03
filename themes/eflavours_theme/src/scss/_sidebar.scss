@@ -13,11 +13,11 @@
   }
   .sidebar_menu ul {
     margin-left: 2rem;
-    .sidebar_submenu {
-      font-size: 1.8rem;
-      .sidebar_sub_submenu {
-        color: grey;
-      }
+  }
+  .sidebar_submenu {
+    font-size: 1.8rem;
+    .sidebar_sub_submenu li a {
+      color: grey;
     }
   }
 }
