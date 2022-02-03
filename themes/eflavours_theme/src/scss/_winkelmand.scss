@@ -105,12 +105,11 @@ td {
       margin: 5px 10px 5px 0;
       min-height: 36px;
     }
-    button.button {
-      min-height: 36px;
-      margin: 5px 5px 5px 0;
-    }
   }
-
+  button.button {
+    min-height: 36px;
+    margin: 5px 5px 5px 0;
+  }
   @media screen and (max-width: $break-phone) {
     text-align: right;
     .coupon {
