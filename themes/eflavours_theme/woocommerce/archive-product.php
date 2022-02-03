@@ -97,7 +97,7 @@ get_header( 'shop' );
 			if ($filter_hook) { do_action( $filter_hook ); } else { do_action( 'filter_default' ); }
 		?>
 		</div>
-	</div>
+	
 	<div class="products-container">
 		<div class="kijker">
 		<?php
@@ -152,6 +152,7 @@ do_action( 'woocommerce_after_main_content' );
 
 ?>
 		</div>
+	</div>
 	</div>
 </section>
 <?php
