@@ -58,7 +58,7 @@ get_header();
       'post_type'           => 'product',
       'post_status'         => 'publish',
       'ignore_sticky_posts' => 1,
-      'posts_per_page'      => 9,
+      'posts_per_page'      => 8,
       'order'               => 'ASC',
       'tax_query'           => $tax_query // <===
     ));

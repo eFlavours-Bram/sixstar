@@ -99,7 +99,6 @@ get_header( 'shop' );
 		</div>
 	
 	<div class="products-container">
-		<div class="kijker">
 		<?php
 if ( woocommerce_product_loop() ) {
 
@@ -151,7 +150,6 @@ if ( woocommerce_product_loop() ) {
 do_action( 'woocommerce_after_main_content' );
 
 ?>
-		</div>
 	</div>
 	</div>
 </section>
