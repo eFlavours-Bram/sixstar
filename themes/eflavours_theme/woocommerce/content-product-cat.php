@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 ?>
-<!-- <div class="kijker"> -->
+<!-- content-product-cat.php-->
 <div class="kijker-kaart-product">
 	<?php
 	/**

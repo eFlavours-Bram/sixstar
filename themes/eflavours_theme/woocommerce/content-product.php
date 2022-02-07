@@ -25,6 +25,7 @@ if (empty($product) || !$product->is_visible()) {
 	return;
 }
 ?>
+<!-- content product php -->
 <div class="kijker-kaart-product">
 	<?php
 	/**
