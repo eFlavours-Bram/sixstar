@@ -30,6 +30,6 @@ $post_thumbnail_id = $product->get_image_id();
 <div class="current-img-cont slick-for">
     <?php do_action('woocommerce_product_thumbnails'); ?>
 </div>
-<div class="loop-img-cont slick-nav">
+<div class="loop-img-cont slick-nav
     <?php do_action('woocommerce_product_thumbnails'); ?>
 </div>

@@ -36,7 +36,7 @@ $wrapper_classes   = apply_filters('woocommerce_single_product_image_gallery_cla
 ?>
 
 <div class="<?php echo esc_attr(implode(' ', array_map('sanitize_html_class', $wrapper_classes))); ?>" data-columns="<?php echo esc_attr($columns); ?>" style="opacity: 0; transition: opacity .25s ease-in-out;">
-	<div class="slick-for current-img-cont">
+	<div class=" current-img-cont">
 		<?php
 		$attributes = array(
 			'title'                   => get_post_field('post_title', $post_thumbnail_id),
@@ -79,7 +79,7 @@ $wrapper_classes   = apply_filters('woocommerce_single_product_image_gallery_cla
 		<!-- from first ends-->
 
 	</div>
-	<div class="slick-nav loop-img-cont">
+	<div class="loop-img-cont">
 		<?php do_action('woocommerce_product_thumbnails'); ?>
 	</div>
 </div>

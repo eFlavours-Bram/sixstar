@@ -91,7 +91,6 @@ button,
   }
 }
 
-.woocommerce-cart {
-  .woocommerce {
-  }
+.woocommerce-variation-add-to-cart .selectie select[title='Qty'] {
+  display: none;
 }
