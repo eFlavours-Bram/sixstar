@@ -241,8 +241,7 @@ table.variations {
   font-size: 1.6rem;
 }
 
-.slick-for,
-.slick-nav {
+.slick-for {
   .slick-track {
     width: 100% !important;
   }
@@ -251,7 +250,6 @@ table.variations {
   }
   .slick-slide {
     width: 100% !important;
-    height: 100%;
   }
   .slick-prev::before {
     content: url(../img/chevron-black-left.svg);
@@ -270,5 +268,10 @@ table.variations {
     width: 30px;
     height: 30px;
     background-color: blue;
+  }
+}
+.slick-nav {
+  .slick-track {
+    width: 100% !important;
   }
 }
