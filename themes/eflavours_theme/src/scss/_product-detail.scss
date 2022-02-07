@@ -258,24 +258,6 @@ table.variations {
   .slick-next::before {
     color: $primary-color;
   }
-  .slick-track:before,
-  .slick-track:after {
-    content: '';
-    display: table;
-    width: 30px;
-    height: 30px;
-    background-color: blue;
-  }
 }
 .slick-nav {
-  .slick-track {
-  }
-  .slick-track:before,
-  .slick-track:after {
-    content: '';
-    display: table;
-    width: 30px;
-    height: 30px;
-    background-color: blue;
-  }
 }

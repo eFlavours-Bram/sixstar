@@ -43,7 +43,7 @@ $(document).ready(function () {
   $('.slick-for').slick({
     slidesToShow: 1,
     slidesToScroll: 1,
-    arrows: true,
+    arrows: false,
     fade: true,
     asNavFor: '.slick-nav'
   });
@@ -51,9 +51,9 @@ $(document).ready(function () {
     slidesToShow: 3,
     slidesToScroll: 1,
     asNavFor: '.slick-for',
-    dots: true,
-    arrows: true,
-    focusOnSelect: true
+    dots: false,
+    arrows: false,
+    // focusOnSelect: true
   });
 });
 
