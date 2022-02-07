@@ -8,7 +8,7 @@
     &::before {
       content: "";
       position: absolute;
-      top: -60px;
+      top: -50px;
       left: 0;
       right: 0;
       background-image: url(../img/texture-top.svg);
@@ -20,7 +20,7 @@
     &::after {
       content: "";
       position: absolute;
-      bottom: -60px;
+      bottom: -30px;
       left: 0;
       right: 0;
       background-image: url(../img/texture-bottom.svg);
