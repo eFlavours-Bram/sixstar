@@ -34,25 +34,27 @@ $(document).ready(function () {
     Cookies.set('mini_banner', "true");
   });
 
-  //slider 
-  $('.wpgs-for').slick({
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    arrows: false,
-    fade: true,
-    asNavFor: '.wpgs-nav'
-  });
-  $('.wpgs-nav').slick({
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    asNavFor: '.wpgs-for',
-    dots: false,
-    arrows: false,
-    focusOnSelect: true
-  });
-
   // polyfill();
   elementScrollIntoView(document.querySelector("#top"), { behavior: "smooth", block: "center", inline: "center" });
+});
+
+$(document).ready(function () {
+  //slider 
+  $('.slick-for').slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: true,
+    fade: true,
+    asNavFor: '.slick-nav'
+  });
+  $('.slick-nav').slick({
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    asNavFor: '.slick-for',
+    dots: true,
+    arrows: true,
+    focusOnSelect: true
+  });
 });
 
 $(document).ready(function () {
