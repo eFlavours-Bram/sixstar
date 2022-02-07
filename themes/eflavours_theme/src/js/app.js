@@ -45,9 +45,8 @@ $(document).ready(function () {
   $('.wpgs-nav').slick({
     slidesToShow: 3,
     slidesToScroll: 1,
-    asNavFor: '.slider-for',
+    asNavFor: '.wpgs-for',
     dots: false,
-    centerMode: true,
     focusOnSelect: true
   });
 
