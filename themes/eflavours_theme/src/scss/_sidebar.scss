@@ -64,7 +64,7 @@
 .ubermenu .ubermenu-target,
 .ubermenu .ubermenu-widget,
 .ubermenu-responsive-toggle {
-  padding: 0.5em 20px !important;
+  padding: 0.6em 20px !important;
 }
 
 #ubermenu-nav-main-17-menu-1 > li {
@@ -72,5 +72,7 @@
 }
 
 #ubermenu-main-17-menu-1-2 .ubermenu-active > .ubermenu-submenu-drop {
-  margin: 20px;
+  margin: 10px 0;
+  box-shadow: none;
+  border: none !important;
 }
