@@ -1,24 +1,24 @@
 .banners {
   position: relative;
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: -70px;
     left: 0;
     right: 0;
-    background-image: url(../icons/wit-texture-top-landing.svg);
+    background-image: url(../img/texture-top.svg);
     background-repeat: no-repeat;
     background-size: cover;
     height: 100px;
     z-index: 1;
   }
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     bottom: -60px;
     left: 0;
     right: 0;
-    background-image: url(../icons/wit-texture-botton-landing.svg);
+    background-image: url(../img/texture-bottom.svg);
     background-repeat: no-repeat;
     background-size: cover;
     height: 100px;
@@ -65,17 +65,17 @@
         font-weight: 400;
       }
       span:nth-child(2) {
-        font-family: 'fixturecondensed_semibold', sans-serif;
+        font-family: "fixturecondensed_semibold", sans-serif;
       }
       span:nth-child(3) {
-        font-family: 'fixtureexpanded_semibold', sans-serif;
+        font-family: "fixtureexpanded_semibold", sans-serif;
       }
       span:nth-child(4) {
-        font-family: 'fixturelight', sans-serif;
+        font-family: "fixturelight", sans-serif;
         font-weight: 300;
       }
       span:nth-child(5) {
-        font-family: 'fixtureexpanded_black', sans-serif;
+        font-family: "fixtureexpanded_black", sans-serif;
       }
     }
     p {
@@ -115,14 +115,14 @@
 
   h2 {
     span:nth-child(1) {
-      font-family: 'fixturecondensed_semibold', sans-serif;
+      font-family: "fixturecondensed_semibold", sans-serif;
     }
     span:nth-child(2) {
-      font-family: 'fixturelight', sans-serif;
+      font-family: "fixturelight", sans-serif;
       font-weight: 300;
     }
     span:nth-child(3) {
-      font-family: 'fixtureexpanded_black', sans-serif;
+      font-family: "fixtureexpanded_black", sans-serif;
     }
   }
   p {
