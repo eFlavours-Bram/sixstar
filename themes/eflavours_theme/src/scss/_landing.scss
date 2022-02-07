@@ -6,7 +6,7 @@
 
   &-slider {
     &::before {
-      content: "";
+      content: '';
       position: absolute;
       top: -50px;
       left: 0;
@@ -18,7 +18,7 @@
       z-index: 1;
     }
     &::after {
-      content: "";
+      content: '';
       position: absolute;
       bottom: -30px;
       left: 0;
@@ -83,7 +83,11 @@
 
   &-foto {
     position: absolute;
-    inset: 0;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
     z-index: -1;
 
     img {
@@ -110,17 +114,17 @@
         font-weight: 400;
       }
       & > *:nth-child(2) {
-        font-family: "fixturecondensed_semibold", sans-serif;
+        font-family: 'fixturecondensed_semibold', sans-serif;
       }
       & > *:nth-child(3) {
-        font-family: "fixtureexpanded_semibold", sans-serif;
+        font-family: 'fixtureexpanded_semibold', sans-serif;
       }
       & > *:nth-child(4) {
-        font-family: "fixturelight", sans-serif;
+        font-family: 'fixturelight', sans-serif;
         font-weight: 300;
       }
       & > *:nth-child(5) {
-        font-family: "fixtureexpanded_black", sans-serif;
+        font-family: 'fixtureexpanded_black', sans-serif;
       }
     }
     p {
