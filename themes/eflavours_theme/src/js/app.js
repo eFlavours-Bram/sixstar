@@ -47,6 +47,7 @@ $(document).ready(function () {
     slidesToScroll: 1,
     asNavFor: '.wpgs-for',
     dots: false,
+    arrows: false,
     focusOnSelect: true
   });
 
