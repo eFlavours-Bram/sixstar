@@ -25,7 +25,7 @@ body {
   color: $primary-color;
   line-height: $line-height;
   font-weight: 400;
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   margin: 0;
   padding: 0;
 
@@ -181,7 +181,7 @@ img {
     max-height: unset;
   }
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
