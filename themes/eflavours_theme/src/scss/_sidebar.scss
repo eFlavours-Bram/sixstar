@@ -33,5 +33,36 @@
   line-height: 0.3 !important;
 }
 
-.ubermenu .ubermenu-target {
+.ubermenu .ubermenu-column,
+.ubermenu .ubermenu-divider,
+.ubermenu .ubermenu-icon,
+.ubermenu .ubermenu-image,
+.ubermenu .ubermenu-item,
+.ubermenu .ubermenu-nav,
+.ubermenu .ubermenu-retractor,
+.ubermenu .ubermenu-row,
+.ubermenu .ubermenu-search,
+.ubermenu .ubermenu-search-input,
+.ubermenu .ubermenu-search-submit,
+.ubermenu .ubermenu-submenu,
+.ubermenu .ubermenu-submenu-footer,
+.ubermenu .ubermenu-tabs,
+.ubermenu .ubermenu-tabs-panels,
+.ubermenu .ubermenu-target,
+.ubermenu-responsive-toggle {
+  line-height: 1em !important;
+}
+.ubermenu .ubermenu-colgroup .ubermenu-column,
+.ubermenu .ubermenu-custom-content-padded,
+.ubermenu .ubermenu-nonlink,
+.ubermenu .ubermenu-retractor,
+.ubermenu .ubermenu-submenu-padded,
+.ubermenu
+  .ubermenu-submenu-type-stack
+  > .ubermenu-item-normal
+  > .ubermenu-target,
+.ubermenu .ubermenu-target,
+.ubermenu .ubermenu-widget,
+.ubermenu-responsive-toggle {
+  padding: 0.5em 20px !important;
 }
