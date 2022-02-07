@@ -28,6 +28,22 @@
   font-size: 2rem;
 }
 
+.shop-page .sidebar_menu .sidebar_submenu {
+  @media screen and (max-width: $break-tablet) {
+    height: 0;
+    opacity: 0;
+    transition: $transition;
+  }
+  @media screen and (min-width: $break-tablet) {
+    height: 100%;
+  }
+}
+.shop-page .sidebar_menu .sidebar_submenu.open {
+  height: 100%;
+  opacity: 1;
+  transition: $transition;
+}
+//uber menu style
 .ubermenu-skin-vanilla-bar {
   font-size: 1.6rem !important;
   line-height: 0.3 !important;

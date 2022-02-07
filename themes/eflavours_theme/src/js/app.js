@@ -70,3 +70,10 @@ $(document).ready(function () {
     $(this).toggleClass('open');
   });
 });
+
+$(document).ready(function () {
+  $('.side-menu .sidebar_menu').click(function () {
+    $('.sidebar_menu .sidebar_submenu').toggleClass('active');
+  });
+});
+
