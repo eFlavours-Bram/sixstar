@@ -73,7 +73,7 @@ $(document).ready(function () {
 
 $(document).ready(function () {
   $('.side-menu .sidebar_menu').click(function () {
-    $('.sidebar_menu .sidebar_submenu').toggleClass('active');
+    $('.sidebar_submenu').toggleClass('active');
   });
 });
 
