@@ -52,6 +52,10 @@ button,
     background-color: $primary-color;
   }
 }
+
+.kt-accordion-wrap button.button {
+  margin: 0;
+}
 .single-product .woocommerce-notices-wrapper {
   // max-width: 1400px;
   width: 90%;
