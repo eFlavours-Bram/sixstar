@@ -13,6 +13,9 @@
   }
   @media screen and(min-width:$break-tablet) {
     flex-direction: row;
+    & > * {
+      width: 50%;
+    }
   }
   //product foto
   &-fotos {
