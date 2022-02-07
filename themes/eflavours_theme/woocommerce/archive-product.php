@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The Template for displaying product archives, including the main shop page which is a post type archive
  *
@@ -15,77 +16,75 @@
  * @version 3.4.0
  */
 
-defined( 'ABSPATH' ) || exit;
+defined('ABSPATH') || exit;
 
-get_header( 'shop' );
+get_header('shop');
 
 ?>
 <section class="breadcrumbs wrap">
 	<div id="primary">
 		<div id="main">
-			<?php do_action( 'woocommerce_before_main_content' ); ?>
+			<?php do_action('woocommerce_before_main_content'); ?>
 			<?php echo do_shortcode("[breadcrumb]"); ?>
 		</div>
 	</div>
 </section>
 <section class="wrap">
-<div class="headers">
-		<?php if ( apply_filters( 'woocommerce_show_page_title', true ) ) : ?>
-		<h3><?php woocommerce_page_title(); ?></h3>
+	<div class="headers">
+		<?php if (apply_filters('woocommerce_show_page_title', true)) : ?>
+			<h3><?php woocommerce_page_title(); ?></h3>
 		<?php endif; ?>
 	</div>
 </section>
 <section class="wrap shop-page">
 	<div class="side-menu">
-		<?php 
+		<?php
 		if (is_product_category()) {
 			global $wp_query;
 			$cat = $wp_query->get_queried_object();
 			if ($cat->parent != 0) {
-				$topParentId = end( get_ancestors( $cat->term_id, 'product_cat' ) );
-				$topParent = get_term( $topParentId, 'product_cat' );
-			}
-			else{
+				$topParentId = end(get_ancestors($cat->term_id, 'product_cat'));
+				$topParent = get_term($topParentId, 'product_cat');
+			} else {
 				$topParent = $cat;
-			}	
+			}
 		}
 		?>
 
 		<ul class="sidebar_menu">
-			<li ><b><a class="mb-menu <?php echo ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>"
-					href="<?php echo get_category_link($topParent->term_id); ?>"><?php echo $topParent->name; ?></a></b>
-				<?php 
-				$children = get_terms( array(
+			<li><b><a class="mb-menu <?php echo ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>" href="<?php echo get_category_link($topParent->term_id); ?>"><?php echo $topParent->name; ?></a></b>
+				<?php
+				$children = get_terms(array(
 					'orderby'  => 'name',
 					'taxonomy' => 'product_cat',
 					'parent'   => $topParent->term_id,
 					'title_li' => '',
 					'depth'    => 1,
 					'echo'     => false,
-				));	
+				));
 				echo '<ul class="sidebar_submenu">';
 				foreach ($children as $child) {
-					echo '<li ><a class="'. (($child->term_id === $cat->term_id) ? 'active' : '') .'" href="'.get_category_link($child->term_id).'">'.$child->name.'</a>';
+					echo '<li ><a class="' . (($child->term_id === $cat->term_id) ? 'active' : '') . '" href="' . get_category_link($child->term_id) . '">' . $child->name . '</a>';
 					if ($cat->parent == $child->term_id) {
 						$sub_children = get_term_children($child->term_id, 'product_cat');
 						echo '<ul class="sidebar_sub_submenu">';
 						foreach ($sub_children as $subChildID) {
 							$subChild = get_term_by('id', $subChildID, 'product_cat');
-							echo '<li ><a class="'. (($subChild->term_id === $cat->term_id) ? 'active' : '') .'" href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
+							echo '<li ><a class="' . (($subChild->term_id === $cat->term_id) ? 'active' : '') . '" href="' . get_category_link($subChildID) . '">' . $subChild->name . '</a></li>';
 						}
 						echo '</ul>';
-					}elseif ($cat->term_id == $child->term_id) {
+					} elseif ($cat->term_id == $child->term_id) {
 						$sub_children = get_term_children($child->term_id, 'product_cat');
 						echo '<ul class="sidebar_sub_submenu">';
 						foreach ($sub_children as $subChildID) {
 							$subChild = get_term_by('id', $subChildID, 'product_cat');
-							echo '<li><a href="'.get_category_link($subChildID).'">'.$subChild->name.'</a></li>';
+							echo '<li><a href="' . get_category_link($subChildID) . '">' . $subChild->name . '</a></li>';
 						}
 						echo '</ul>';
 					}
 				}
 
-			?>
+				?>
 		</ul>
 		</li>
 		</ul>
@@ -93,65 +92,70 @@ get_header( 'shop' );
 	</div>
 	<div class="shop-page-products">
 		<div class="filters">
-			<?php $filter_hook = get_category_filter(get_queried_object_id()); 
-			if ($filter_hook) { do_action( $filter_hook ); } else { do_action( 'filter_default' ); }
-		?>
+			<?php $filter_hook = get_category_filter(get_queried_object_id());
+			if ($filter_hook) {
+				do_action($filter_hook);
+			} else {
+				do_action('filter_default');
+			}
+			?>
 		</div>
-	
-	<div class="products-container">
-		<?php
-if ( woocommerce_product_loop() ) {
+		<!-- ARCHIVE PRODUCT -->
+		<div class="products-container">
+			<!-- ARCHIVE KIJKER -->
+			<?php
+			if (woocommerce_product_loop()) {
 
-	/**
-	 * Hook: woocommerce_before_shop_loop.
-	 *
-	 * @hooked woocommerce_output_all_notices - 10
-	 * @hooked woocommerce_result_count - 20
-	 * @hooked woocommerce_catalog_ordering - 30
-	 */
+				/**
+				 * Hook: woocommerce_before_shop_loop.
+				 *
+				 * @hooked woocommerce_output_all_notices - 10
+				 * @hooked woocommerce_result_count - 20
+				 * @hooked woocommerce_catalog_ordering - 30
+				 */
 
-	woocommerce_product_loop_start();
+				woocommerce_product_loop_start();
 
-	if ( wc_get_loop_prop( 'total' ) ) {
-		while ( have_posts() ) {
-			the_post();
+				if (wc_get_loop_prop('total')) {
+					while (have_posts()) {
+						the_post();
+
+						/**
+						 * Hook: woocommerce_shop_loop.
+						 */
+						do_action('woocommerce_shop_loop');
+
+						wc_get_template_part('content', 'product');
+					}
+				}
+
+				woocommerce_product_loop_end();
+
+				/**
+				 * Hook: woocommerce_after_shop_loop.
+				 *
+				 * @hooked woocommerce_pagination - 10
+				 */
+				do_action('woocommerce_after_shop_loop');
+			} else {
+				/**
+				 * Hook: woocommerce_no_products_found.
+				 *
+				 * @hooked wc_no_products_found - 10
+				 */
+				do_action('woocommerce_no_products_found');
+			}
 
 			/**
-			 * Hook: woocommerce_shop_loop.
+			 * Hook: woocommerce_after_main_content.
+			 *
+			 * @hooked woocommerce_output_content_wrapper_end - 10 (outputs closing divs for the content)
 			 */
-			do_action( 'woocommerce_shop_loop' );
+			do_action('woocommerce_after_main_content');
 
-			wc_get_template_part( 'content', 'product' );
-		}
-	}
-
-	woocommerce_product_loop_end();
-
-	/**
-	 * Hook: woocommerce_after_shop_loop.
-	 *
-	 * @hooked woocommerce_pagination - 10
-	 */
-	do_action( 'woocommerce_after_shop_loop' );
-} else {
-	/**
-	 * Hook: woocommerce_no_products_found.
-	 *
-	 * @hooked wc_no_products_found - 10
-	 */
-	do_action( 'woocommerce_no_products_found' );
-}
-
-/**
- * Hook: woocommerce_after_main_content.
- *
- * @hooked woocommerce_output_content_wrapper_end - 10 (outputs closing divs for the content)
- */
-do_action( 'woocommerce_after_main_content' );
-
-?>
-	</div>
+			?>
+		</div>
 	</div>
 </section>
 <?php
-get_footer( 'shop' );
+get_footer('shop');
