@@ -34,6 +34,23 @@ $(document).ready(function () {
     Cookies.set('mini_banner', "true");
   });
 
+  //slider 
+  $('.wpgs-for').slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: false,
+    fade: true,
+    asNavFor: '.slider-nav'
+  });
+  $('.wpgs-nav').slick({
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    asNavFor: '.slider-for',
+    dots: false,
+    centerMode: true,
+    focusOnSelect: true
+  });
+
   // polyfill();
   elementScrollIntoView(document.querySelector("#top"), { behavior: "smooth", block: "center", inline: "center" });
 });

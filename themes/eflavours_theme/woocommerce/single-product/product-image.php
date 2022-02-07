@@ -34,9 +34,9 @@ $wrapper_classes   = apply_filters('woocommerce_single_product_image_gallery_cla
 	'images',
 ));
 ?>
-<!-- <div class="current-img-cont"> -->
+
 <div class="<?php echo esc_attr(implode(' ', array_map('sanitize_html_class', $wrapper_classes))); ?>" data-columns="<?php echo esc_attr($columns); ?>" style="opacity: 0; transition: opacity .25s ease-in-out;">
-	<div class="wpgs-for slick-initialized slick-slider">
+	<div class="wpgs-for current-img-cont">
 		<?php
 		$attributes = array(
 			'title'                   => get_post_field('post_title', $post_thumbnail_id),
@@ -62,10 +62,8 @@ $wrapper_classes   = apply_filters('woocommerce_single_product_image_gallery_cla
 
 		?>
 	</div>
-	<div class="wpgs-nav slick-initialized slick-slider">
-		<!-- <div class="loop-img-cont"> -->
+	<div class="wpgs-nav loop-img-cont">
 		<?php do_action('woocommerce_product_thumbnails'); ?>
-		<!-- </div> -->
 	</div>
 </div>
 <!-- </div> -->
