@@ -40,7 +40,7 @@ $(document).ready(function () {
     slidesToScroll: 1,
     arrows: false,
     fade: true,
-    asNavFor: '.slider-nav'
+    asNavFor: '.wpgs-nav'
   });
   $('.wpgs-nav').slick({
     slidesToShow: 3,
