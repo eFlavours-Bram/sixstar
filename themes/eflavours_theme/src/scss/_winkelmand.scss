@@ -4,6 +4,10 @@
 .woocommerce-cart .woocommerce {
   display: flex;
   flex-direction: column;
+  margin: 50px auto;
+  @media screen and (max-width: $break-phone) {
+    margin: 0;
+  }
 }
 .woocommerce-cart-form {
   margin: 20px 0;
