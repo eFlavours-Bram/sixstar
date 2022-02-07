@@ -48,7 +48,7 @@ $(document).ready(function () {
     asNavFor: '.slick-nav'
   });
   $('.slick-nav').slick({
-    slidesToShow: 2,
+    slidesToShow: 3,
     slidesToScroll: 1,
     asNavFor: '.slick-for',
     dots: true,
