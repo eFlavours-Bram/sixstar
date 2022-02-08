@@ -72,7 +72,7 @@ $(document).ready(function () {
 });
 
 $(document).ready(function () {
-  $('.side-menu .sidebar_menu').click(function () {
+  $('.mb-menu.active').click(function () {
     $('.sidebar_submenu').toggleClass('active');
   });
 });
