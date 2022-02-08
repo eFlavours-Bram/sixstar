@@ -72,8 +72,10 @@ $(document).ready(function () {
 });
 
 $(document).ready(function () {
-  $('.archive .sidebar_menu > li').click(function () {
-    $('.sidebar_submenu').addClass('open');
+  $('.archive .sidebar_menu > li').click(function (e) {
+    e.preventDefault();
+    $('.sidebar_submenu').toggleClass('open');
+    console.log("sidebar open")
   });
 });
 
