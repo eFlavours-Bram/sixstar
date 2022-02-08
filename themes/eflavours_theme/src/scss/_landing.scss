@@ -50,7 +50,11 @@
       }
       li button:before {
         border: none;
-        inset: -4px;
+
+        top: -4px;
+        bottom: -4px;
+        left: -4px;
+        right: -4px;
         height: 16px;
         width: 16px;
         background-color: transparent;
