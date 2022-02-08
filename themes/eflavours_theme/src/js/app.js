@@ -72,8 +72,8 @@ $(document).ready(function () {
 });
 
 $(document).ready(function () {
-  $('.mb-menu.active').click(function () {
-    $('.sidebar_submenu').toggleClass('open');
+  $('.archive .sidebar_menu > li').click(function () {
+    $('.sidebar_submenu').addClass('open');
   });
 });
 
