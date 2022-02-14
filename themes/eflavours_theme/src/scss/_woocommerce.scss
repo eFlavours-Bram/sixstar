@@ -56,6 +56,9 @@ button,
 .kt-accordion-wrap button.button {
   margin: 0;
 }
+.kt-blocks-accordion-header.kt-acccordion-button-label-show {
+  margin-left: 0 !important;
+}
 .single-product .woocommerce-notices-wrapper {
   // max-width: 1400px;
   width: 90%;
