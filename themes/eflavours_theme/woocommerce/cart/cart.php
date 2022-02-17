@@ -174,11 +174,13 @@ do_action('woocommerce_before_cart'); ?>
 	 * @hooked woocommerce_cart_totals - 10
 	 */
 	do_action('woocommerce_cart_collaterals');
-
-	// Remove Cross Sells From Default Position
-	remove_action('woocommerce_cart_collaterals', 'woocommerce_cross_sell_display');
 	?>
-
 </div>
-
+<?php // Remove Cross Sells From Default Position
+remove_action('woocommerce_cart_collaterals', 'woocommerce_cross_sell_display');
+?>
 <?php do_action('woocommerce_after_cart'); ?>
+
+<?php // Remove Cross Sells From Default Position
+add_action('woocommerce_after_cart_table', 'woocommerce_cross_sell_display');
+?>
