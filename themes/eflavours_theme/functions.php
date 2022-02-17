@@ -395,7 +395,4 @@ function get_category_filter($catid)
 
 // Woocommerce CUSTOM cart
 // Remove cross-sells at cart
-remove_action('woocommerce_cart_collaterals', 'woocommerce_cross_sell_display');
-
-// Add them back UNDER the Cart Table
-add_action('woocommerce_after_cart_table', 'woocommerce_cross_sell_display');
+// remove_action('woocommerce_cart_collaterals', 'woocommerce_cross_sell_display');
