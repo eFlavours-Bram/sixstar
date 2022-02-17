@@ -16,17 +16,12 @@
  * @version 3.8.0
  */
 
-//  =====================================
-// can I see this commen on cart page??? -- before defined
-// =====================================
 
 defined('ABSPATH') || exit;
 
 do_action('woocommerce_before_cart'); ?>
 
-<!-- =====================================
-can I see this commen on cart page? -- before form
-===================================== -->
+
 <form class="woocommerce-cart-form" action="<?php echo esc_url(wc_get_cart_url()); ?>" method="post">
 	<?php do_action('woocommerce_before_cart_table'); ?>
 
@@ -166,11 +161,11 @@ can I see this commen on cart page? -- before form
 	</table>
 	<?php do_action('woocommerce_after_cart_table'); ?>
 </form>
-<!-- cart-collaterals-before -->
-<?php do_action('woocommerce_before_cart_collaterals'); ?>
 
+<?php do_action('woocommerce_before_cart_collaterals'); ?>
+<!-- cart-collaterals -->
 <div class="cart-collaterals">
-	<!-- cart-collaterals -->
+
 	<?php
 	/**
 	 * Cart collaterals hook.
@@ -179,7 +174,11 @@ can I see this commen on cart page? -- before form
 	 * @hooked woocommerce_cart_totals - 10
 	 */
 	do_action('woocommerce_cart_collaterals');
+
+	// Remove Cross Sells From Default Position
+	remove_action('woocommerce_cart_collaterals', 'woocommerce_cross_sell_display');
 	?>
+
 </div>
-<!-- cart-collaterals-after -->
+
 <?php do_action('woocommerce_after_cart'); ?>
