@@ -175,12 +175,10 @@ do_action('woocommerce_before_cart'); ?>
 	 */
 	// do_action('woocommerce_cart_collaterals');
 	woocommerce_cart_totals();
+	woocommerce_cross_sell_display();
 	?>
-	<div class="kijker">
-		<?php
-		woocommerce_cross_sell_display();
-		?>
-	</div>
 </div>
+
+
 
 <?php do_action('woocommerce_after_cart'); ?>
