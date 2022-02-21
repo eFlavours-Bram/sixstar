@@ -49,8 +49,8 @@ $wrapper_classes   = apply_filters('woocommerce_single_product_image_gallery_cla
 		if (has_post_thumbnail()) {
 			$html  = '<div data-thumb="' . get_the_post_thumbnail_url($post->ID, 'shop_thumbnail') . '" class="slick-for current-img-cont"><a class="img-cont">';
 			$html .= get_the_post_thumbnail($post->ID, 'shop_single', $attributes);
-			$html .= '</a></div>';
 			$html .= do_action( 'woocommerce_product_thumbnails' );
+			$html .= '</a></div>';
 		} else {
 			$html  = '<div class="slick-for current-img-cont">';
 			$html .= sprintf('<img src="%s" alt="%s" class="wp-post-image" />', esc_url(wc_placeholder_img_src()), esc_html__('Awaiting product image', 'woocommerce'));
