@@ -6,7 +6,7 @@
 
   &-slider {
     &::before {
-      content: "";
+      content: '';
       position: absolute;
       top: -50px;
       left: 0;
@@ -18,7 +18,7 @@
       z-index: 1;
     }
     &::after {
-      content: "";
+      content: '';
       position: absolute;
       bottom: -30px;
       left: 0;
@@ -50,7 +50,11 @@
       }
       li button:before {
         border: none;
-        inset: -4px;
+        top: -4px;
+        bottom: -4px;
+        left: -4px;
+        right: -4px;
+
         height: 16px;
         width: 16px;
         background-color: transparent;
@@ -83,7 +87,11 @@
 
   &-foto {
     position: absolute;
-    inset: 0;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+
     z-index: -1;
 
     img {
@@ -110,17 +118,17 @@
         font-weight: 400;
       }
       & > *:nth-child(2) {
-        font-family: "fixturecondensed_semibold", sans-serif;
+        font-family: 'fixturecondensed_semibold', sans-serif;
       }
       & > *:nth-child(3) {
-        font-family: "fixtureexpanded_semibold", sans-serif;
+        font-family: 'fixtureexpanded_semibold', sans-serif;
       }
       & > *:nth-child(4) {
-        font-family: "fixturelight", sans-serif;
+        font-family: 'fixturelight', sans-serif;
         font-weight: 300;
       }
       & > *:nth-child(5) {
-        font-family: "fixtureexpanded_black", sans-serif;
+        font-family: 'fixtureexpanded_black', sans-serif;
       }
     }
     p {

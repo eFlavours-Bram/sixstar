@@ -23,9 +23,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
   font-family: $primary-font;
   color: $primary-color;
-  line-height: $line-height;
+  line-height: 1.6;
   font-weight: 400;
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   margin: 0;
   padding: 0;
 
@@ -181,7 +181,7 @@ img {
     max-height: unset;
   }
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     left: 0;

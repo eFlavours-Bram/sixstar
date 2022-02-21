@@ -39,6 +39,25 @@ $(document).ready(function () {
 });
 
 $(document).ready(function () {
+  //slider 
+  $('.slick-for').slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: false,
+    fade: true,
+    asNavFor: '.slick-nav'
+  });
+  $('.slick-nav').slick({
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    asNavFor: '.slick-for',
+    dots: false,
+    arrows: false,
+    // focusOnSelect: true
+  });
+});
+
+$(document).ready(function () {
   $('.landing-slider').slick({
     dots: true,
     arrows: false,
@@ -56,7 +75,7 @@ $(document).ready(function () {
   $('.archive .sidebar_menu > li b').click(function (e) {
     e.preventDefault();
     $('.sidebar_submenu').toggleClass('open');
-    // $('.sidebar_submenu').addClass('open');
 
   });
 });
+
