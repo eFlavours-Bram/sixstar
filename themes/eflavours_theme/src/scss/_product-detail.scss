@@ -243,28 +243,28 @@ table.variations {
 }
 
 // lightbox
-.slick-for .slick-prev::before {
+.product-fotos .slick-for .slick-prev::before {
   content: url(../img/chevron-black-left.svg);
 }
-.slick-for .slick-next::before {
+.product-fotos .slick-for .slick-next::before {
   content: url(../img/chevron-black-right.svg);
 }
-.slick-for .slick-prev::before,
+.product-fotos.slick-for .slick-prev::before,
 .slick-for .slick-next::before {
   color: #1d1d1b;
 }
 
-.slick-nav .slick-track {
+.product-fotos .slick-nav .slick-track {
   display: flex;
   margin: 5px -5px;
 }
-.slick-nav .slick-track .slick-slide {
+.product-fotos .slick-nav .slick-track .slick-slide {
   border: 1px solid #e0e0e0;
   width: 100%;
   margin: 5px;
   padding: 5px;
 }
-.slick-nav .slick-track .slick-slide img {
+.product-fotos .slick-nav .slick-track .slick-slide img {
   width: 100%;
   max-height: 200px;
   object-fit: contain;

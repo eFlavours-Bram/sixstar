@@ -48,12 +48,12 @@ $(document).ready(function () {
     asNavFor: '.slick-nav'
   });
   $('.slick-nav').slick({
-    slidesToShow: 3,
+    slidesToShow: 4,
     slidesToScroll: 1,
     asNavFor: '.slick-for',
     dots: false,
     arrows: false,
-    // focusOnSelect: true
+    focusOnSelect: true
   });
 });
 
