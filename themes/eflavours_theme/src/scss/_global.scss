@@ -213,15 +213,6 @@ figcaption {
   margin-top: 10px;
 }
 
-.breadcrumb-container ul {
-  display: flex;
-}
-
-.breadcrumb-container li {
-  display: flex !important;
-  align-items: center;
-}
-
 // ============================================
 
 @for $i from 1 through 5 {

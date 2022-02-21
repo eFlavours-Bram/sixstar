@@ -21,11 +21,13 @@
 .archive .headers {
   margin: 40px 0 !important;
 }
+//======
+//breadcrumb style
+//======
 .breadcrumbs {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  // margin-top: 50px;
   font-size: 1.6rem;
   div a,
   div span {
@@ -39,7 +41,26 @@
     color: $primary-color;
   }
 }
+.breadcrumb-container {
+  margin: 30px 0;
+  @media screen and (max-width: $break-phone) {
+    display: none;
+  }
+}
+.breadcrumb-container ul {
+  display: flex;
+}
 
+.breadcrumb-container li {
+  display: flex !important;
+  align-items: center;
+}
+
+.archive .breadcrumb-container {
+  margin: 0 !important;
+}
+
+//======
 .add-btn,
 .single_add_to_cart_button,
 .bundle_add_to_cart_button {
