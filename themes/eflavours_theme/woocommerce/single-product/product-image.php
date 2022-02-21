@@ -48,9 +48,9 @@ $wrapper_classes   = apply_filters( 'woocommerce_single_product_image_gallery_cl
 		);
 
 		if ( has_post_thumbnail() ) {
-			$html  = '<div data-thumb="' . get_the_post_thumbnail_url( $post->ID, 'shop_thumbnail' ) . '" class="wpgs-for current-img-cont">';
+			$html  = '<div data-thumb="' . get_the_post_thumbnail_url( $post->ID, 'shop_thumbnail' ) . '" class="wpgs-for current-img-cont"><a>';
 			$html .= get_the_post_thumbnail( $post->ID, 'shop_single', $attributes );
-			$html .= '</div>';
+			$html .= '</a></div>';
 		} else {
 			$html  = '<div class="wpgs-for current-img-cont">';
 			$html .= sprintf( '<img src="%s" alt="%s" class="wp-post-image" />', esc_url( wc_placeholder_img_src() ), esc_html__( 'Awaiting product image', 'woocommerce' ) );
@@ -58,6 +58,7 @@ $wrapper_classes   = apply_filters( 'woocommerce_single_product_image_gallery_cl
 		}
 
 		echo apply_filters( 'woocommerce_single_product_image_thumbnail_html', $html, get_post_thumbnail_id( $post->ID ) );
+
 		echo "<div class='wpgs-nav loop-img-cont'>";
 		do_action( 'woocommerce_product_thumbnails' );
 		echo "</div>";
