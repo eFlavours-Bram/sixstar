@@ -245,7 +245,7 @@ function taxonomy_function()
 		'show_in_nav_menus'          => true,
 		'show_tagcloud'              => true,
 	);
-	register_taxonomy('brands', 'product', $args);
+	register_taxonomy('brands', array('product','motorcycle'), $args);
 
 	$labels = array(
 		'name'                       => 'Types',
@@ -272,7 +272,7 @@ function taxonomy_function()
 		'show_in_nav_menus'          => true,
 		'show_tagcloud'              => true,
 	);
-	register_taxonomy('type', 'product', $args);
+	register_taxonomy('type', 'motorcycle', $args);
 
 	$labels = array(
 		'name'                       => 'Construction Years',
@@ -299,7 +299,7 @@ function taxonomy_function()
 		'show_in_nav_menus'          => true,
 		'show_tagcloud'              => true,
 	);
-	register_taxonomy('bouwjaar', 'product', $args);
+	register_taxonomy('bouwjaar', 'motorcycle', $args);
 
     $labels = array(
         'name'                  => 'Motorcycles',
@@ -336,13 +336,12 @@ function taxonomy_function()
         'show_in_menu'       => true,
         'query_var'          => true,
         'rewrite'            => array( 'slug' => 'motorcycles' ),
-        'capability_type'    => 'post',
-        'has_archive'        => true,
+        'capability_type'    => 'page',
+        'has_archive'        => false,
         'hierarchical'       => false,
         'menu_position'      => 20,
-        'supports'           => array( 'title', 'editor', 'author', 'thumbnail' ),
-        'taxonomies'         => array( 'category', 'post_tag' ),
-        'show_in_rest'       => true,
+        'supports'           => array( 'title', 'thumbnail' ),
+        'show_in_rest'       => false,
 		'menu_icon'			 => 'dashicons-superhero'
     );
       
