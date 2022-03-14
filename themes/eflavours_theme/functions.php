@@ -248,32 +248,6 @@ function taxonomy_function()
 	register_taxonomy('brands', 'product', $args);
 
 	$labels = array(
-		'name'                       => 'Collections',
-		'singular_name'              => 'Collection',
-		'menu_name'                  => 'Collections',
-		'all_items'                  => 'All Collections',
-		'parent_item'                => 'Parent Collection',
-		'parent_item_colon'          => 'Parent Collection:',
-		'new_item_name'              => 'New Collection Name',
-		'add_new_item'               => 'Add New Collection',
-		'edit_item'                  => 'Edit Collection',
-		'update_item'                => 'Update Collection',
-		'separate_items_with_commas' => 'Separate Collection with commas',
-		'search_items'               => 'Search Collections',
-		'add_or_remove_items'        => 'Add or remove Collections',
-		'choose_from_most_used'      => 'Choose from the most used Collections',
-	);
-	$args = array(
-		'labels'                     => $labels,
-		'hierarchical'               => true,
-		'public'                     => true,
-		'show_ui'                    => true,
-		'show_admin_column'          => true,
-		'show_in_nav_menus'          => true,
-		'show_tagcloud'              => true,
-	);
-	register_taxonomy('collection', 'product', $args);
-	$labels = array(
 		'name'                       => 'Types',
 		'singular_name'              => 'Type',
 		'menu_name'                  => 'Types',
@@ -299,21 +273,22 @@ function taxonomy_function()
 		'show_tagcloud'              => true,
 	);
 	register_taxonomy('type', 'product', $args);
+
 	$labels = array(
-		'name'                       => 'Bouwjaren',
-		'singular_name'              => 'Bouwjaar',
-		'menu_name'                  => 'Bouwjaren',
-		'all_items'                  => 'All Bouwjaren',
-		'parent_item'                => 'Parent Bouwjaar',
-		'parent_item_colon'          => 'Parent Bouwjaar:',
-		'new_item_name'              => 'New Bouwjaar Name',
-		'add_new_item'               => 'Add New Bouwjaar',
-		'edit_item'                  => 'Edit Bouwjaar',
-		'update_item'                => 'Update Bouwjaar',
-		'separate_items_with_commas' => 'Separate Bouwjaar with commas',
-		'search_items'               => 'Search Bouwjaren',
-		'add_or_remove_items'        => 'Add or remove Bouwjaren',
-		'choose_from_most_used'      => 'Choose from the most used Bouwjaren',
+		'name'                       => 'Construction Years',
+		'singular_name'              => 'Construction Year',
+		'menu_name'                  => 'Construction Years',
+		'all_items'                  => 'All Construction Years',
+		'parent_item'                => 'Parent Construction Year',
+		'parent_item_colon'          => 'Parent Construction Year:',
+		'new_item_name'              => 'New Construction Year Name',
+		'add_new_item'               => 'Add New Construction Year',
+		'edit_item'                  => 'Edit Construction Year',
+		'update_item'                => 'Update Construction Year',
+		'separate_items_with_commas' => 'Separate Construction Year with commas',
+		'search_items'               => 'Search Construction Years',
+		'add_or_remove_items'        => 'Add or remove Construction Year',
+		'choose_from_most_used'      => 'Choose from the most used Construction Year',
 	);
 	$args = array(
 		'labels'                     => $labels,
@@ -325,6 +300,53 @@ function taxonomy_function()
 		'show_tagcloud'              => true,
 	);
 	register_taxonomy('bouwjaar', 'product', $args);
+
+    $labels = array(
+        'name'                  => 'Motorcycles',
+        'singular_name'         => 'Motorcycle',
+        'menu_name'             => 'Motorcycles',
+        'name_admin_bar'        => 'Motorcycle',
+        'add_new'               => 'Add New',
+        'add_new_item'          => 'Add New Motorcycle',
+        'new_item'              => 'New Motorcycle',
+        'edit_item'             => 'Edit Motorcycle',
+        'view_item'             => 'View Motorcycle',
+        'all_items'             => 'All Motorcycles',
+        'search_items'          => 'Search Motorcycles',
+        'parent_item_colon'     => 'Parent Motorcycles:',
+        'not_found'             => 'No Motorcycles found.',
+        'not_found_in_trash'    => 'No Motorcycles found in Trash.',
+        'featured_image'        => 'Motorcycle Cover Image',
+        'set_featured_image'    => 'Set cover image',
+        'remove_featured_image' => 'Remove cover image',
+        'use_featured_image'    => 'Use as cover image',
+        'archives'              => 'Motorcycle archives',
+        'insert_into_item'      => 'Insert into Motorcycle',
+        'uploaded_to_this_item' => 'Uploaded to this Motorcycle',
+        'filter_items_list'     => 'Filter Motorcycles list',
+        'items_list_navigation' => 'Motorcycles list navigation',
+        'items_list'            => 'Motorcycles list',
+    );     
+    $args = array(
+        'labels'             => $labels,
+        'description'        => 'Motorcycle custom post type.',
+        'public'             => true,
+        'publicly_queryable' => true,
+        'show_ui'            => true,
+        'show_in_menu'       => true,
+        'query_var'          => true,
+        'rewrite'            => array( 'slug' => 'motorcycles' ),
+        'capability_type'    => 'post',
+        'has_archive'        => true,
+        'hierarchical'       => false,
+        'menu_position'      => 20,
+        'supports'           => array( 'title', 'editor', 'author', 'thumbnail' ),
+        'taxonomies'         => array( 'category', 'post_tag' ),
+        'show_in_rest'       => true,
+		'menu_icon'			 => 'dashicons-superhero'
+    );
+      
+    register_post_type( 'motorcycle', $args );	
 }
 add_action('init', 'taxonomy_function', 0);
 
