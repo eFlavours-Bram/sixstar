@@ -75,7 +75,7 @@ if ( post_password_required() ) {
 </section>
 <section class="product-info wrap">
     <div class="left">
-        <?php wc_get_template( 'single-product/short-description.php' );  ?>
+        <?php wc_get_template( 'single-product/tabs/description.php' );  ?>
     </div>
     <div class="right">
     <p class="product-detail-header">Shipping</p>
