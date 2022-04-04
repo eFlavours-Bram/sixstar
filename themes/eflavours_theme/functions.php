@@ -139,6 +139,7 @@ function eflavours_theme_scripts()
 	wp_enqueue_style('_themename-stylesheet', get_template_directory_uri() . '/dist/css/app.css', array(), '1.0.0', 'all');
 
 	wp_register_script('_themename-scripts', get_template_directory_uri() . '/dist/js/app.js', array("jquery"), '1.0.0', true);
+	wp_localize_script('_themename-scripts', 'ajax_object', array('ajax_url' => admin_url('admin-ajax.php')));
 	wp_enqueue_script('_themename-scripts');
 }
 add_action('wp_enqueue_scripts', 'eflavours_theme_scripts');
@@ -417,3 +418,182 @@ function get_category_filter($catid)
 // Woocommerce CUSTOM cart
 // Remove cross-sells at cart
 // remove_action('woocommerce_cart_collaterals', 'woocommerce_cross_sell_display');
+
+
+//Part finder filter
+add_action("wp_ajax_nopriv_filter_parts_brands", "filter_parts_brands");
+add_action("wp_ajax_filter_parts_brands", "filter_parts_brands");
+
+function filter_parts_brands()
+{
+	$brands = $_POST['brands'];
+	$types = $_POST['types'];
+	$years = $_POST['years'];
+	$type_array = '';
+	$year_array = '';
+	if ($types != "" ) {
+		$type_array = array(
+			'taxonomy' => 'type',
+			'field' => 'slug',
+			'terms' => $types
+		);
+	}
+	if ($years != "" ) {
+		$year_array = array(
+			'taxonomy' => 'type',
+			'field' => 'slug',
+			'terms' => $years
+		);
+	}
+	$response['types'] = [];
+	$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(
+		'relation' => 'AND',
+		array(
+			'taxonomy' => 'brands',
+			'field' => 'slug',
+			'terms' => $brands
+		),
+		$type_array,
+		$year_array
+		
+	), 'posts_per_page' => -1));
+	if ( $query->have_posts() ) {
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			$terms = wp_get_post_terms(get_the_ID(), 'type');
+			foreach ($terms as $term) {
+				$term_slug = $term->slug;
+				if (!in_array($term_slug, $response['types'])) {
+					$response['types'][$term->slug] = $term->name;
+				}	
+			}
+		}
+	}
+	$response = json_encode($response);
+	//filter_parts($brands, $types, $years);
+	echo $response;
+	//var_dump($response['types']);
+	exit;
+}
+
+add_action("wp_ajax_nopriv_filter_parts_types", "filter_parts_types");
+add_action("wp_ajax_filter_parts_types", "filter_parts_types");
+
+function filter_parts_types()
+{
+	$brands = $_POST['brands'];
+	$types = $_POST['types'];
+	$years = $_POST['years'];
+	$year_array = '';
+	if ($years != "" ) {
+		$year_array = array(
+			'taxonomy' => 'type',
+			'field' => 'slug',
+			'terms' => $years
+		);
+	}
+	$response['years'] = [];
+	$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(
+		'relation' => 'AND',
+		array(
+			'taxonomy' => 'brands',
+			'field' => 'slug',
+			'terms' => $brands
+		),
+		array(
+			'taxonomy' => 'type',
+			'field' => 'slug',
+			'terms' => $types
+		),
+		$year_array
+		
+	), 'posts_per_page' => -1));
+	if ( $query->have_posts() ) {
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			$terms = wp_get_post_terms(get_the_ID(), 'bouwjaar');
+			foreach ($terms as $term) {
+				$term_slug = $term->slug;
+				if (!in_array($term_slug, $response['years'])) {
+					$response['years'][$term->slug] = $term->name;
+				}	
+			}
+		}
+	}
+	$response = json_encode($response);
+	//filter_parts($brands, $types, $years);
+	echo $response;
+	//var_dump($response['years']);
+	exit;
+}
+
+add_action("wp_ajax_nopriv_filter_parts_years", "filter_parts_years");
+add_action("wp_ajax_filter_parts_years", "filter_parts_years");
+
+function filter_parts_years()
+{
+	$brands = $_POST['brands'];
+	$types = $_POST['types'];
+	$years = $_POST['years'];
+
+	filter_parts($brands, $types, $years);
+	wp_die();
+}
+
+function filter_parts($brands, $types, $years)
+{
+	$type_array = '';
+	$year_array = '';
+	$motorcycles = [];
+	$response['products'] = '';
+	if ($types != "" ) {
+		$type_array = array(
+			'taxonomy' => 'type',
+			'field' => 'slug',
+			'terms' => $types
+		);
+	}
+	if ($years != "" ) {
+		$year_array = array(
+			'taxonomy' => 'type',
+			'field' => 'slug',
+			'terms' => $years
+		);
+	}
+	$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(
+		'relation' => 'AND',
+		array(
+			'taxonomy' => 'brands',
+			'field' => 'slug',
+			'terms' => $brands
+		),
+		$type_array,
+		$year_array
+	), 'posts_per_page' => -1));
+	if ( $query->have_posts() ) {
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			if (!in_array(get_the_id(), $motorcycles['motorcycles'])) {
+				$motorcycles .= [get_the_ID()];
+			}
+		}
+	}
+	var_dump($motorcycles);
+	$query = new WP_Query(array('post_type' => 'product', 'meta_query' => array(
+		array(
+			'key' => 'product_related_motorcycle',
+			'value' => $motorcycles,
+			'compare' => 'IN'
+		),
+	), 'posts_per_page' => -1));
+	if ( $query->have_posts() ) {
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			if (!in_array(get_the_id(), $motorcycles['motorcycles'])) {
+				$response['products'] .= wc_get_template_part('content', 'product');
+			}
+		}
+	}
+	$response = json_encode($response);
+	echo $response;
+}

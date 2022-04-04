@@ -79,3 +79,84 @@ $(document).ready(function () {
   });
 });
 
+$("#brands").change(function () {
+  var brands = $("#brands").val();
+  var types = $("#types select").val();
+  var years = $("#years select").val();
+  //console.table(subjects, types);
+
+  var data = {
+    action: "filter_parts_brands",
+    brands: brands,
+    types: types,
+    years, years
+  };
+  $.ajax({
+    url: ajax_object.ajax_url,
+    dataType : "json",
+    data: data,
+    type: "POST",
+    success: function (data) {
+      //console.table(data.types);
+      var types = '<select name="types" id="types"><option value="">All Types</option>';
+      for (let type in data.types) {
+        types += `<option value="${type}">${data.types[type]}</option>`;
+      }
+      types += '</select>';
+      document.querySelector(".filter-types").innerHTML = types;
+      document.querySelector(".filter-years").innerHTML = "";
+      }
+  });
+});
+
+$("#types").change(function () {
+  var brands = $("#brands").val();
+  var types = $("#types select").val();
+  var years = $("#years select").val();
+  //console.table(subjects, types);
+
+  var data = {
+    action: "filter_parts_types",
+    brands: brands,
+    types: types,
+    years, years
+  };
+  $.ajax({
+    url: ajax_object.ajax_url,
+    data: data,
+    dataType : "json",
+    type: "POST",
+    success: function (data) {
+      //console.table(data.years);
+      var years = '<select name="years" id="years"><option value="">All Years</option>';
+      for (let year in data.years) {
+        years += `<option value="${year}">${data.years[year]}</option>`;
+      }
+      years += '</select>';
+      document.querySelector(".filter-years").innerHTML = years;
+    },
+  });
+});
+
+$("#years").change(function () {
+  var brands = $("#brands").val();
+  var types = $("#types select").val();
+  var years = $("#years select").val();
+  //console.table(subjects, types);
+
+  var data = {
+    action: "filter_parts_years",
+    brands: brands,
+    types: types,
+    years, years
+  };
+  $.ajax({
+    url: ajax_object.ajax_url,
+    data: data,
+    dataType : "json",
+    type: "POST",
+    success: function (data) {
+      console.log(data.products);
+    },
+  });
+});
