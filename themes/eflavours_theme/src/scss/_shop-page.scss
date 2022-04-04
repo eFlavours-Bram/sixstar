@@ -49,3 +49,33 @@
     }
   }
 }
+
+.filters {
+  .filter-parts {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 1.5rem;
+    & > div select {
+      position: relative;
+      width: 100%;
+      border: 1px solid #ddd;
+      padding: 10px 15px;
+      padding-right: 32px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      font-family: "fixtureregular", sans-serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      line-height: 26px;
+      color: #444;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      -ms-appearance: none;
+      background-position: calc(100% - 12px) center !important;
+      background: url("data:image/svg+xml,<svg height='10px' width='10px' viewBox='0 0 16 16' fill='%23000000' xmlns='http://www.w3.org/2000/svg'><polyline class='b' points='15.54 .71 7.96 8.84 .37 .33'/></svg>")
+        no-repeat;
+    }
+  }
+}
