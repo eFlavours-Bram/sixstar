@@ -29,6 +29,7 @@
     .right {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       width: 70%;
       @media screen and (min-width: $break-tablet) {
         width: unset;
@@ -191,13 +192,13 @@
   align-items: center;
   text-transform: none;
   background-color: white;
-  width: 90%;
+  width: 112%;
 
   position: absolute;
   z-index: 10;
   top: 100%;
   // left: 0;
-  right: -2.5%;
+  right: -6%;
   transform-origin: right;
   transform: rotateY(-90deg);
   transition: $transition;
@@ -231,7 +232,7 @@
     margin: 1px;
     a {
       display: block;
-      padding: 0.5em 1em;
+      padding: 1em 6%;
     }
   }
 }
