@@ -50,9 +50,11 @@
 
   @media screen and (min-width: $break-phone) {
     grid-template-columns: 1fr 1fr;
+    gap: 15px;
   }
   @media screen and (min-width: $break-tablet) {
     grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 25px;
     &-kaart-product {
       padding: 20px;
       .product-name {
