@@ -179,9 +179,13 @@
       margin-top: 0;
     }
   }
+  p {
+    font-size: 1.5rem;
+    margin-bottom: 1em;
+  }
   ul {
     margin-top: 20px;
-    padding: 0 21px;
+    padding: 0 13px;
     li {
       list-style: circle;
     }
@@ -194,8 +198,7 @@
       margin-right: 5px;
     }
   }
-  .right {
-  }
+
   @media screen and (min-width: $break-tablet) {
     flex-direction: row;
     margin-top: 70px;
