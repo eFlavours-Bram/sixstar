@@ -6,7 +6,7 @@
   .ubermenu-submenu
   .ubermenu-item
   .ubermenu-target {
-  padding: 5px 20px;
+  padding: 12px 20px;
   font-size: 1.4rem;
 }
 .ubermenu
@@ -19,6 +19,22 @@
   color: #7c7c7c;
   font-size: 1.6rem;
 }
+
+.ubermenu .ubermenu-colgroup .ubermenu-column,
+.ubermenu .ubermenu-custom-content-padded,
+.ubermenu .ubermenu-nonlink,
+.ubermenu .ubermenu-retractor,
+.ubermenu .ubermenu-submenu-padded,
+.ubermenu
+  .ubermenu-submenu-type-stack
+  > .ubermenu-item-normal
+  > .ubermenu-target,
+.ubermenu .ubermenu-target,
+.ubermenu .ubermenu-widget,
+.ubermenu-responsive-toggle {
+  padding: 12px 20px;
+}
+
 // van nicolas
 #ubermenu-main-17-menu-1-2 .ubermenu-active > .ubermenu-submenu-drop {
   padding-right: 20px;
