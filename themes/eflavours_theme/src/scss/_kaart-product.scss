@@ -1,11 +1,11 @@
 .kijker {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 30px;
+  grid-template-columns: 50% 50%;
+  gap: 5px;
 
   //Product Kaart
   &-kaart-product {
-    padding: 15px;
+    padding: 5px;
     text-align: center;
     box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
       rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
@@ -28,10 +28,9 @@
       object-fit: contain;
     }
     .product-name {
-      font-size: 1.6rem;
-      max-width: 20ch;
-      margin: 20px auto;
-      line-height: 1.5;
+      font-size: 1.4rem;
+      margin: 10px auto;
+      line-height: 1.3;
     }
     .product-prijs,
     .price,
@@ -56,31 +55,35 @@
     grid-template-columns: 1fr 1fr 1fr 1fr;
     &-kaart-product {
       padding: 20px;
+      .product-name {
+        font-size: 1.6rem;
+        max-width: 20ch;
+        margin: 20px auto;
+        line-height: 1.5;
+      }
+      .product-prijs,
+      .price,
+      ins {
+        font-size: 2.2rem;
+        .reg-price,
+        del {
+          font-size: 1.5rem;
+        }
+      }
     }
   }
   @media screen and (min-width: $break-desktop) {
     gap: 50px;
     &-kaart-product {
       padding: 30px;
-
-      // .product-name {
-      //   font-size: 2rem;
-      // }
-      // .product-prijs,
-      // .price,
-      // ins {
-      //   font-size: 3rem;
-      //   .reg-price,
-      //   del {
-      //     font-size: 2rem;
-      //   }
-      // }
     }
   }
 }
 
 .kijker.cta {
   margin-top: 50px;
+  grid-template-columns: 1fr;
+  gap: 10px;
   @media screen and (min-width: $break-tablet) {
     grid-template-columns: 1fr 1fr 1fr;
     margin-top: 150px;
