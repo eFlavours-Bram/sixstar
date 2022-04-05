@@ -9,7 +9,16 @@
   padding: 5px 20px;
   font-size: 1.4rem;
 }
-
+.ubermenu
+  .ubermenu-item
+  > .ubermenu-target
+  .ubermenu-target-title.ubermenu-target-text {
+  color: $primary-color;
+}
+.ubermenu-main .ubermenu-item-normal > .ubermenu-target {
+  color: #7c7c7c;
+  font-size: 1.6rem;
+}
 // van nicolas
 #ubermenu-main-17-menu-1-2 .ubermenu-active > .ubermenu-submenu-drop {
   padding-right: 20px;
