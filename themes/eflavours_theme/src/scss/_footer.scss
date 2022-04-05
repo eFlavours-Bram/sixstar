@@ -80,6 +80,13 @@
     }
     .backto {
       font-weight: 500;
+      img {
+        display: inline-block;
+      }
+      p {
+        display: inline-block;
+        margin-right: 5px;
+      }
     }
     .right {
       display: flex;
