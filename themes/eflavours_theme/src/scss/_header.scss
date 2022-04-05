@@ -31,8 +31,21 @@
       align-items: center;
       justify-content: flex-end;
       width: 70%;
+
+      .aws-container .aws-show-clear .aws-search-field {
+        padding-right: 5px;
+      }
+      .aws-container .aws-search-field {
+        font-size: 13px;
+      }
       @media screen and (min-width: $break-tablet) {
         width: unset;
+        .aws-container .aws-show-clear .aws-search-field {
+          padding-right: 10px;
+        }
+        .aws-container .aws-search-field {
+          font-size: 15px;
+        }
       }
     }
     .icon-cont {
