@@ -10,6 +10,7 @@
   .product-name {
     font-family: 'fixturemedium', sans-serif;
     font-weight: 500;
+    margin-bottom: 10px;
   }
   @media screen and(min-width:$break-tablet) {
     flex-direction: row;
@@ -101,6 +102,10 @@
         opacity: 0.6;
       }
     }
+
+    select[title='Qty'] {
+      display: none;
+    }
     @media screen and (min-width: $break-tablet) {
       padding-left: 50px;
       .product-name {
@@ -190,6 +195,12 @@
     margin-bottom: 70px;
     padding-top: 70px;
     padding-bottom: 70px;
+    .left {
+      width: 65%;
+    }
+    .right {
+      width: 35%;
+    }
   }
 }
 // single product select size tables
@@ -236,6 +247,7 @@ table.variations {
   background-color: transparent;
   border-radius: 3px;
 }
+
 .single-product .details,
 .single-product .bundle_error {
   font-size: 1.6rem;
