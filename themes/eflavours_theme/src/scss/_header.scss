@@ -12,12 +12,16 @@
       align-items: center;
     }
     .logo-cont {
+      width: 30%;
       img {
         width: auto;
-        height: 90px;
+        // height: 90px;
         display: block;
         object-fit: contain;
-        @media screen and (min-width: $break-tablet) {
+      }
+      @media screen and (min-width: $break-tablet) {
+        width: unset;
+        img {
           height: 110px;
         }
       }
@@ -25,6 +29,10 @@
     .right {
       display: flex;
       align-items: center;
+      width: 70%;
+      @media screen and (min-width: $break-tablet) {
+        width: unset;
+      }
     }
     .icon-cont {
       display: flex;
