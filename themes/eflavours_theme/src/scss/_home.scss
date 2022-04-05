@@ -29,13 +29,14 @@
   align-items: center;
   flex-wrap: wrap;
   font-size: 1.6rem;
+  color: $primary-color;
   div a,
   div span {
-    color: #9a9a9a;
-    transition: $transition;
-    &:hover {
-      color: $primary-color;
-    }
+    color: $primary-color;
+    // transition: $transition;
+    // &:hover {
+    //   color: $primary-color;
+    // }
   }
   .current {
     color: $primary-color;
