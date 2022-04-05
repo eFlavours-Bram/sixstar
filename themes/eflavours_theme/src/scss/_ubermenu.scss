@@ -9,15 +9,10 @@
   padding: 12px 20px;
   font-size: 1.4rem;
 }
-.ubermenu
-  .ubermenu-item
-  > .ubermenu-target
-  .ubermenu-target-title.ubermenu-target-text {
-  color: $primary-color;
-}
+
 .ubermenu-main .ubermenu-item-normal > .ubermenu-target {
   color: #7c7c7c;
-  font-size: 1.6rem;
+  font-size: 1.6rem !important;
 }
 
 .ubermenu .ubermenu-colgroup .ubermenu-column,
