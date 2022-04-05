@@ -83,7 +83,7 @@
 .kijker.cta {
   margin-top: 50px;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 30px;
   @media screen and (min-width: $break-tablet) {
     grid-template-columns: 1fr 1fr 1fr;
     margin-top: 150px;

@@ -19,7 +19,7 @@
   .products-container {
     width: 100%;
     .kijker {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 50% 50%;
     }
     @media screen and (min-width: $break-phone) {
       .kijker {
@@ -64,7 +64,7 @@
       padding-right: 32px;
       text-overflow: ellipsis;
       overflow: hidden;
-      font-family: "fixtureregular", sans-serif;
+      font-family: 'fixtureregular', sans-serif;
       font-size: 1.6rem;
       font-weight: 600;
       line-height: 26px;
