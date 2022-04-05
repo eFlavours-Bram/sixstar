@@ -136,14 +136,7 @@
     }
   }
 }
-.product-detail-header {
-  text-transform: uppercase;
-  font-family: 'fixturemedium', sans-serif;
-  font-weight: 500;
-  font-size: 2rem;
-  line-height: 1.2;
-  margin-bottom: 20px;
-}
+
 .zoekwoorden {
   align-self: end;
   margin-bottom: 25px;
@@ -184,6 +177,14 @@
   p {
     font-size: 1.5rem;
     margin-bottom: 1em;
+  }
+  .product-detail-header {
+    text-transform: uppercase;
+    font-family: 'fixturemedium', sans-serif;
+    font-weight: 500;
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
   }
   ul {
     margin-top: 20px;
