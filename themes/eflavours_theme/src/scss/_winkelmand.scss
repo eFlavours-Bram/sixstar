@@ -11,7 +11,7 @@
 .woocommerce-cart-form {
   margin: 20px 0;
   @media screen and (max-width: $break-phone) {
-    margin: 40px 0 100px 0;
+    margin: 0px 0 100px 0;
   }
 }
 
@@ -133,7 +133,7 @@ td {
     width: 25px;
     height: 25px;
     text-align: center;
-    padding: 0;
+    padding: 1px;
     @media screen and (min-width: $break-phone) {
       width: 40px;
     }

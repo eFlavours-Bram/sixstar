@@ -1,7 +1,7 @@
 //single-product page message
 .woocommerce-notices-wrapper {
   .woocommerce-message {
-    padding: 1em 2em 1em 3.5em;
+    padding: 1em;
     position: relative;
     background-color: #f7f6f7;
     color: #515151;
@@ -14,7 +14,7 @@
   .woocommerce-message::before {
     font-family: WooCommerce;
     // content: '\e028';
-    content: '\e015';
+    // content: '\e015';
     display: inline-block;
     position: absolute;
     top: 1em;
