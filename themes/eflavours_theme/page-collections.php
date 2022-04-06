@@ -1,3 +1,4 @@
+<?php /* Template Name: Collections */ ?>
 <?php
 get_header(); ?>
 

@@ -1,3 +1,4 @@
+<?php /* Template Name: Brands */ ?>
 <?php
 get_header(); ?>
 
