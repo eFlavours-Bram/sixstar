@@ -1,7 +1,7 @@
 <?php get_header(); ?>
-<section class="404">
+<section class="page-404">
     <div class="wrap">
-        <div class="center">
+        <div class="sec-margin">
             <h3>
                 Sorry, this page is unavailable.
             </h3>

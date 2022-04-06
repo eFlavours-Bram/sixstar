@@ -5,3 +5,17 @@
     margin: 1em 0 0.5em 0;
   }
 }
+
+.page-404 {
+  h3 {
+    margin-bottom: 10px;
+  }
+  a {
+    transition: $transition;
+    border-bottom: 1px solid $primary-color;
+  }
+  a:hover {
+    color: $blue;
+    border-color: $blue;
+  }
+}
