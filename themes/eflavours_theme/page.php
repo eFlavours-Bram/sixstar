@@ -15,10 +15,15 @@
 get_header();
 
 ?>
-
-	<div class="wrap">
+<section class="breadcrumbs wrap">
+<?php echo do_shortcode("[breadcrumb]"); ?>
+  <div class="headers">
+    <h3>Our collections</h3>
+  </div>
+</section>
+<section class="wrap">
 	<?php echo do_shortcode("[breadcrumb]"); ?>
 		<?php the_content(); ?>
-	</div>
+</section>
 <?php
 get_footer();

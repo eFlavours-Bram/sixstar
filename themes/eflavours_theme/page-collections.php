@@ -1,11 +1,13 @@
 <?php
 get_header(); ?>
 
-<section class="home-collections">
+<section class="breadcrumbs wrap">
 <?php echo do_shortcode("[breadcrumb]"); ?>
   <div class="headers">
     <h3>Our collections</h3>
   </div>
+</section>
+<section class="wrap">
   <div class="banners">
     <?php
     $args = array(

@@ -1,11 +1,13 @@
 <?php
 get_header(); ?>
 
-<section class="wrap">
+<section class="breadcrumbs wrap">
 <?php echo do_shortcode("[breadcrumb]"); ?>
   <div class="headers">
     <h3>Brands</h3>
   </div>
+</section>
+<section class="wrap">
   <div class="product-categories">
     <!-- exemple Category KAART -->
     <?php 
