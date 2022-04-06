@@ -237,16 +237,23 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  // background-color: white;
+
   width: 100%;
   li {
-    background-color: rgba($blue, 0.2);
+    background-color: $blue;
     width: 100%;
     margin: 1px;
     a {
       display: block;
       padding: 1em 6%;
+      font-weight: 600;
+      letter-spacing: 1px;
     }
+  }
+  li:nth-child(-1),
+  li:nth-child(-2),
+  li:nth-child(-3) {
+    background-color: rgba($blue, 0.2);
   }
 }
 
