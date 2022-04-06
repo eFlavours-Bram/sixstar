@@ -250,9 +250,7 @@
       letter-spacing: 1px;
     }
   }
-  li:nth-child(-1),
-  li:nth-child(-2),
-  li:nth-child(-3) {
+  li:nth-last-child(-n + 3) {
     background-color: rgba($blue, 0.2);
   }
 }
