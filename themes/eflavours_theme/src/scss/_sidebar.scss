@@ -50,14 +50,16 @@
 
 // style category levels
 
-.filter-item.text.level-0 {
-  font-size: 1.8rem;
+.filter-item.text.level-0 > a {
+  font-size: 1.7rem;
   font-weight: bold;
 }
-.filter-item.text.level-1 {
+.filter-item.text.level-1 > a {
   font-weight: bold;
 }
-.filter-item.text.level-1 .level-1 {
+.filter-item.text.level-1 .level-1 > a {
+  font-weight: 400;
+  font-size: 1.6rem;
 }
 // .ubermenu-skin-vanilla-bar {
 //   font-size: 1.6rem !important;
