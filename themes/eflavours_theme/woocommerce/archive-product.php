@@ -30,77 +30,24 @@ get_header('shop');
 	</div>
 </section>
 <section class="wrap">
+	<div class="filters">
+		<?php 
+		global $wp;
+		$url = home_url($wp->request);
+		if ( strpos($url, '/parts')  == true || is_tax('partsfinder')){ get_template_part('content','partsfinder');} ?>
+	</div>	
 	<div class="headers">
 		<?php if (apply_filters('woocommerce_show_page_title', true)) : ?>
 			<h3><?php woocommerce_page_title(); ?></h3>
 		<?php endif; ?>
 	</div>
-	<?php $query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(
-		'relation' => 'AND',
-		array(
-			'taxonomy' => 'brands',
-			'field' => 'slug',
-			'terms' => 'bmw'
-		),
-		array(
-			'taxonomy' => 'type',
-			'field' => 'slug',
-			'terms' => 'g-450-x'
-		),
-		array(
-			'taxonomy' => 'bouwjaar',
-			'field' => 'slug',
-			'terms' => '2011'
-		)
-	), 'posts_per_page' => -1)); 
-	if ( $query->have_posts() ) {
-		while ( $query->have_posts() ) {
-			$query->the_post();
-			echo get_the_ID(). ', ';
-		}
-	}
-	?>
 </section>
 <section class="wrap shop-page">
 	<div class="side-menu">
+		<?php echo do_shortcode('[yith_wcan_mobile_modal_opener]'); ?>
 		<?php echo do_shortcode('[yith_wcan_filters slug="draft-preset"]'); ?>
 	</div>
 	<div class="shop-page-products">
-		<div class="filters">
-		<?php 
-		global $wp;
-		$url = home_url($wp->request);
-		if ( strpos($url, '/parts')  == false ): ?>
-			<?php $filter_hook = get_category_filter(get_queried_object_id());
-			if ($filter_hook) {
-				//do_action($filter_hook);
-			} else {
-				//do_action('filter_default');
-			}
-			?>
-		<?php else: ?>
-			<div class="filter-parts">
-				<div class="filter-brands">
-					<select name="brands" id="brands">
-						<option value="">All brands</option>
-						<?php $brands = get_terms(array(
-								'orderby'  => 'name',
-								'taxonomy' => 'brands',
-								'hide_empty' => true,
-						)); 
-						foreach($brands as $brand):
-						?>
-						<option value="<?php echo $brand->slug ?>"><?php echo $brand->name ?></option>
-						<?php endforeach; ?>
-					</select>
-				</div>
-				<div class="filter-types" id="types">
-				</div>
-				<div class="filter-years" id="years">
-				</div>
-			</div>
-		<?php endif; ?>
-		</div>
 		<!-- ARCHIVE PRODUCT -->
 		<div class="products-container">
 			<div class="kijker">
