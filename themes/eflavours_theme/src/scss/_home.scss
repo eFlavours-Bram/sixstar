@@ -192,7 +192,10 @@
   li {
     margin: 0 5px;
     a {
-      padding: 5px;
+      padding: 0 5px;
+    }
+    span {
+      padding: 0 5px;
     }
   }
 }
