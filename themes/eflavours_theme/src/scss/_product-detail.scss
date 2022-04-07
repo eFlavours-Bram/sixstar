@@ -75,7 +75,7 @@
     font-size: 1.6rem;
     //to be able to place the 'zoekwoorden at the bottom',i have set it to grid
     display: grid;
-    grid-template-rows: repeat(5, auto) 1fr;
+    grid-template-rows: repeat(6, auto) 1fr;
     justify-content: start;
     //
     .product-name {
@@ -239,18 +239,19 @@ table.variations {
     background-color: transparent;
     border-radius: 3px;
     -webkit-appearance: none;
-    // background-image: url(../icons/chevron-right.svg);
-    // background-repeat: no-repeat;
-    // background-position: 95% center;
+    background-image: url(../icons/chevron-down.svg);
+    background-size: 10px;
+    background-repeat: no-repeat;
+    background-position: 95% center;
     position: relative;
   }
-  select:after {
-    position: absolute;
-    font-family: 'FontAwesome';
-    top: 50%;
-    right: -5%;
-    content: '\f005';
-  }
+  // select:after {
+  //   position: absolute;
+  //   font-family: 'FontAwesome';
+  //   top: 50%;
+  //   right: -5%;
+  //   content: '\f005';
+  // }
   .reset_variations {
     display: inline-block;
   }
