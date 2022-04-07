@@ -12,13 +12,12 @@
       input[type=checkbox] {
         margin-right:5px;
       }
-      .active > .filter-items {
-        display: block !important;
 
-      .filter-item.active.hierarchy-collapsable.closed > .toggle-handle {
+      .yith-wcan-filters .yith-wcan-filter .filter-items .filter-item.hierarchy-collapsable.closed > .toggle-handle {
         background-image: url('../../../plugins/yith-woocommerce-ajax-product-filter-premium/assets/images/arrow-up.svg');
       }
-      .filter-item.active.hierarchy-collapsable.opened > .toggle-handle {
+
+      .yith-wcan-filters .yith-wcan-filter .filter-items .filter-item.hierarchy-collapsable.opened > .toggle-handle {
         background-image: url('../../../plugins/yith-woocommerce-ajax-product-filter-premium/assets/images/arrow-down.svg');
       }    
       
@@ -26,21 +25,20 @@
         display: block !important;
       }
 
-      .filter-item.active.hierarchy-collapsable.opened> .filter-items {
+      .filter-item.active.hierarchy-collapsable.opened > .filter-items {
         display: none !important;
       }    
       
-      .price-slider .irs-from, .irs-to, .price-slider .irs-single {
+      .yith-wcan-filters .yith-wcan-filter .price-slider .irs-from, .yith-wcan-filters .yith-wcan-filter .price-slider .irs-to, .yith-wcan-filters .yith-wcan-filter .price-slider .irs-single {
         font-size:12px !important;
       }   
 
-      input.price-slider-min, input.price-slider-max {
+      .yith-wcan-filters .yith-wcan-filter .price-slider.both .price-slider-min, .yith-wcan-filters .yith-wcan-filter .price-slider.both .price-slider-max {
         padding: 10px;
         border: 1px solid #ddd;
         border-radius: 5px;
       }
         
-      }
     }
 
   }
