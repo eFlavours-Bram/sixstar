@@ -7,6 +7,42 @@
   .side-menu {
     flex-basis: 100%;
     max-width: 100%;
+
+    .filters-container {
+      input[type=checkbox] {
+        margin-right:5px;
+      }
+      .active > .filter-items {
+        display: block !important;
+
+      .filter-item.active.hierarchy-collapsable.closed > .toggle-handle {
+        background-image: url('../../../plugins/yith-woocommerce-ajax-product-filter-premium/assets/images/arrow-up.svg');
+      }
+      .filter-item.active.hierarchy-collapsable.opened > .toggle-handle {
+        background-image: url('../../../plugins/yith-woocommerce-ajax-product-filter-premium/assets/images/arrow-down.svg');
+      }    
+      
+      .filter-item.active.hierarchy-collapsable.closed > .filter-items {
+        display: block !important;
+      }
+
+      .filter-item.active.hierarchy-collapsable.opened> .filter-items {
+        display: none !important;
+      }    
+      
+      .price-slider .irs-from, .irs-to, .price-slider .irs-single {
+        font-size:12px !important;
+      }   
+
+      input.price-slider-min, input.price-slider-max {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+        
+      }
+    }
+
   }
   .shop-page-products {
     flex-basis: 100%;
@@ -42,6 +78,7 @@
     .side-menu {
       flex-basis: 25%;
       max-width: 25%;
+      padding-right:5%;
     }
     .shop-page-products {
       flex-basis: 75%;

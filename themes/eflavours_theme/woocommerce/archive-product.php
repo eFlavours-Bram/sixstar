@@ -63,57 +63,7 @@ get_header('shop');
 </section>
 <section class="wrap shop-page">
 	<div class="side-menu">
-		<?php
-		if (is_product_category()) {
-			global $wp_query;
-			$cat = $wp_query->get_queried_object();
-			if ($cat->parent != 0) {
-				$topParentId = end(get_ancestors($cat->term_id, 'product_cat'));
-				$topParent = get_term($topParentId, 'product_cat');
-			} else {
-				$topParent = $cat;
-			}
-		}
-		?>
-
-		<ul class="sidebar_menu">
-			<li><b><a class="mb-menu <?php echo ($topParent->term_id == $cat->term_id) ? 'active' : '' ?>" href="<?php echo get_category_link($topParent->term_id); ?>"><?php echo $topParent->name; ?></a></b>
-				<?php
-				$children = get_terms(array(
-					'orderby'  => 'name',
-					'taxonomy' => 'product_cat',
-					'parent'   => $topParent->term_id,
-					'title_li' => '',
-					'depth'    => 1,
-					'echo'     => false,
-				));
-				echo '<ul class="sidebar_submenu">';
-				foreach ($children as $child) {
-					echo '<li ><a class="' . (($child->term_id === $cat->term_id) ? 'active' : '') . '" href="' . get_category_link($child->term_id) . '">' . $child->name . '</a>';
-					if ($cat->parent == $child->term_id) {
-						$sub_children = get_term_children($child->term_id, 'product_cat');
-						echo '<ul class="sidebar_sub_submenu">';
-						foreach ($sub_children as $subChildID) {
-							$subChild = get_term_by('id', $subChildID, 'product_cat');
-							echo '<li ><a class="' . (($subChild->term_id === $cat->term_id) ? 'active' : '') . '" href="' . get_category_link($subChildID) . '">' . $subChild->name . '</a></li>';
-						}
-						echo '</ul>';
-					} elseif ($cat->term_id == $child->term_id) {
-						$sub_children = get_term_children($child->term_id, 'product_cat');
-						echo '<ul class="sidebar_sub_submenu">';
-						foreach ($sub_children as $subChildID) {
-							$subChild = get_term_by('id', $subChildID, 'product_cat');
-							echo '<li><a href="' . get_category_link($subChildID) . '">' . $subChild->name . '</a></li>';
-						}
-						echo '</ul>';
-					}
-				}
-
-				?>
-		</ul>
-		</li>
-		</ul>
-
+		<?php echo do_shortcode('[yith_wcan_filters slug="draft-preset"]'); ?>
 	</div>
 	<div class="shop-page-products">
 		<div class="filters">
@@ -123,9 +73,9 @@ get_header('shop');
 		if ( strpos($url, '/parts')  == false ): ?>
 			<?php $filter_hook = get_category_filter(get_queried_object_id());
 			if ($filter_hook) {
-				do_action($filter_hook);
+				//do_action($filter_hook);
 			} else {
-				do_action('filter_default');
+				//do_action('filter_default');
 			}
 			?>
 		<?php else: ?>
