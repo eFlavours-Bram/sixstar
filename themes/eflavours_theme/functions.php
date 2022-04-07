@@ -613,7 +613,7 @@ function filter_parts($brands, $types, $years)
 	}
 	if ($years != "" ) {
 		$year_array = array(
-			'taxonomy' => 'type',
+			'taxonomy' => 'bouwjaar',
 			'field' => 'slug',
 			'terms' => $years
 		);
@@ -660,7 +660,7 @@ function filter_parts($brands, $types, $years)
 		}
 	}
 	$response = json_encode($response);*/
-	$response = ($motorcycle) ? get_term_link('moto_'.$motorcycle,'partsfinder'); : '';
+	$response = ($motorcycle) ? get_term_link('moto_'.$motorcycle,'partsfinder') : __('No motorcycles found');
 	echo $response;
 }
 
