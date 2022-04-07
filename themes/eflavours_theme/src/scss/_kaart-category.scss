@@ -1,6 +1,6 @@
 .product-categories {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: calc(50% - 5px) calc(50% - 5px);
   gap: 10px;
   @media screen and (min-width: $break-phone) {
     grid-template-columns: 1fr 1fr 1fr;
