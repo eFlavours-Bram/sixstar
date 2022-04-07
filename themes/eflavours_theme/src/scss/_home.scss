@@ -193,9 +193,17 @@
     margin: 0 5px;
     a {
       padding: 0 5px;
+      transition: $transition;
+      &:hover {
+        color: $blue;
+      }
     }
     span {
       padding: 0 5px;
+      transition: $transition;
+      &:hover {
+        color: $blue;
+      }
     }
   }
 }

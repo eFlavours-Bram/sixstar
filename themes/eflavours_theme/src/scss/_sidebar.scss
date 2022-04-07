@@ -54,6 +54,12 @@
   color: $primary-color !important;
   font-size: 1.7rem;
 }
+.yith-wcan-filters .yith-wcan-filter .filter-items .filter-item.active > a {
+  color: $blue !important;
+}
+.yith-wcan-filters .yith-wcan-filter .filter-items .filter-item > a:hover {
+  color: $blue !important;
+}
 .filter-item.text.level-1 > a {
   position: relative;
   &::before {
