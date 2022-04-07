@@ -7,13 +7,13 @@
     gap: 30px;
   }
   @media screen and (min-width: $break-tablet) {
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
     gap: 40px;
   }
 }
 
 .kaart-category {
-  padding: 5px;
+  // padding: 5px;
   text-align: center;
   box-shadow: rgba(#e0e0e0, 0.7) 0px 1px 3px 0px,
     rgba(#e0e0e0, 0.7) 0px 0px 0px 1px;
@@ -42,7 +42,7 @@
     line-height: 1.5;
   }
   @media screen and (min-width: $break-phone) {
-    padding: 20px;
+    // padding: 20px;
     .foto-cont {
       height: 190px;
     }

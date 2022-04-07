@@ -240,9 +240,9 @@ table.variations {
     border-radius: 3px;
     -webkit-appearance: none;
     background-image: url(../icons/chevron-down.svg);
-    background-size: 10px;
+    background-size: 12px;
     background-repeat: no-repeat;
-    background-position: 95% center;
+    background-position: 92% center;
     position: relative;
   }
   // select:after {
@@ -254,6 +254,10 @@ table.variations {
   // }
   .reset_variations {
     display: inline-block;
+  }
+  .reset_bundled_variations_fixed {
+    display: inline-block;
+    margin-left: 5px;
   }
   th,
   td {
