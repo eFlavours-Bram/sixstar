@@ -51,8 +51,8 @@
 // style category levels
 
 .filter-item.text.level-0 > a {
-  // font-size: 1.7rem;
-  // font-weight: bold;
+  color: $primary-color !important;
+  font-size: 1.7rem;
 }
 .filter-item.text.level-1 > a {
   position: relative;
