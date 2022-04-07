@@ -423,6 +423,38 @@ if (function_exists('acf_add_options_page')) {
 	acf_add_options_page();
 }
 
+function filter_terms_by_cpt($taxonomy, $post_types=array() ){
+    global $wpdb;
+
+    $post_types=(array) $post_types;
+    $key = 'wpse_terms'.md5($taxonomy.serialize($post_types));
+    $results = wp_cache_get($key);
+
+    if ( false === $results ) {
+       $where =" WHERE 1=1";
+       if( !empty($post_types) ){
+            $post_types_str = implode(',',$post_types);
+            $where.= $wpdb->prepare(" AND p.post_type IN(%s)", $post_types_str);
+       }
+
+       $where .= $wpdb->prepare(" AND tt.taxonomy = %s",$taxonomy);
+
+       $query = "
+          SELECT t.*, COUNT(*) 
+          FROM $wpdb->terms AS t 
+          INNER JOIN $wpdb->term_taxonomy AS tt ON t.term_id = tt.term_id 
+          INNER JOIN $wpdb->term_relationships AS r ON r.term_taxonomy_id = tt.term_taxonomy_id 
+          INNER JOIN $wpdb->posts AS p ON p.ID = r.object_id 
+          $where
+          GROUP BY t.term_id";
+
+       $results = $wpdb->get_results( $query );
+       wp_cache_set( $key, $results );
+    }        
+
+    return $results;
+}
+
 function get_category_filter($catid)
 {
 	$filterhook = "";
@@ -570,10 +602,8 @@ function filter_parts_years()
 
 function filter_parts($brands, $types, $years)
 {
-	$type_array = '';
-	$year_array = '';
-	$motorcycles = [];
-	$response['products'] = '';
+	$type_array = $year_array = array();
+	$motorcycle = 0;
 	if ($types != "" ) {
 		$type_array = array(
 			'taxonomy' => 'type',
@@ -583,7 +613,7 @@ function filter_parts($brands, $types, $years)
 	}
 	if ($years != "" ) {
 		$year_array = array(
-			'taxonomy' => 'type',
+			'taxonomy' => 'bouwjaar',
 			'field' => 'slug',
 			'terms' => $years
 		);
@@ -599,6 +629,13 @@ function filter_parts($brands, $types, $years)
 		$year_array
 	), 'posts_per_page' => -1));
 	if ( $query->have_posts() ) {
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			$motorcycle = get_the_ID();
+			break;
+		}
+	}	
+	/*if ( $query->have_posts() ) {
 		while ( $query->have_posts() ) {
 			$query->the_post();
 			if (!in_array(get_the_id(), $motorcycles['motorcycles'])) {
@@ -622,7 +659,8 @@ function filter_parts($brands, $types, $years)
 			}
 		}
 	}
-	$response = json_encode($response);
+	$response = json_encode($response);*/
+	$response = ($motorcycle) ? get_term_link('moto_'.$motorcycle,'partsfinder') : __('No motorcycles found');
 	echo $response;
 }
 
