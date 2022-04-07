@@ -23,7 +23,7 @@ $(document).ready(function () {
 
   $(".filter-item.active").removeClass('closed');
   $(".filter-item.active").addClass('opened');
-  $(".filter-item.active").children('filter-items').show();
+  $(".filter-item.active").children('.filter-items').show();
 
   $(".hamburger").click(function () {
     $(this).toggleClass("open");
