@@ -233,7 +233,7 @@ table.variations {
     margin-right: 10px;
     font: inherit;
     font-size: 1.5rem;
-    padding: 10px 15px 10px 10px;
+    padding: 10px 30px 10px 10px;
     border: 1px solid $primary-color;
     color: $primary-color;
     background-color: transparent;
@@ -241,7 +241,7 @@ table.variations {
     -webkit-appearance: none;
     background-image: url(../icons/chevron-right.svg);
     background-repeat: no-repeat;
-    background-position: right center;
+    background-position: 95% center;
   }
   .reset_variations {
     display: inline-block;

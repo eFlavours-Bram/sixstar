@@ -98,13 +98,15 @@
   background-image: url(../icons/left-chevron.png);
   background-repeat: no-repeat;
   background-position-y: center;
-  background-position-x: 15%;
+  background-position-x: 13%;
   background-size: 16px;
   transition: $transition;
-  padding-left: 20px;
+  padding-left: 35px;
   &:hover {
     border-color: $primary-color;
-    background-position-x: 10%;
+    background-position-x: 9%;
+    background-color: $white;
+    color: $primary-color;
   }
 }
 
