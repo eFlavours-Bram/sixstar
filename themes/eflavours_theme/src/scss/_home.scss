@@ -30,6 +30,8 @@
   flex-wrap: wrap;
   font-size: 1.6rem;
   color: $primary-color;
+  position: relative;
+  z-index: 3;
   div a,
   div span {
     color: $primary-color;
