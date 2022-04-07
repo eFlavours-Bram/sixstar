@@ -1,6 +1,6 @@
 .kijker {
   display: grid;
-  grid-template-columns: 50% 50%;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
 
   //Product Kaart
@@ -24,7 +24,7 @@
       object-fit: contain;
     }
     .product-name {
-      font-size: 1.4rem;
+      font-size: 1.6rem;
       margin: 10px auto;
       line-height: 1.3;
     }
