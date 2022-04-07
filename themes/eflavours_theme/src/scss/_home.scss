@@ -88,7 +88,8 @@
   }
 }
 
-.terug-btn {
+.terug-btn,
+.goback-btn {
   font-family: 'fixtureregular', sans-serif;
   margin-top: 0;
   border: 1px solid #e0e0e0;
@@ -100,6 +101,7 @@
   background-position-x: 15%;
   background-size: 16px;
   transition: $transition;
+  padding-left: 20px;
   &:hover {
     border-color: $primary-color;
     background-position-x: 10%;
