@@ -19,6 +19,9 @@ get_header();
 <?php echo do_shortcode("[breadcrumb]"); ?>
 </section>
 <section class="wrap">
+	<div class="headers">
+    	<h3><?php echo the_title(); ?></h3>
+	</div>
 		<?php the_content(); ?>
 </section>
 <?php
