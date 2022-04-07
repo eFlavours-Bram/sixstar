@@ -52,13 +52,16 @@
 
 .filter-item.text.level-0 > a {
   color: $primary-color !important;
+  transition: $transition;
   font-size: 1.7rem;
 }
 .yith-wcan-filters .yith-wcan-filter .filter-items .filter-item.active > a {
   color: $blue !important;
+  transition: $transition;
 }
 .yith-wcan-filters .yith-wcan-filter .filter-items .filter-item > a:hover {
   color: $blue !important;
+  transition: $transition;
 }
 .filter-item.text.level-1 > a {
   position: relative;

@@ -201,8 +201,10 @@
     span {
       padding: 0 5px;
       transition: $transition;
+      cursor: pointer;
       &:hover {
         color: $blue;
+        border-color: $blue;
       }
     }
   }
