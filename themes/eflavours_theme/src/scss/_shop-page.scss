@@ -9,22 +9,23 @@
     max-width: 100%;
 
     .yith-wcan-filters {
-      input[type=checkbox] {
-        margin-right:5px;
-      } 
-      
-      .yith-wcan-filter .price-slider .irs-from, .yith-wcan-filter .price-slider .irs-to, .yith-wcan-filter .price-slider .irs-single {
-        font-size:12px !important;
-      }   
+      input[type='checkbox'] {
+        margin-right: 5px;
+      }
 
-      .yith-wcan-filter .price-slider.both .price-slider-min, .yith-wcan-filter .price-slider.both .price-slider-max {
+      .yith-wcan-filter .price-slider .irs-from,
+      .yith-wcan-filter .price-slider .irs-to,
+      .yith-wcan-filter .price-slider .irs-single {
+        font-size: 12px !important;
+      }
+
+      .yith-wcan-filter .price-slider.both .price-slider-min,
+      .yith-wcan-filter .price-slider.both .price-slider-max {
         padding: 10px;
         border: 1px solid #ddd;
         border-radius: 5px;
       }
-        
     }
-
   }
   .shop-page-products {
     flex-basis: 100%;
@@ -37,7 +38,7 @@
   .products-container {
     width: 100%;
     .kijker {
-      grid-template-columns: 50% 50%;
+      grid-template-columns: 1fr 1fr;
     }
     @media screen and (min-width: $break-phone) {
       .kijker {
@@ -60,7 +61,7 @@
     .side-menu {
       flex-basis: 25%;
       max-width: 25%;
-      padding-right:5%;
+      padding-right: 5%;
     }
     .shop-page-products {
       flex-basis: 75%;
