@@ -134,7 +134,7 @@ get_header();
     $cats = get_categories('taxonomy=product_cat&type=product&parent=0');
     foreach ($cats as $cat) : ?>
       <div class="kaart-category">
-        <a href="/product-category/<?php echo $cat->slug; ?>" class="foto-cont">
+        <a href="/category/<?php echo $cat->slug; ?>" class="foto-cont">
           <?php $thumbnail_id = get_woocommerce_term_meta($cat->term_id, 'thumbnail_id', true);
           $image = wp_get_attachment_url($thumbnail_id); ?>
           <img src="<?php echo $image; ?>" alt="" />
