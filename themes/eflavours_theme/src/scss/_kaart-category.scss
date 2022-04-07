@@ -7,7 +7,7 @@
     gap: 30px;
   }
   @media screen and (min-width: $break-tablet) {
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     gap: 40px;
   }
 }
@@ -54,4 +54,10 @@
 .home .kaart-category .foto-cont img{
   object-fit: cover;
   border-radius: 7px 7px 0 0;
+}
+.home .product-categories{
+  @media screen and (min-width: $break-tablet) {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+
+  }
 }
