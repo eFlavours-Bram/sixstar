@@ -197,15 +197,16 @@
   justify-content: center;
   li {
     // margin: 0 5px;
+
     a {
-      padding: 6px;
+      padding: 7px;
       transition: $transition;
       &:hover {
         color: $blue;
       }
     }
     span {
-      padding: 6px;
+      padding: 7px;
       transition: $transition;
       cursor: pointer;
       &:hover {
@@ -217,5 +218,7 @@
 }
 
 .page-numbers.current {
-  border-bottom: 1px solid $primary-color;
+  text-decoration: underline;
+  text-decoration-color: $blue;
+  color: $blue;
 }
