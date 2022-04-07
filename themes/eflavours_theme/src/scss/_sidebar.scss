@@ -51,15 +51,20 @@
 // style category levels
 
 .filter-item.text.level-0 > a {
-  font-size: 1.7rem;
-  font-weight: bold;
+  // font-size: 1.7rem;
+  // font-weight: bold;
 }
 .filter-item.text.level-1 > a {
-  font-weight: bold;
+  position: relative;
+  &::before {
+    content: ' - ';
+  }
 }
 .filter-item.text.level-1 .level-1 > a {
-  font-weight: 400;
-  font-size: 1.6rem;
+  position: relative;
+  &::before {
+    content: ' - - ';
+  }
 }
 // .ubermenu-skin-vanilla-bar {
 //   font-size: 1.6rem !important;
