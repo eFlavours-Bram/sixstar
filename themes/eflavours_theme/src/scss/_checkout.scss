@@ -223,3 +223,14 @@
     line-height: 50px;
   }
 }
+
+// van nicolas
+
+.woocommerce-checkout #order_review {
+  .shop_table {
+    display: none;
+  }
+  .wc_payment_methods {
+    display: inline-block;
+  }
+}
