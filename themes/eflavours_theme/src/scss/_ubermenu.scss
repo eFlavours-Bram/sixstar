@@ -2,15 +2,6 @@
 .ubermenu-item .ubermenu-submenu .ubermenu-item .ubermenu-submenu {
   padding-bottom: 10px;
 }
-.ubermenu-item
-  .ubermenu-submenu
-  .ubermenu-item
-  .ubermenu-submenu
-  .ubermenu-item
-  .ubermenu-target {
-  padding: 15px 20px 5px 20px;
-  font-size: 1.4rem;
-}
 
 .ubermenu-main .ubermenu-nav .ubermenu-item-normal > .ubermenu-target {
   color: #7c7c7c;
@@ -29,7 +20,22 @@
 .ubermenu .ubermenu-target,
 .ubermenu .ubermenu-widget,
 .ubermenu-responsive-toggle {
-  padding: 12px 20px;
+  padding: 10px 20px;
+}
+.ubermenu-item
+  .ubermenu-submenu
+  .ubermenu-item
+  .ubermenu-submenu
+  .ubermenu-item
+  .ubermenu-target {
+  padding: 10px 20px 5px 20px !important;
+  font-size: 1.4rem;
+}
+.ubermenu-sub-indicators.ubermenu-sub-indicators-align-text
+  .ubermenu-has-submenu-drop
+  > .ubermenu-target
+  > .ubermenu-sub-indicator {
+  position: relative;
 }
 
 // van nicolas
