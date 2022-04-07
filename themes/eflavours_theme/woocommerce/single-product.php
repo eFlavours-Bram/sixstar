@@ -28,7 +28,14 @@ get_header( 'shop' ); ?>
 		 * @hooked woocommerce_output_content_wrapper - 10 (outputs opening divs for the content)
 		 * @hooked woocommerce_breadcrumb - 20
 		 */
-		echo '<button class="goback-btn" onclick="history.back()">Go Back</button>';
+		global $post;
+		$terms = get_the_terms( $post->ID, 'product_cat' );
+		if ( wp_get_referer() ) {
+			echo '<a href="'. wp_get_referer().'" class="goback-btn button">Go back</a>';
+		} else {
+			$term_link = get_term_link( $term[0] );
+			echo '<a href="'.esc_url( $term_link ).' class="goback-btn button">Go back</a>';
+		}
 		echo do_shortcode("[breadcrumb]");
 	?>
  </section>

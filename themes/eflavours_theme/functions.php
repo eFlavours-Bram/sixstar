@@ -302,6 +302,34 @@ function taxonomy_function()
 	);
 	register_taxonomy('bouwjaar', 'motorcycle', $args);
 
+	$labels = array(
+		'name'                       => 'Motorcycles',
+		'singular_name'              => 'Motorcycle',
+		'menu_name'                  => 'Motorcycles',
+		'all_items'                  => 'All Motorcycles',
+		'parent_item'                => 'Parent Motorcycle',
+		'parent_item_colon'          => 'Parent Motorcycle:',
+		'new_item_name'              => 'New Motorcycle Name',
+		'add_new_item'               => 'Add New Motorcycle',
+		'edit_item'                  => 'Edit Motorcycle',
+		'update_item'                => 'Update Motorcycle',
+		'separate_items_with_commas' => 'Separate Motorcycle with commas',
+		'search_items'               => 'Search Motorcycles',
+		'add_or_remove_items'        => 'Add or remove Motorcycle',
+		'choose_from_most_used'      => 'Choose from the most used Motorcycle',
+	);
+	$args = array(
+		'labels'                     => $labels,
+		'hierarchical'               => true,
+		'public'                     => true,
+		'show_ui'                    => true,
+		'show_admin_column'          => true,
+		'show_in_nav_menus'          => true,
+		'show_tagcloud'              => true,
+		'rewrite'            		 => array( 'slug' => 'partsfinder' ),
+	);
+	register_taxonomy('partsfinder', 'product', $args);	
+
     $labels = array(
         'name'                  => 'Motorcycles',
         'singular_name'         => 'Motorcycle',
@@ -596,4 +624,45 @@ function filter_parts($brands, $types, $years)
 	}
 	$response = json_encode($response);
 	echo $response;
+}
+
+function create_moto_term($post_id) {
+	if (term_exists( 'moto_'.$post_id, 'partsfinder' )) {
+		wp_insert_term(
+			get_the_title($post_id),
+			'partsfinder',
+			array(
+				'slug' => 'moto_'.$post_id,
+			)
+		);
+	}
+}
+
+add_action( 'save_post', 'set_tax_partsfinder', 10,3 );
+ 
+function set_tax_partsfinder( $post_id, $post, $update ) {
+    
+    if ( 'motorcycle' !== $post->post_type || 'product' !== $post->post_type ) {
+        return;
+    }
+
+    if ( 'motorcycle' == $post->post_type ) {
+		create_moto_term($post_id);
+    }
+
+    if ( 'product' == $post->post_type ) {
+		$terms = wp_get_post_terms($post_id, 'partsfinder');
+		if ($terms) :
+			foreach ($terms as $term) {
+				wp_remove_object_terms( $post_id, $term->term_id, 'partsfinder' );
+			}
+		endif;
+		$related_motos = get_field('product_related_motorcycle', $post_id);
+		if ($related_motos) :
+			foreach ($related_motos as $moto) {
+				wp_set_post_terms( $post_id, 'moto_'.$moto, 'partsfinder', true );
+			}
+		endif;
+		
+    }	
 }
