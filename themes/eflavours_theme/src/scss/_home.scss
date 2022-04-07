@@ -196,16 +196,16 @@
   flex-wrap: wrap;
   justify-content: center;
   li {
-    margin: 0 5px;
+    // margin: 0 5px;
     a {
-      padding: 0 5px;
+      padding: 6px;
       transition: $transition;
       &:hover {
         color: $blue;
       }
     }
     span {
-      padding: 0 5px;
+      padding: 6px;
       transition: $transition;
       cursor: pointer;
       &:hover {
