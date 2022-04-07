@@ -232,5 +232,13 @@
   }
   .wc_payment_methods {
     display: inline-block;
+    @media screen and (min-width: $break-tablet) {
+     margin-left: 30px;
+    }
+  }
+  .form-row.place-order{
+    @media screen and (min-width: $break-tablet) {
+      margin-top: 140px;
+     }
   }
 }
