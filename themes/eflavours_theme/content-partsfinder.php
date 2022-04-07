@@ -1,5 +1,5 @@
 <div class="parts-finder">
-	<div class="parts-finder-image"><?php the_field('partsfinder_image', 'option'); ?></div>
+	<div class="parts-finder-image"><?php echo wp_get_attachment_image(get_field('partsfinder_image', 'option'),'medium'); ?></div>
 	<div class="parts-finder-content">
 		<h3 class="parts-finder-title"><?php the_field('partsfinder_title', 'option'); ?></h3>
 		<div class="filter-parts">

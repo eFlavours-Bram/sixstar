@@ -83,15 +83,18 @@
       width:100%;
       height:auto;
       object-fit: cover;
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;      
     }
   }
   .parts-finder-content {
     width:60%;
-    padding:2rem;
+    padding:4rem;
 
     h3 {
       display: block;
       color:#fff;
+      margin-bottom: 3rem;
       span:nth-child(1) {
         font-family: $primary-font;
         font-weight: 400;
@@ -116,6 +119,7 @@
     & > div select {
       position: relative;
       width: 100%;
+      color:#fff;
       border: 1px solid #ddd;
       padding: 10px 15px;
       padding-right: 32px;
@@ -131,7 +135,7 @@
       -moz-appearance: none;
       -ms-appearance: none;
       background-position: calc(100% - 12px) center !important;
-      background: url("data:image/svg+xml,<svg height='10px' width='10px' viewBox='0 0 16 16' fill='%23000000' xmlns='http://www.w3.org/2000/svg'><polyline class='b' points='15.54 .71 7.96 8.84 .37 .33'/></svg>")
+      background: url("data:image/svg+xml,<svg height='10px' width='10px' viewBox='0 0 16 16' fill='#fff' xmlns='http://www.w3.org/2000/svg'><polyline fill='#ffffff' class='b' points='15.54 .71 7.96 8.84 .37 .33'/></svg>")
         no-repeat;
     }
   }
