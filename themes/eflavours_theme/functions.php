@@ -627,7 +627,7 @@ function filter_parts($brands, $types, $years)
 }
 
 function create_moto_term($post_id) {
-	if (term_exists( 'moto_'.$post_id, 'partsfinder' )) {
+	if (!term_exists( 'moto_'.$post_id, 'partsfinder' )) {
 		wp_insert_term(
 			get_the_title($post_id),
 			'partsfinder',
@@ -642,14 +642,6 @@ add_action( 'save_post', 'set_tax_partsfinder', 10,3 );
  
 function set_tax_partsfinder( $post_id, $post, $update ) {
     
-    if ( 'motorcycle' !== $post->post_type || 'product' !== $post->post_type ) {
-        return;
-    }
-
-    if ( 'motorcycle' == $post->post_type ) {
-		create_moto_term($post_id);
-    }
-
     if ( 'product' == $post->post_type ) {
 		$terms = wp_get_post_terms($post_id, 'partsfinder');
 		if ($terms) :
@@ -660,7 +652,8 @@ function set_tax_partsfinder( $post_id, $post, $update ) {
 		$related_motos = get_field('product_related_motorcycle', $post_id);
 		if ($related_motos) :
 			foreach ($related_motos as $moto) {
-				wp_set_post_terms( $post_id, 'moto_'.$moto, 'partsfinder', true );
+				create_moto_term($moto);
+				wp_set_object_terms( $post_id, 'moto_'.$moto, 'partsfinder', true );
 			}
 		endif;
 		

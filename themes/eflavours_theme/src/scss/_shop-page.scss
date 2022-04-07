@@ -70,7 +70,43 @@
   }
 }
 
-.filters {
+.parts-finder {
+  background-color:#000;
+  display: flex;
+  width: 100%;
+  border-radius: 10px;
+  margin:5rem 0 10rem;
+
+  .parts-finder-image {
+    width:40%;
+    img {
+      width:100%;
+      height:auto;
+      object-fit: cover;
+    }
+  }
+  .parts-finder-content {
+    width:60%;
+
+    h3 {
+      display: block;
+      color:#fff;
+      span:nth-child(1) {
+        font-family: $primary-font;
+        font-weight: 400;
+      }
+      span:nth-child(2) {
+        font-family: 'fixturecondensed_medium', sans-serif;
+        font-weight: 500;
+      }
+      span:nth-child(3) {
+        width:100%;
+        display: block;
+        font-family: 'fixtureexpanded_black', sans-serif;
+      }
+    }
+  }
+
   .filter-parts {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
