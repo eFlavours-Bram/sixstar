@@ -1,3 +1,4 @@
+<?php /* Template Name: Partsfinder */ ?>
 <?php get_header('shop');?>
 <section class="breadcrumbs wrap">
 	<div id="primary">

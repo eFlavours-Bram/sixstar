@@ -30,6 +30,12 @@ get_header('shop');
 	</div>
 </section>
 <section class="wrap">
+	<div class="filters">
+		<?php 
+		global $wp;
+		$url = home_url($wp->request);
+		if ( strpos($url, '/parts')  == true || is_tax('partsfinder')){ get_template_part('content','partsfinder');} ?>
+	</div>	
 	<div class="headers">
 		<?php if (apply_filters('woocommerce_show_page_title', true)) : ?>
 			<h3><?php woocommerce_page_title(); ?></h3>
@@ -42,12 +48,6 @@ get_header('shop');
 		<?php echo do_shortcode('[yith_wcan_filters slug="draft-preset"]'); ?>
 	</div>
 	<div class="shop-page-products">
-		<div class="filters">
-		<?php 
-		global $wp;
-		$url = home_url($wp->request);
-		if ( strpos($url, '/parts')  == true ){ get_template_part('content','partsfinder');} ?>
-		</div>
 		<!-- ARCHIVE PRODUCT -->
 		<div class="products-container">
 			<div class="kijker">
