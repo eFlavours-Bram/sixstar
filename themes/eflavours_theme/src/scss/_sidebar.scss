@@ -48,6 +48,17 @@
   opacity: 1;
 }
 
+// style category levels
+
+.filter-item.text.level-0 {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+.filter-item.text.level-1 {
+  font-weight: bold;
+}
+.filter-item.text.level-1 .level-1 {
+}
 // .ubermenu-skin-vanilla-bar {
 //   font-size: 1.6rem !important;
 //   line-height: 0.3 !important;
