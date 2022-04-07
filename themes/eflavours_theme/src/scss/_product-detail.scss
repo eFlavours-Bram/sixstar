@@ -311,3 +311,9 @@ table.variations {
   object-fit: contain;
   height: unset;
 }
+
+.bundled_product .cart .variations a.reset_variations {
+  margin: 1rem 0 0;
+  display: inline-block;
+  visibility: hidden;
+}
