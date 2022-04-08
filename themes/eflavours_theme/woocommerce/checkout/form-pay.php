@@ -69,7 +69,6 @@ $totals = $order->get_order_item_totals(); // phpcs:ignore WordPress.WP.GlobalVa
 
 	<div id="payment">
 		<?php if ( $order->needs_payment() ) : ?>
-			<h3 id="order_review_heading">Payment Methods</h3>
 			<ul class="wc_payment_methods payment_methods methods">
 				<?php
 				if ( ! empty( $available_gateways ) ) {
