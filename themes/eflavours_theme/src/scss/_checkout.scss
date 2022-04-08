@@ -38,6 +38,9 @@
   margin-top: 2em;
   padding: 0.6em 2em 0.7em 2em;
   font: inherit;
+  color: white;
+  background-color: $blue;
+  border: 0;
 }
 .msg-box {
   background-color: #f7f8f9;
@@ -212,7 +215,7 @@
 
 .woocommerce #order_review_heading {
   clear: both;
-  padding-top: 2em;
+  padding-top: 0;
 }
 
 .wc_payment_methods.payment_methods {
@@ -233,7 +236,7 @@
   .wc_payment_methods {
     display: inline-block;
     @media screen and (min-width: $break-tablet) {
-     margin-left: 30px;
+     margin-left: 45px;
     }
   }
   .form-row.place-order{
