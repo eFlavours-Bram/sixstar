@@ -207,7 +207,7 @@
     margin-top: 70px;
     margin-bottom: 70px;
     padding-top: 70px;
-    padding-bottom: 70px;
+    padding-bottom: 30px;
     .left {
       width: 65%;
     }
@@ -316,4 +316,8 @@ table.variations {
   margin: 1rem 0 0;
   display: inline-block;
   visibility: hidden;
+}
+
+.woocommerce-product-details__short-description{
+  margin-top: 2rem;
 }
