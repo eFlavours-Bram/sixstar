@@ -269,7 +269,6 @@
 
 .winkel-btn span {
   position: absolute;
-  top: 5px;
   bottom: 12px;
   left: 50%;
 
@@ -279,7 +278,7 @@
   z-index: -1;
   transform: translate(-50%, 0px);
   @media screen and (min-width: $break-phone) {
-    top: 9px;
+    top: 10px;
     font-size: 16px;
   }
 }
