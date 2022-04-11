@@ -19,7 +19,7 @@
           <p>Back to top</p>
         </a>
         <div class="right">
-          <p class="eflavours" style="margin-right: 3rem;">POWERED BY <a href="http://eflavours.be" target="_blank" rel="noopener noreferrer">EFLAVOURS</a></p>
+          <p class="eflavours">POWERED BY <a href="http://eflavours.be" target="_blank" rel="noopener noreferrer">EFLAVOURS</a></p>
           <p>ALL RIGHTS RESERVED 2021</p>
           <?php wp_nav_menu(array('theme_location' => 'voorwaarden', 'menu_class' => 'footer-bottom-menu', 'container' => false));  ?>
         </div>
