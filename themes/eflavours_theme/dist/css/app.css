@@ -982,7 +982,7 @@ figcaption {
   width: 100%;
 }
 .mobile-menu li {
-  background-color: #87cced;
+  background-color: #eee;
   width: 100%;
   margin: 1px;
 }
@@ -991,6 +991,7 @@ figcaption {
   padding: 1em 6%;
   font-weight: 600;
   letter-spacing: 1px;
+  color: #000;
 }
 .mobile-menu li:nth-last-child(-n+3) {
   background-color: rgba(135, 204, 237, 0.2);
