@@ -88,7 +88,7 @@
 					</a>
 				</div>
 				<div class="texture">
-					<img src="<?php echo get_template_directory_uri(); ?>/dist/img/textuur-bl.svg" alt="" />
+					<img src="<?php echo get_template_directory_uri(); ?>/dist/img/smudge.svg" alt="" />
 				</div>
 			<?php endif; ?>
 	</header>
