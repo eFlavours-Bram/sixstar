@@ -78,6 +78,9 @@
       flex-direction: column;
       align-items: center;
     }
+    .eflavours{
+      margin-right: 3rem;
+    }
     .backto {
       font-weight: 500;
       img {
@@ -113,6 +116,20 @@
         align-items: center;
         li {
           margin-left: 30px;
+        }
+      }
+    }
+    @media screen and (max-width: $break-phone) {
+      .backto{
+        margin-bottom: 1rem;
+      }
+      .eflavours{
+        margin-right: 0;
+      }
+      .footer-bottom-menu{
+        margin-top: 2rem;
+        li{
+          padding-bottom: 1rem;
         }
       }
     }

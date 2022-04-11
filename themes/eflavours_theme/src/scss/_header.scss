@@ -283,6 +283,8 @@
 }
 .winkel-btn img {
   display: block;
+  width: 25px;
+  height: 25px;
 }
 .winkel-btn:hover {
   transform: scale(1.1);
@@ -290,6 +292,16 @@
 }
 
 // search form
+
+.search-container{
+  width: 182px;
+  @media screen and (min-width: $break-phone) {
+    width: 250px;
+  }
+  @media screen and (min-width: $break-tablet) {
+    width: 400px;
+  }
+}
 
 .search-container .aws-container .aws-search-form {
   width: 0%;
