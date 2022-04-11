@@ -191,6 +191,10 @@
       object-fit: cover;
       min-height: 90px;
       transform: rotate(180deg) translateY(19px);
+      @media screen and (max-width: $break-phone) {
+      min-height: 77px;
+      transform: rotate(180deg) translateY(37px);
+      }
     }
   }
 }
