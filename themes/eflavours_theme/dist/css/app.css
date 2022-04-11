@@ -1004,6 +1004,7 @@ figcaption {
 .winkel-btn span {
   position: absolute;
   bottom: 12px;
+  top: 10px;
   left: 50%;
   font-size: 10px;
   line-height: 1;
