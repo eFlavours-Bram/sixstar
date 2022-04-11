@@ -305,6 +305,9 @@ table.variations {
   margin: 5px;
   padding: 5px;
 }
+.product-fotos .slick-nav .slick-track .slick-slide.slick-active {
+  border: 1px solid #000;
+}
 .product-fotos .slick-nav .slick-track .slick-slide img {
   width: 100%;
   max-height: 200px;
