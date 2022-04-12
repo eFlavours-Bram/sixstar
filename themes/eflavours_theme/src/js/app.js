@@ -57,8 +57,8 @@ $(document).ready(function () {
     asNavFor: '.slick-for',
     dots: false,
     arrows: false,
-    centerMode: true,
-    focusOnSelect: true
+    // centerMode: true,
+    // focusOnSelect: true
   });
 });
 
