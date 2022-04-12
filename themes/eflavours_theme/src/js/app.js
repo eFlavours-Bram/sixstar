@@ -49,7 +49,7 @@ $(document).ready(function () {
     slidesToScroll: 1,
     arrows: false,
     fade: true,
-    asNavFor: '.slick-nav'
+    asNavFor: '.slick-nav',
   });
   $('.slick-nav').slick({
     slidesToShow: 4,
@@ -57,6 +57,7 @@ $(document).ready(function () {
     asNavFor: '.slick-for',
     dots: false,
     arrows: false,
+    centerMode: true,
     focusOnSelect: true
   });
 });
@@ -97,7 +98,7 @@ $("#brands").change(function () {
   };
   $.ajax({
     url: ajax_object.ajax_url,
-    dataType : "json",
+    dataType: "json",
     data: data,
     type: "POST",
     success: function (data) {
@@ -109,7 +110,7 @@ $("#brands").change(function () {
       types += '</select>';
       document.querySelector(".filter-types").innerHTML = types;
       document.querySelector(".filter-years").innerHTML = "";
-      }
+    }
   });
 });
 
@@ -128,7 +129,7 @@ $("#types").change(function () {
   $.ajax({
     url: ajax_object.ajax_url,
     data: data,
-    dataType : "json",
+    dataType: "json",
     type: "POST",
     success: function (data) {
       //console.table(data.years);
@@ -161,11 +162,11 @@ $("#years").change(function () {
     success: function (data) {
       if (data) {
         if (data.indexOf("https://") >= 0) {
-          window.location.href = data;	
-        } else {    
-              alert(data);	
+          window.location.href = data;
+        } else {
+          alert(data);
         }
-          }
+      }
     },
   });
 });
