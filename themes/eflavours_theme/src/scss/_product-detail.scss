@@ -178,6 +178,9 @@
     font-size: 1.5rem;
     margin-bottom: 1em;
   }
+  h3{
+    margin: 1em 0 0.5em 0;
+  }
   .product-detail-header {
     text-transform: uppercase;
     font-family: 'fixturemedium', sans-serif;
@@ -189,6 +192,7 @@
   ul {
     margin-top: 20px;
     padding: 0 13px;
+    margin-bottom: 20px;
     li {
       list-style: circle;
     }
@@ -305,7 +309,7 @@ table.variations {
   margin: 5px;
   padding: 5px;
 }
-.product-fotos .slick-nav .slick-track .slick-slide.slick-active {
+.product-fotos .slick-nav .slick-track .slick-slide.slick-current {
   border: 1px solid #000;
 }
 .product-fotos .slick-nav .slick-track .slick-slide img {
