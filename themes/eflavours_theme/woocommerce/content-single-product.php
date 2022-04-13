@@ -79,6 +79,10 @@ if ( post_password_required() ) {
         <?php wc_get_template( 'single-product/tabs/description.php' );  ?>
     </div>
     <div class="right">
+    <?php if(get_field('show_size_guide')): ?>
+      <p class="product-detail-header">Size Guide</p>
+      <img style="height: 200px; cursor: pointer; margin-bottom: 3rem;" src="<?php echo the_field('image_size_guide') ?>" alt="" />
+    <?php endif; ?>
     <p class="product-detail-header">Shipping</p>
     <ul>
       <li>Ordered before 23:59, delivered tomorrow for free</li>
