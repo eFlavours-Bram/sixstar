@@ -81,7 +81,7 @@ if ( post_password_required() ) {
     <div class="right">
     <?php if(get_field('show_size_guide')): ?>
       <p class="product-detail-header">Size Guide</p>
-      <img style="height: 200px; cursor: pointer; margin-bottom: 3rem;" src="<?php echo the_field('image_size_guide') ?>" alt="" />
+      <img class="size_modal_btn" src="<?php echo the_field('image_size_guide') ?>" alt="" />
     <?php endif; ?>
     <p class="product-detail-header">Shipping</p>
     <ul>
@@ -104,5 +104,12 @@ if ( post_password_required() ) {
 <section class="wrap sec-margin">
     <?php echo woocommerce_output_related_products(); ?>
 </section>
-
+<?php if (get_field('show_size_guide')):?>
+<div class="modal">
+  <div id="size_modal" class="size_modal" >
+          <div class="size_modal_close">X</div>
+          <img src="<?php echo the_field('image_size_guide') ?>" alt="">
+  </div>
+</div>
+<?php endif; ?>
 <?php do_action( 'woocommerce_after_single_product' ); ?>
