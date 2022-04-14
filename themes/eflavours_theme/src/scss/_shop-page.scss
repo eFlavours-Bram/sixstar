@@ -76,10 +76,8 @@
   width: 100%;
   border-radius: 10px;
   margin:2rem 0 7rem;
-  max-height:230px;
-
-  @media screen and (max-width: $break-phone) {
-    max-height: fit-content;
+  @media screen and (min-width: $break-tablet) {
+    max-height:230px;
   }
 
   .parts-finder-image {
@@ -120,7 +118,7 @@
     display: grid;
     gap: 20px;
     margin-bottom: 1.5rem;
-    @media screen and (min-width: $break-phone) {
+    @media screen and (min-width: $break-tablet) {
       grid-template-columns: 1fr 1fr 1fr;
       gap: 50px;
     }
