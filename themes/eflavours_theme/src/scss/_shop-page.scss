@@ -101,15 +101,24 @@
       span:nth-child(1) {
         font-family: $primary-font;
         font-weight: 400;
+        @media screen and (max-width: $break-phone) {
+          font-size: 2rem;
+        }
       }
       span:nth-child(2) {
         font-family: 'fixturecondensed_medium', sans-serif;
         font-weight: 500;
+        @media screen and (max-width: $break-phone) {
+          font-size: 2rem;
+        }
       }
       span:nth-child(3) {
         width:100%;
         display: block;
         font-family: 'fixtureexpanded_black', sans-serif;
+        @media screen and (max-width: $break-phone) {
+          font-size: 1.6rem;
+        }
       }
     }
   }
