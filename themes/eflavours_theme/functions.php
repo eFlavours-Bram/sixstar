@@ -516,7 +516,7 @@ function filter_parts_brands()
 		$type_array,
 		$year_array
 		
-	), 'posts_per_page' => -1));
+	), 'posts_per_page' => -1, 'orderby'  => 'name'));
 	if ( $query->have_posts() ) {
 		while ( $query->have_posts() ) {
 			$query->the_post();
@@ -567,7 +567,7 @@ function filter_parts_types()
 		),
 		$year_array
 		
-	), 'posts_per_page' => -1));
+	), 'posts_per_page' => -1, 'orderby'  => 'name'));
 	if ( $query->have_posts() ) {
 		while ( $query->have_posts() ) {
 			$query->the_post();
