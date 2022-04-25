@@ -34,7 +34,7 @@ get_header( 'shop' ); ?>
 			echo '<a href="'. wp_get_referer().'" class="goback-btn button">Go back</a>';
 		} else {
 			$term_link = get_term_link( $terms[0] );
-			echo '<a href="'.esc_url( $term_link ).' class="goback-btn button">Go back</a>';
+			echo '<a href="'.esc_url( $term_link ).'" class="goback-btn button">Go back</a>';
 		}
 		echo do_shortcode("[breadcrumb]");
 	?>
