@@ -176,12 +176,16 @@ input[type='number']::-webkit-outer-spin-button {
   .woocommerce{
     display: grid;
     grid-template-columns: 1fr;
-    grid-gap: 10px;
+    grid-gap: 20px;
     .woocommerce-notices-wrapper{
      
     }
     // ITEMS table
     .woocommerce-cart-form{
+
+      background: $offwhite;
+      padding: 20px;
+
       .shop_table{
       width: 100%;
       border-collapse: collapse;
@@ -198,6 +202,9 @@ input[type='number']::-webkit-outer-spin-button {
         "thumbnail  p-name quantity"
         "thumbnail p-name ."
         "thumbnail p-remove subtotal";
+
+        padding: 10px 0;
+        border-bottom: 1px solid #000;
         // .product-remove, .product-thumbnail, .product-name, .product-price, .product-quantity, .product-subtotal{
         // }
         .product-remove{
@@ -209,27 +216,34 @@ input[type='number']::-webkit-outer-spin-button {
         }
         .product-thumbnail{
           grid-area: thumbnail;
-          
-          min-width: 32px;
+
+          min-width: 50px;
           vertical-align: middle;
+
           a {
             display: inline-block;
+            height: 100%;
+            width: 100%;
 
             img {
               display: inline-block;
               object-fit: contain;
               max-height: 100%;
               height: auto;
-              width: 32px;
+              width: 50px;
               box-shadow: none;
             }
           }
-      @media screen and (max-width: $break-phone) {
-        min-width: 0px;
-        a img {
-          display: none;
-        }
-      }
+          @media screen and (min-width: $break-phone) {
+            a img {
+              width: 100px;
+            }
+          }
+          @media screen and (min-width: $break-tablet) {
+            a img {
+              width: 200px;
+            }
+          }
         }
         .product-name{
           grid-area: p-name;
@@ -260,7 +274,12 @@ input[type='number']::-webkit-outer-spin-button {
     }
 
     //total price and checkout button
+  
     .cart-collaterals{
+
+      background: $offwhite;
+      padding: 20px;
+
         .cart_totals{
           h2{
             font-size: 2rem;
@@ -270,16 +289,27 @@ input[type='number']::-webkit-outer-spin-button {
               background-color: $blue;
               font-weight: 600;
               text-transform: uppercase;
+              color: $white;
+              border: 1px solid $blue;
+              transition: $transition;
+              &:hover{
+                background-color: transparent;
+                color: $primary-color;
+                border-color: $primary-color;
+                transition: $transition;
+              }
             }
           }
           .shop_table{
+            width: 100%;
             .cart-subtotal, .woocommerce-shipping-totals, .order-total{
               display: flex;
-              align-items: center;
+              // align-items: center;
               justify-content: space-between;
+              margin-bottom: 10px;
               th{
                 text-align: left;
-                padding: 5px;
+                padding: 5px 10px;
               }
               td{
                 text-align: right;
