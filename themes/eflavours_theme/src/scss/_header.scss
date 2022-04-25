@@ -142,12 +142,12 @@
   width: 100%;
   color: $white;
   position: relative;
-  max-height: max-content;
-  height: 100%;
+  // max-height: max-content;
   // transform-origin: top;
   // // transform: rotateX(0deg);
-
-
+  max-height: 180px;
+  height: 100%;
+  opacity: 1;
   transition: $transition;
   & > .wrap {
     position: relative;
@@ -204,6 +204,7 @@
   // transform: rotateX(-90deg);
   max-height: 0;
   visibility: hidden;
+  opacity: 0;
   transition: $transition;
 }
 .home .mini-popup {
