@@ -55,7 +55,7 @@ if ( $product->is_in_stock() ) : ?>
 
 <?php endif; ?>
 <script>
-	if( document.getElementsByClassName('wed_estimated_date_text').is(':empty') ) {
-		document.getElementsByClassName('availability').style.display = "none";
+	if( document.querySelector('.wed_estimated_date_text').is(':empty') ) {
+		document.querySelector('.availability').style.display = "none";
 	}
 </script>
