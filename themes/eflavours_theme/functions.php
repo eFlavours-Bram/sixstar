@@ -718,3 +718,13 @@ function my_hide_shipping_when_free_is_available( $rates ) {
 	return ! empty( $free ) ? $free : $rates;
 }
 add_filter( 'woocommerce_package_rates', 'my_hide_shipping_when_free_is_available', 100 );
+
+add_filter( 'woocommerce_get_availability_text', 'custom_backorders_stock_availability_text', 10, 2 );
+function custom_backorders_stock_availability_text( $availability, $product ) {
+    if ( $product->managing_stock() && $product->is_on_backorder( 1 ) ) {
+        if ( ! $product->backorders_require_notification() ) {
+            $availability = "<b></b>";
+        }
+    }
+    return $availability;
+}
