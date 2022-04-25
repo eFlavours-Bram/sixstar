@@ -22,7 +22,6 @@ global $product;
 if ( ! $product->is_purchasable() ) {
 	return;
 }
-echo '<b class="availability">AVAILABILITY</b>';
 echo wc_get_stock_html( $product ); // WPCS: XSS ok.
 
 if ( $product->is_in_stock() ) : ?>

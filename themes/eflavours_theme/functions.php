@@ -725,12 +725,6 @@ function custom_backorders_stock_availability_text( $availability, $product ) {
         if ( ! $product->backorders_require_notification() ) {
             $availability = "<b></b>";
         }
-		else{
-			$availability = "<b>AVAILABILITY</b>";
-		}
     }
-	else{
-		$availability = "<b>AVAILABILITY</b>";
-	}
     return $availability;
 }
