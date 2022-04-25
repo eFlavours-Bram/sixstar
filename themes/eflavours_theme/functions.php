@@ -719,25 +719,4 @@ function my_hide_shipping_when_free_is_available( $rates ) {
 }
 add_filter( 'woocommerce_package_rates', 'my_hide_shipping_when_free_is_available', 100 );
 
-if(!function_exists('modify_event_breadcrumb'))
-{
-    function modify_event_breadcrumb($trail)
-    {
-		$urls = array();
-        foreach($trail as $key => $data)
-        {
-        	if(in_array($data, $urls))
-        	{
-        		unset($trail[$key]);
-        	}
-        	else
-        	{
-        		$urls[] = $data;
-        	}
-        }
-        return $trail;
-    }
-
-    add_filter('breadcrumbs_trail','modify_event_breadcrumb');
-}
 

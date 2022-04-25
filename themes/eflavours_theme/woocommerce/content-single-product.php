@@ -94,7 +94,7 @@ if ( post_password_required() ) {
         Shipping is free if your order fits specs below:
       </p>
       <div>
-        <p><span>Benalux</span> <span> > </span> <span> €99</span></p>
+        <p><span>Benelux</span> <span> > </span> <span> €99</span></p>
         <p><span>EUROPE</span> <span> > </span> <span> €199</span></p>
         <p><span>world</span> <span> > </span> <span> €499</span></p>
       </div>
