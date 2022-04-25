@@ -1,4 +1,33 @@
 .woocommerce-checkout {
+  h2, h3{
+    font-size: 2.4rem;
+    @media screen and (min-width: $break-tablet) {
+      font-size: 2.8rem;
+    }
+  }
+  #ship-to-different-address{
+    font-weight: 600;
+    font-size: 1.6rem;
+  }
+  .shop_table.woocommerce-checkout-review-order-table{
+
+    width: 100%;
+    .cart-subtotal, .woocommerce-shipping-totals, .order-total{
+      display: flex;
+      // align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      th{
+        text-align: left;
+        padding: 5px 0;
+      }
+      td{
+        text-align: right;
+        padding: 5px 0px 5px 20px;
+      }
+    }
+  }
+
   .woocommerce > * {
     margin-bottom: 30px;
   }
