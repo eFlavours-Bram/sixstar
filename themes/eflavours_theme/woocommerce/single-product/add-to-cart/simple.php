@@ -29,7 +29,9 @@ if($product->get_stock_quantity()>0) {
 		if ($product->backorders_require_notification()) {
 			echo '<b>Notify</b>';
 		}
-        echo '<b>Backorders allowed</b>';
+		else{
+			echo '<b>Backorders allowed</b>';
+		}
     } else {
         echo '<b>Backorders not allowed</b>';
     }
