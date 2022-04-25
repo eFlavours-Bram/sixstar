@@ -211,10 +211,13 @@ input[type='number']::-webkit-outer-spin-button {
         .product-remove{
           grid-area: p-remove;
           vertical-align: middle;
-          font-size: 4rem;
+          position: relative;
           line-height: 1;
-          // padding-left: 16px;
-          color: $blue;
+          padding-left: 16px;
+          &::before{
+            content: "x";
+          }
+         
         }
         .product-thumbnail{
           grid-area: thumbnail;
