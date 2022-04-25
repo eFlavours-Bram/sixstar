@@ -217,6 +217,7 @@
   transform: rotateX(-90deg);
   visibility: hidden;
   transition: $transition;
+  max-height: max-content;
 }
 #mobile-menu {
   display: flex;
