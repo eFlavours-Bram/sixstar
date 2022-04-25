@@ -75,9 +75,9 @@
     padding-left: 0px;
     font-size: 1.6rem;
     //to be able to place the 'zoekwoorden at the bottom',i have set it to grid
-    display: grid;
-    grid-template-rows: repeat(6, auto) 1fr;
-    justify-content: start;
+    // display: grid;
+    // grid-template-rows: repeat(6, auto) 1fr;
+    // justify-content: start;
     //
     .product-name {
       display: none;
