@@ -22,7 +22,7 @@ global $product;
 if ( ! $product->is_purchasable() ) {
 	return;
 }
-echo '<b>AVAILABILITY</b>';
+	echo '<b class="availability">AVAILABILITY</b>';
 echo wc_get_stock_html( $product ); // WPCS: XSS ok.
 
 if ( $product->is_in_stock() ) : ?>
@@ -54,3 +54,8 @@ if ( $product->is_in_stock() ) : ?>
 	<?php do_action( 'woocommerce_after_add_to_cart_form' ); ?>
 
 <?php endif; ?>
+<script>
+	if( document.getElementsByClassName('.stock').is(':empty') ) {
+		document.getElementsByClassName('availability').style.display = "none";
+	}
+</script>
