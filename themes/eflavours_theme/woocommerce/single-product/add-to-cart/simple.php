@@ -23,17 +23,17 @@ if ( ! $product->is_purchasable() ) {
 	return;
 }
 if($product->get_stock_quantity()>0) {
-    echo '<b>Available</b>';
+    echo '<b>AVAILABILITY</b>';
 } else {
     if($product->backorders_allowed()) { 
 		if ($product->backorders_require_notification()) {
-			echo '<b>Notify</b>';
+			echo '<b>AVAILABILITY</b>';
 		}
 		else{
-			echo '<b>Backorders allowed</b>';
+			echo '<b></b>';
 		}
     } else {
-        echo '<b>Backorders not allowed</b>';
+        echo '<b>AVAILABILITY</b>';
     }
 }
 echo wc_get_stock_html( $product ); // WPCS: XSS ok.
