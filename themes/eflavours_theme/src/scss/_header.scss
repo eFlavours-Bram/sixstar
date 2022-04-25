@@ -144,8 +144,10 @@
   position: relative;
   max-height: max-content;
   height: 100%;
-  transform-origin: top;
-  // transform: rotateX(0deg);
+  // transform-origin: top;
+  // // transform: rotateX(0deg);
+
+
   transition: $transition;
   & > .wrap {
     position: relative;
@@ -199,11 +201,22 @@
   }
 }
 .mini-popup.close {
+  // transform: rotateX(-90deg);
+  max-height: 0;
+  visibility: hidden;
+  transition: $transition;
+}
+.home .mini-popup {
+  height: 100%;
+  transform-origin: top;
+  // transform: rotateX(0deg);
+  transition: $transition;
+}
+.home .mini-popup.close {
   transform: rotateX(-90deg);
   visibility: hidden;
   transition: $transition;
 }
-
 #mobile-menu {
   display: flex;
   flex-direction: column;
