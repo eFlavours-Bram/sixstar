@@ -210,7 +210,8 @@ input[type='number']::-webkit-outer-spin-button {
         .product-remove{
           grid-area: p-remove;
           vertical-align: middle;
-          font-size: 3rem;
+          font-size: 4rem;
+          line-height: 1;
           // padding-left: 16px;
           color: $blue;
         }
@@ -247,28 +248,32 @@ input[type='number']::-webkit-outer-spin-button {
         }
         .product-name{
           grid-area: p-name;
+          font-size: 1.8rem;
         }
         .product-price{
           grid-area: price;
+          text-align: end;
           display: none;
         }
         .product-quantity{
           grid-area: quantity;
-        
+          text-align: end;
           input,
           select {
             border: 1px solid $primary-color;
-            width: 25px;
-            height: 25px;
+            width: 40px;
+            height: 40px;
             text-align: center;
             padding: 1px;
+            margin: 0;
             @media screen and (min-width: $break-phone) {
-              width: 40px;
+              width: 60px;
             }
           }
         }
         .product-subtotal{
           grid-area: subtotal;
+          text-align: end;
         }
       }
     }
@@ -282,7 +287,8 @@ input[type='number']::-webkit-outer-spin-button {
 
         .cart_totals{
           h2{
-            font-size: 2rem;
+            font-size: 2.4rem;
+            margin-bottom: 2rem;
           }
           .wc-proceed-to-checkout{
             .checkout-button{
@@ -335,7 +341,7 @@ input[type='number']::-webkit-outer-spin-button {
       .cart-collaterals{
         .cart_totals{
           h2{
-            font-size: 2.4rem;
+            font-size: 2.8rem;
           }
         }
       }
