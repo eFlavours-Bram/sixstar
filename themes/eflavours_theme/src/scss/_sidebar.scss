@@ -23,6 +23,11 @@
   }*/
 }
 
+.shop-page .side-menu .btn.btn-primary{
+  @media screen and (min-width: $break-tablet) {
+    display: none !important;
+  }
+}
 .sidebar_menu .mb-menu.active {
   font-size: 2rem;
 }
