@@ -94,6 +94,13 @@ get_header();
     $args = array(
       'orderby' => 'name',
       'order' => 'ASC',
+      'meta_query' => array(
+        array(
+           'key'       => 'Collection_on_homepage',
+           'value'     => '1',
+           'compare'   => '='
+        )
+      )
     );
     $collections = get_terms('collection', $args);
     if (!empty($collections)) :
