@@ -60,6 +60,11 @@ $wrapper_classes   = apply_filters('woocommerce_single_product_image_gallery_cla
 		
 
 		echo "<div class='slick-nav loop-img-cont'>";
+		$html = '<div data-thumb="' . get_the_post_thumbnail_url($post->ID, 'shop_thumbnail') . '" class="woocommerce-product-gallery__image"><a>';
+		$html .= get_the_post_thumbnail($post->ID, 'shop_single', $attributes);
+ 		$html .= '</a></div>';
+
+		echo apply_filters( 'woocommerce_single_product_image_thumbnail_html', $html, $attachment_id );
 		do_action('woocommerce_product_thumbnails');
 		echo "</div>";
 		?>
