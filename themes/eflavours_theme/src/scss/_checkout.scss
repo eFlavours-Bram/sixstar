@@ -1,7 +1,18 @@
 // headers - inputs - text
 .woocommerce-checkout {
-  clear: both;
   font-family: $primary-font;
+
+  .headers{
+    margin: 40px 0 40px 0;
+    h3{
+      margin: 0;
+      font-size: 2.8rem;
+      @media screen and (min-width: $break-tablet) {
+        font-size: 3.4rem;
+
+      }
+    }
+  }
   & h3,
   input,
   textarea,
