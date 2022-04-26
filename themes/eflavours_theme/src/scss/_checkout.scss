@@ -52,7 +52,10 @@
 .checkout.woocommerce-checkout{
   display: flex;
   flex-direction: column;
-
+  flex-wrap: wrap;
+  .woocommerce-NoticeGroup.woocommerce-NoticeGroup-checkout{
+    width: 100%;
+  }
   .col2-set{
     display: flex;
     flex-direction: column;
@@ -78,14 +81,16 @@
   @media screen and (min-width: $break-tablet) {
     flex-direction: row;
     justify-content: space-between;
-    margin: 0 -30px;
+    // margin: 0 -30px;
     .col2-set{
-      width: calc(50% - 30px);
-      margin: 0 30px;
+      // width: calc(50% - 30px);
+      // margin: 0 30px;
+      width: 46%;
     }
     #order_review{
-      width: calc(50% - 30px);
-      margin: 0 30px;
+      // width: calc(50% - 30px);
+      // margin: 0 30px;
+      width: 46%;
     }
   }
 }
