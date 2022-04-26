@@ -1,13 +1,21 @@
+.home .headers{
+  margin: 50px 0;
+
+  @media screen and (min-width: $break-phone) {
+    margin: 50px 0 70px 0;
+  }
+  @media screen and (min-width: $break-laptop) {
+    margin: 40px 0 70px 0;
+  }
+}
+
 .headers {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 50px 0;
+  margin: 30px 0;
   text-transform: uppercase;
   @media screen and (min-width: $break-phone) {
-    margin: 0px 0 30px 0;
-  }
-  @media screen and (min-width: $break-laptop) {
     margin: 0px 0 30px 0;
   }
 
@@ -19,8 +27,12 @@
   }
 }
 .archive .headers {
-  margin: 0px 0 30px 0;
+  margin: 30px 0;
 }
+
+
+
+
 //======
 //breadcrumb style
 //======
