@@ -2,17 +2,19 @@
 .woocommerce-checkout {
   font-family: $primary-font;
 
-  & h3,
-  input,
-  textarea,
-  label {
-    font-family: $primary-font;
-  }
-  h2, h3{
-    font-size: 2.4rem;
-    margin: 1em 0;
-    @media screen and (min-width: $break-tablet) {
-      font-size: 2.8rem;
+  form {
+    input,
+    textarea,
+    label {
+      font-family: $primary-font;
+    }
+    h2, h3{
+      font-family: $primary-font;
+      font-size: 2.4rem;
+      margin: 1em 0;
+      @media screen and (min-width: $break-tablet) {
+        font-size: 2.8rem;
+      }
     }
   }
   & textarea {
