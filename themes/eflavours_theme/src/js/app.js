@@ -161,7 +161,6 @@ $("#years").change(function () {
   $.ajax({
     url: ajax_object.ajax_url,
     data: data,
-    dataType : "json",
     type: "POST",
     success: function (data) {
       if (data) {
