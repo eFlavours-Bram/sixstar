@@ -19,3 +19,10 @@
     border-color: $blue;
   }
 }
+
+.product-categories{
+  margin-top: 50px;
+  @media screen and (min-width:$break-tablet) {
+    margin-top: 80px;
+  }
+}
