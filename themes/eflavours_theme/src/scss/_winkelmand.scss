@@ -151,7 +151,9 @@
     //total price and checkout button
   
     .cart-collaterals{
-
+      .cross-sells{
+        display: none;
+      }
       background: $offwhite;
       padding: 20px;
 
