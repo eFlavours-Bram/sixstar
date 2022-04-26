@@ -3,12 +3,13 @@
 get_header(); ?>
 
 <section class="breadcrumbs wrap">
-<?php echo do_shortcode("[breadcrumb]"); ?>
+  <?php echo do_shortcode("[breadcrumb]"); ?>
 </section>
-<section class="wrap">
+<section>
   <div class="headers">
     <h3>Our collections</h3>
   </div>
+
   <div class="banners">
     <?php
     $args = array(
@@ -43,7 +44,6 @@ get_header(); ?>
 
   </div>
 </section>
-
 <?php
 get_footer();
 ?>
