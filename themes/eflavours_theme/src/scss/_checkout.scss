@@ -127,33 +127,31 @@
     left: unset !important;
     display: block !important;
   }
- 
   .place-order{
     margin-top: 20px;
-    //place order button
-    #place_order {
-      background-color: $blue;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: $white;
-      border: 1px solid $blue;
-      transition: $transition;
-      text-align: center;
-      width: 100%;
-      max-width: 600px;
-      margin: 20px 0;
-      padding: 1em 2em;
-      font: inherit;
-      &:hover{
-        background-color: transparent;
-        color: $primary-color;
-        border-color: $primary-color;
-        transition: $transition;
-      }
-    }
   }
 }
-
+ //place order button
+ #place_order {
+  background-color: $blue;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: $white;
+  border: 1px solid $blue;
+  transition: $transition;
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px 0;
+  padding: 1em 2em;
+  font: inherit;
+  &:hover{
+    background-color: transparent;
+    color: $primary-color;
+    border-color: $primary-color;
+    transition: $transition;
+  }
+}
 
 // FORM
 
