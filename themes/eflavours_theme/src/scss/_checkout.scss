@@ -1,5 +1,5 @@
-
-.checkout.woocommerce-checkout {
+// headers - inputs - text
+.woocommerce-checkout {
   clear: both;
   font-family: $primary-font;
   & h3,
@@ -19,10 +19,8 @@
     resize: none;
     height: 143px !important;
   }
-}
 
-.woocommerce-checkout {
-
+  // style van dingen die ook andere woocommerce pages staat
   .woocommerce-info {
     display: none !important;
   }
@@ -51,10 +49,45 @@
   }
 }
 
+.checkout.woocommerce-checkout{
+  display: flex;
+  flex-direction: column;
+
+  .col2-set{
+    display: flex;
+    flex-direction: column;
+    .col-1{
+      order: 2;
+    }
+    .col-2{
+      order: 1;
+      display: flex;
+      flex-direction: column;
+      .woocommerce-shipping-fields{
+        order: -1;
+      }
+    }
+    
+  }
+  @media screen and (min-width: $break-tablet) {
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 0 -30px;
+    .col2-set{
+      width: calc(50% - 30px);
+      margin: 0 30px;
+    }
+    .order_review{
+      width: calc(50% - 30px);
+      margin: 0 30px;
+    }
+  }
+}
+
+
 
 
 .woocommerce-checkout-review-order .woocommerce-checkout-payment{
-
   .payment_title{
     top: unset !important;
     left: unset !important;
