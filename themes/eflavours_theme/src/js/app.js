@@ -164,7 +164,15 @@ $("#years").change(function () {
     dataType : "json",
     type: "POST",
     success: function (data) {
-      console.log(data.products);
+      if (data) {
+        window.location.href = data;
+      }
+        if (data.indexOf("https://") >= 0) {
+          window.location.href = data;	
+        } else {    
+              alert(data);	
+        }
+
     },
   });
 });
