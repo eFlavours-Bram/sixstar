@@ -14,6 +14,10 @@
     }
   }
   .shop_table.woocommerce-checkout-review-order-table{
+
+    padding: 20px 20px 10px 20px;
+    background-color: $offwhite;
+
     thead tr, tbody tr, tfoot tr{
       display: flex;
       justify-content: space-between;
@@ -23,14 +27,6 @@
     width: 100%;
     .cart-subtotal, .woocommerce-shipping-totals, .order-total{
     
-      // th{
-      //   text-align: left;
-      //   padding: 5px 0;
-      // }
-      // td{
-      //   text-align: right;
-      //   padding: 5px 0px 5px 20px;
-      // }
     }
   }
 
@@ -54,7 +50,6 @@
     margin: 1em 0;
     tbody,
     tfoot {
-      // font-size: 1.4rem;
       @media screen and (min-width: $break-tablet) {
         font-size: inherit;
       }
@@ -69,13 +64,24 @@
 
 //place order button
 #place_order {
-  margin: 0;
-  margin-top: 2em;
-  padding: 0.6em 2em 0.7em 2em;
-  font: inherit;
-  color: white;
   background-color: $blue;
-  border: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: $white;
+  border: 1px solid $blue;
+  transition: $transition;
+  width: 100%;
+  text-align: center;
+  max-width: 600px;
+  margin: 20px 0;
+  padding: 1em;
+  font: inherit;
+  &:hover{
+    background-color: transparent;
+    color: $primary-color;
+    border-color: $primary-color;
+    transition: $transition;
+  }
 }
 .msg-box {
   background-color: #f7f8f9;
