@@ -47,6 +47,29 @@
       margin-bottom: 0;
     }
   }
+
+  .wc_payment_methods.payment_methods {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 20px 0;
+    li {
+      height: auto;
+      line-height: 50px;
+      width: 50%;
+      position: relative;
+      padding-left: 50px;
+    }
+
+    .wc_payment_method img {
+      float: none !important;
+      height: 45px;
+      width: 40px;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
 }
 
 .checkout.woocommerce-checkout{
@@ -104,27 +127,7 @@
     left: unset !important;
     display: block !important;
   }
-  .wc_payment_methods.payment_methods {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    li {
-      height: auto;
-      line-height: 50px;
-      width: 50%;
-      position: relative;
-      padding-left: 50px;
-    }
-
-    .wc_payment_method img {
-      float: none !important;
-      height: 45px;
-      width: 40px;
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-  }
+ 
   .place-order{
     margin-top: 20px;
     //place order button
