@@ -8,23 +8,29 @@
   #ship-to-different-address{
     font-weight: 600;
     font-size: 1.6rem;
+    span{
+      display: inline-block;
+      margin-left: 5px;
+    }
   }
   .shop_table.woocommerce-checkout-review-order-table{
-
-    width: 100%;
-    .cart-subtotal, .woocommerce-shipping-totals, .order-total{
+    thead tr, tbody tr, tfoot tr{
       display: flex;
-      // align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
-      th{
-        text-align: left;
-        padding: 5px 0;
-      }
-      td{
-        text-align: right;
-        padding: 5px 0px 5px 20px;
-      }
+      width: 100%;
+    }
+    width: 100%;
+    .cart-subtotal, .woocommerce-shipping-totals, .order-total{
+    
+      // th{
+      //   text-align: left;
+      //   padding: 5px 0;
+      // }
+      // td{
+      //   text-align: right;
+      //   padding: 5px 0px 5px 20px;
+      // }
     }
   }
 
@@ -48,7 +54,7 @@
     margin: 1em 0;
     tbody,
     tfoot {
-      font-size: 1.4rem;
+      // font-size: 1.4rem;
       @media screen and (min-width: $break-tablet) {
         font-size: inherit;
       }
