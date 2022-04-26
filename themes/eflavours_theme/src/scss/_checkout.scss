@@ -23,6 +23,9 @@
 
 .woocommerce-checkout {
 
+  .woocommerce-info {
+    display: none !important;
+  }
   #ship-to-different-address{
     font-weight: 600;
     font-size: 1.6rem;
