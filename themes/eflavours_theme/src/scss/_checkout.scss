@@ -2,17 +2,6 @@
 .woocommerce-checkout {
   font-family: $primary-font;
 
-  .headers{
-    margin: 40px 0 40px 0;
-    h3{
-      margin: 0;
-      font-size: 2.8rem;
-      @media screen and (min-width: $break-tablet) {
-        font-size: 3.4rem;
-
-      }
-    }
-  }
   & h3,
   input,
   textarea,
@@ -225,7 +214,11 @@
     }
   }
 }
-
+ul.woocommerce-order-overview.woocommerce-thankyou-order-details{
+  li strong{
+    margin-left: 5px;
+  }
+}
 // van nicolas
 
 .woocommerce-checkout #order_review {
