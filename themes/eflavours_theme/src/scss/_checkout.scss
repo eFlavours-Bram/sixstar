@@ -64,7 +64,13 @@
       display: flex;
       flex-direction: column;
       .woocommerce-shipping-fields{
-        order: -1;
+        order: 3;
+      }
+      .order_review_heading{
+        order: 1;
+      }
+      .woocommerce-checkout-review-order-table{
+        order: 2;
       }
     }
     
