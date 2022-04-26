@@ -1,10 +1,27 @@
-.woocommerce-checkout {
+
+.checkout.woocommerce-checkout {
+  clear: both;
+  font-family: $primary-font;
+  & h3,
+  input,
+  textarea,
+  label {
+    font-family: $primary-font;
+  }
   h2, h3{
     font-size: 2.4rem;
+    margin: 1em 0;
     @media screen and (min-width: $break-tablet) {
       font-size: 2.8rem;
     }
   }
+  & textarea {
+    resize: none;
+    height: 143px !important;
+  }
+}
+.woocommerce-checkout {
+
   #ship-to-different-address{
     font-weight: 600;
     font-size: 1.6rem;
@@ -14,53 +31,22 @@
     }
   }
   .shop_table.woocommerce-checkout-review-order-table{
-
     padding: 20px 20px 10px 20px;
     background-color: $offwhite;
-
+    width: 100%;
     thead tr, tbody tr, tfoot tr{
       display: flex;
       justify-content: space-between;
       margin-bottom: 10px;
       width: 100%;
     }
-    width: 100%;
-    .cart-subtotal, .woocommerce-shipping-totals, .order-total{
-    
+    tbody tr{
+      margin-bottom: 0;
     }
   }
 
-  .woocommerce > * {
-    margin-bottom: 30px;
-  }
-  .checkout > * {
-    margin-bottom: 30px;
-  }
-  @media screen and (min-width: $break-tablet) {
-    .woocommerce > * {
-      margin-bottom: 50px;
-    }
-    .checkout > * {
-      margin-bottom: 50px;
-    }
-  }
 }
-.woocommerce-checkout-review-order {
-  &-table {
-    margin: 1em 0;
-    tbody,
-    tfoot {
-      @media screen and (min-width: $break-tablet) {
-        font-size: inherit;
-      }
-    }
-  }
-}
-.woocommerce-checkout-payment {
-  & > * {
-    margin: 1em 0;
-  }
-}
+
 
 //place order button
 #place_order {
@@ -70,11 +56,11 @@
   color: $white;
   border: 1px solid $blue;
   transition: $transition;
-  width: 100%;
   text-align: center;
-  max-width: 600px;
+  // width: 100%;
+  // max-width: 600px;
   margin: 20px 0;
-  padding: 1em;
+  padding: 1em 2em;
   font: inherit;
   &:hover{
     background-color: transparent;
@@ -94,22 +80,6 @@
   }
 }
 
-.billing-adres {
-  margin: 50px 0;
-  a {
-  }
-  p {
-    margin-bottom: 0.5em;
-  }
-  img {
-    margin-right: 5px;
-  }
-}
-
-.woocommerce .checkout {
-  clear: both;
-}
-
 .woocommerce form .form-row input.input-text,
 .woocommerce form .form-row textarea {
   background-color: #f7f7f7;
@@ -119,6 +89,14 @@
   color: #787878;
   height: 50px;
   font-family: $primary-font;
+  font-size: 1.6rem;
+}
+
+
+.input-text {
+  height: 35px;
+  min-width: 160px;
+  font-family: $primary-font;
 }
 
 .coupon-btn {
@@ -126,12 +104,6 @@
   padding: 15px;
   margin-bottom: 5rem;
   border-left: 4px solid $blue;
-}
-
-.input-text {
-  height: 35px;
-  min-width: 160px;
-  font-family: $primary-font;
 }
 
 .input-text#coupon_code {
@@ -146,71 +118,54 @@
   font-weight: 600;
 }
 
-.checkout.woocommerce-checkout {
-  font-family: $primary-font;
-  & h3,
-  input,
-  textarea,
-  label {
-    font-family: $primary-font;
-  }
-  h3 {
-    margin-bottom: 1em;
-  }
 
-  & textarea {
-    resize: none;
-    height: 143px !important;
-  }
-}
-
-.wc_payment_method img {
-  float: left !important;
-  height: 50px;
-  width: 50px;
-  margin: 0 20px !important;
-}
+// .wc_payment_method img {
+//   float: left !important;
+//   height: 40px;
+//   width: 40px;
+//   margin: 0 20px !important;
+// }
 
 .woocommerce-notice {
   margin-bottom: 2rem;
 }
 
-.woocommerce .col2-set,
-.woocommerce-page .col2-set {
-  width: 100%;
-}
-.woocommerce .col2-set .col-1,
-.woocommerce-page .col2-set .col-1 {
-  @media screen and (min-width: $break-tablet) {
-    float: left;
-    width: 48%;
-  }
-}
-.woocommerce form .form-row {
-  padding: 3px;
-  margin: 0 0 6px;
-}
-.woocommerce form .form-row-first,
-.woocommerce-page form .form-row-first {
-  @media screen and (min-width: $break-tablet) {
-    float: left;
-  }
-}
-.woocommerce form .form-row-first,
-.woocommerce form .form-row-last,
-.woocommerce-page form .form-row-first,
-.woocommerce-page form .form-row-last {
-  @media screen and (min-width: $break-tablet) {
-    width: 47%;
-    overflow: visible;
-  }
-}
-.woocommerce form .form-row-last,
-.woocommerce-page form .form-row-last {
-  @media screen and (min-width: $break-tablet) {
-    float: right;
-  }
-}
+// .woocommerce .col2-set,
+// .woocommerce-page .col2-set {
+//   width: 100%;
+// }
+// .woocommerce .col2-set .col-1,
+// .woocommerce-page .col2-set .col-1 {
+//   @media screen and (min-width: $break-tablet) {
+//     float: left;
+//     width: 48%;
+//   }
+// }
+// .woocommerce form .form-row {
+//   padding: 3px;
+//   margin: 0 0 6px;
+// }
+// .woocommerce form .form-row-first,
+// .woocommerce-page form .form-row-first {
+//   @media screen and (min-width: $break-tablet) {
+//     float: left;
+//   }
+// }
+// .woocommerce form .form-row-first,
+// .woocommerce form .form-row-last,
+// .woocommerce-page form .form-row-first,
+// .woocommerce-page form .form-row-last {
+//   @media screen and (min-width: $break-tablet) {
+//     width: 47%;
+//     overflow: visible;
+//   }
+// }
+// .woocommerce form .form-row-last,
+// .woocommerce-page form .form-row-last {
+//   @media screen and (min-width: $break-tablet) {
+//     float: right;
+//   }
+// }
 
 .woocommerce form .form-row label {
   line-height: 2;
@@ -238,21 +193,21 @@
   line-height: normal;
 }
 
-#add_payment_method .checkout .col-2 .notes,
-.woocommerce-cart .checkout .col-2 .notes,
-.woocommerce-checkout .checkout .col-2 .notes {
-  @media screen and (min-width: $break-tablet) {
-    clear: left;
-  }
-}
+// #add_payment_method .checkout .col-2 .notes,
+// .woocommerce-cart .checkout .col-2 .notes,
+// .woocommerce-checkout .checkout .col-2 .notes {
+//   @media screen and (min-width: $break-tablet) {
+//     clear: left;
+//   }
+// }
 
-.woocommerce .col2-set .col-2,
-.woocommerce-page .col2-set .col-2 {
-  @media screen and (min-width: $break-tablet) {
-    float: right;
-    width: 48%;
-  }
-}
+// .woocommerce .col2-set .col-2,
+// .woocommerce-page .col2-set .col-2 {
+//   @media screen and (min-width: $break-tablet) {
+//     float: right;
+//     width: 48%;
+//   }
+// }
 
 .woocommerce #order_review_heading {
   clear: both;
@@ -261,10 +216,12 @@
 
 .wc_payment_methods.payment_methods {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   li {
     height: auto;
     line-height: 50px;
+    width: 50%;
   }
 }
 

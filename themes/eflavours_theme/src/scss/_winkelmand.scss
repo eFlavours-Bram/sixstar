@@ -58,7 +58,7 @@ input[type='number']::-webkit-outer-spin-button {
     // ITEMS table
     .woocommerce-cart-form{
 
-      // background: $offwhite;
+      //background: $offwhite;
       padding: 20px;
 
       .shop_table{
@@ -78,7 +78,7 @@ input[type='number']::-webkit-outer-spin-button {
         "thumbnail p-name ."
         "thumbnail p-remove subtotal";
         grid-template-columns: 1fr 2fr 1fr;
-        padding: 10px 0;
+        padding: 20px 0;
         border-bottom: 1px solid #000;
         gap: 10px;
         // .product-remove, .product-thumbnail, .product-name, .product-price, .product-quantity, .product-subtotal{
