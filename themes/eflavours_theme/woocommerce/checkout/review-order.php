@@ -21,6 +21,7 @@ defined('ABSPATH') || exit;
 <!-- "order_review_heading" later added -->
 <!-- double prints -->
 <!-- -- -->
+<h3>Review Order</h3>
 <table class="shop_table woocommerce-checkout-review-order-table">
 	<thead>
 		<tr>
