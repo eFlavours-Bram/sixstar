@@ -42,12 +42,12 @@
     }
     @media screen and (min-width: $break-phone) {
       .kijker {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1fr 1fr;
       }
     }
     @media screen and (min-width: $break-tablet) {
       .kijker {
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
       }
     }
   }

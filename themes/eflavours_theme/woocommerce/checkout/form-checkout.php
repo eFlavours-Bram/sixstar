@@ -75,7 +75,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 				<!-- ---- -->
 			</div>
 
-			<!-- deleted col-2 do_action('woocommerce_checkout_shipping'); -->
+			<!-- deleted col-2 do_action'woocommerce_checkout_shipping'; -->
 
 			<!-- ---- -->
 		</div>
