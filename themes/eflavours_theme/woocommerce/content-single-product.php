@@ -104,11 +104,7 @@ if ( post_password_required() ) {
     </div>
 </section>
 <section class="wrap sec-margin">
-    <?php if ( $upsells ) : ?>
-      <?php echo wc_get_template( 'single-product/up-sells.php' );  ?>
-    <?php else : ?>
-      <?php echo woocommerce_output_related_products(); ?>
-    <?php endif; ?>
+    <?php do_action( 'woocommerce_after_single_product_summary' ); ?>
 </section>
 <?php if (get_field('show_size_guide')):?>
 <div class="modal">
