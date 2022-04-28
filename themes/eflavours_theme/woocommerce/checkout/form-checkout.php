@@ -84,6 +84,8 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 
 	<?php endif; ?>
 
+	<h3>Order Review</h3>
+
 	<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
 
 	<?php do_action('woocommerce_checkout_before_order_review'); ?>
