@@ -19,7 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
- if ( $related_products ) : ?>
+if ($upsells) {
+	echo 'test';
+}
+
+else if ( $related_products ) : ?>
 
 	<section class="related products">
 
