@@ -71,16 +71,28 @@
 .filter-item.text.level-1 > a {
   position: relative;
   &::before {
-    content: ' - ';
+    content: '';
   }
 }
 .filter-item.text.level-1 .level-1 > a {
   position: relative;
   &::before {
-    content: ' - - ';
+    content: '';
   }
 }
 
+.filter-items.filter-text.level-1{
+  position: relative;
+  &::before{
+    content: " ";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 15px;
+    background-color: $offwhite;
+
+  }
+}
 .kijker .yith-wcan-filters-opener{
   display: none;
   }
