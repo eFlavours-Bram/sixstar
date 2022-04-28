@@ -105,7 +105,7 @@ if ( post_password_required() ) {
 </section>
 <section class="wrap sec-margin">
     <?php if ( $upsells ) : ?>
-      <?php echo woocommerce_upsell_display($limit = '4'); ?>
+      <?php echo wc_get_template( 'single-product/up-sells.php' );  ?>
     <?php else : ?>
       <?php echo woocommerce_output_related_products(); ?>
     <?php endif; ?>
