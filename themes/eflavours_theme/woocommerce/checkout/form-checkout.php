@@ -88,9 +88,11 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 	<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
 
 	<?php do_action('woocommerce_checkout_before_order_review'); ?>
-	<h3>Review Order</h3>
-	<div id="order_review" class="woocommerce-checkout-review-order">
-		<?php do_action('woocommerce_checkout_order_review'); ?>
+	<div>
+		<h3>Review Order</h3>
+		<div id="order_review" class="woocommerce-checkout-review-order">
+			<?php do_action('woocommerce_checkout_order_review'); ?>
+		</div>
 	</div>
 
 	<?php do_action('woocommerce_checkout_after_order_review'); ?>
