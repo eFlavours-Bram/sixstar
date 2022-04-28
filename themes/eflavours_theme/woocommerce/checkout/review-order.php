@@ -19,7 +19,7 @@
 defined('ABSPATH') || exit;
 ?>
 <!-- "order_review_heading" later added -->
-<h3 id="order_review_heading"><?php esc_html_e('Your order', 'woocommerce'); ?></h3>
+<!-- double prints -->
 <!-- -- -->
 <table class="shop_table woocommerce-checkout-review-order-table">
 	<thead>
