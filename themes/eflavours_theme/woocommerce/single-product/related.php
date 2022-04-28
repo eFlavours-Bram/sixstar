@@ -19,9 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ($upsells) {
-	echo 'test';
-}
+if ($upsells) :
+
+	echo ' test';
 
 else if ( $related_products ) : ?>
 
