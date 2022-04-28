@@ -104,6 +104,7 @@ if ( post_password_required() ) {
     </div>
 </section>
 <section class="wrap sec-margin">
+<?php echo woocommerce_upsell_display(); ?> 
       <?php echo woocommerce_output_related_products(); ?>
 </section>
 <?php if (get_field('show_size_guide')):?>
