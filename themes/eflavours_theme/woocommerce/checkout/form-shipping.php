@@ -20,7 +20,7 @@
 defined('ABSPATH') || exit;
 ?>
 
-<!-- andere container zet -->
+<!-- ik heb "woocommerce-shipping-fields" form-checkout.php gezet   -->
 <div class="woocommerce-shipping-fields">
 	<?php if (true === WC()->cart->needs_shipping_address()) : ?>
 
@@ -51,7 +51,7 @@ defined('ABSPATH') || exit;
 	<?php endif; ?>
 </div>
 
-<!-- andere container zet -->
+<!-- ik heb dit stuk review-order.php gezet -->
 <h3 id="order_review_heading"><?php esc_html_e('Your order', 'woocommerce'); ?></h3>
 <table class="shop_table woocommerce-checkout-review-order-table">
 
