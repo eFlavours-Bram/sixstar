@@ -81,6 +81,9 @@
   }
 }
 
+.yith-wcan-filters .yith-wcan-filter .filter-items.level-0 ul {
+  padding-left: 20px !important;
+}
 .filter-items.filter-text.level-1{
   position: relative;
   &::before{
@@ -88,9 +91,14 @@
     position: absolute;
     top: 0;
     bottom: 0;
+    left: 0;
     width: 15px;
+    background-color: #e3e3e3;
+  }
+}
+.filter-items.filter-text.level-1 .filter-items.filter-text.level-1{
+  &::before{
     background-color: $offwhite;
-
   }
 }
 .kijker .yith-wcan-filters-opener{
