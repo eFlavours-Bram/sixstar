@@ -19,19 +19,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ($upsells) : ?>
+if ( $upsells ) : ?>
 
-<section class="related products">
-
+	<section class="up-sells upsells products">
 		<?php
-		$heading = apply_filters( 'woocommerce_product_related_products_heading', __( 'Related products', 'woocommerce' ) );
+		$heading = apply_filters( 'woocommerce_product_upsells_products_heading', __( 'You may also like&hellip;', 'woocommerce' ) );
 
 		if ( $heading ) :
 			?>
-			<h2 class="mb-4"><?php echo esc_html( $heading ); ?></h2>
+			<h2><?php echo esc_html( $heading ); ?></h2>
 		<?php endif; ?>
-		<div class="kijker">
-			<?php woocommerce_product_loop_start(); ?>
+
+		<?php woocommerce_product_loop_start(); ?>
 
 			<?php foreach ( $upsells as $upsell ) : ?>
 
@@ -45,12 +44,12 @@ if ($upsells) : ?>
 
 			<?php endforeach; ?>
 
+		<?php woocommerce_product_loop_end(); ?>
 
-			<?php woocommerce_product_loop_end(); ?>
-		</div>
 	</section>
 
-<?php else if ( $related_products ) : ?>
+	<?php
+ else if ( $related_products ) : ?>
 
 	<section class="related products">
 
