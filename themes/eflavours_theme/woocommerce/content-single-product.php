@@ -64,7 +64,8 @@ if ( post_password_required() ) {
              */
             wc_get_template( 'single-product/title.php' ); 
             wc_get_template( 'single-product/meta.php' ); 
-            wc_get_template( 'single-product/short-description.php' ); 
+            wc_get_template( 'single-product/short-description.php' );
+            wc_get_template( 'single-product/motors.php' );
             wc_get_template( 'single-product/price.php' ); 
             do_action( 'woocommerce_' . $product->get_type() . '_add_to_cart' );  
             //do_action( 'woocommerce_single_product_summary' );
