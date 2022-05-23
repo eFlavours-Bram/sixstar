@@ -26,3 +26,9 @@
     margin-top: 80px;
   }
 }
+
+.parts-finder .filter-parts select option:not(:first-child){
+  color:#000 !important;
+}
+
+.stock.in-stock {color: #67BC54;}
