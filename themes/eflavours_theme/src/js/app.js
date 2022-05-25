@@ -80,6 +80,18 @@ $(document).ready(function () {
 });
 
 $(document).ready(function () {
+  $('#show-moto').click(function () {
+    if ($('.motorcycles').hasClass('open')) {
+      $('.motorcycles').removeClass('open');
+      $(this).innerHTML('Show all');
+    }else{
+      $('.motorcycles').addClass('open');
+      $(this).innerHTML('Hide some');
+    }
+  });
+});
+
+$(document).ready(function () {
   $('.archive .sidebar_menu > li b').click(function (e) {
     e.preventDefault();
     $('.sidebar_submenu').toggleClass('open');
