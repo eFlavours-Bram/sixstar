@@ -65,7 +65,15 @@ if ( post_password_required() ) {
             wc_get_template( 'single-product/title.php' ); 
             wc_get_template( 'single-product/meta.php' ); 
             wc_get_template( 'single-product/short-description.php' );
-            wc_get_template( 'single-product/motors.php' );
+            $pid = $product->get_id();
+            $terms = get_field('product_related_motorcycle');
+            if ($terms) :
+            echo '<div class="motorcycles">';
+                foreach ($terms as $term) :
+                    echo '<p class="motorcycle">'.get_the_title( $term ).'</p>';
+                endforeach;
+            echo '</div>';
+            endif;
             wc_get_template( 'single-product/price.php' ); 
             do_action( 'woocommerce_' . $product->get_type() . '_add_to_cart' );  
             //do_action( 'woocommerce_single_product_summary' );
