@@ -2586,6 +2586,7 @@ table.variations td {
 
 .woocommerce-product-details__short-description {
   margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 
 .size_modal_btn {
@@ -2626,6 +2627,18 @@ table.variations td {
   color: #FFF;
   cursor: pointer;
   font-weight: bolder;
+}
+.motorcycles{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-size: 1.3rem;
+  max-height: 150px;
+  overflow: hidden;
+  transition: all 400ms ease;
+}
+
+.motorcycles.open{
+  max-height: auto;
 }
 
 .woocommerce-page .headers {
