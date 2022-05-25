@@ -2646,7 +2646,7 @@ table.variations td {
   background: linear-gradient(0deg, white 6%, transparent);
   transition: all 400ms ease;
 }
-.motorcycles::after.open{
+.motorcycles.open::after{
   height: 0;
 }
 

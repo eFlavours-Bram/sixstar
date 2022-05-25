@@ -390,13 +390,13 @@ table.variations {
     bottom: 0;
     background: linear-gradient(0deg, white 6%, transparent);
     transition: all 400ms ease;
-    &.open{
-      height: 0;
-    }
   }
 
   &.open{
     max-height: 150%;
+    &::after{
+      height: 0;
+    }
   }
   @media all and (max-width:$break-tablet) {
     grid-template-columns: repeat(2, 1fr);
