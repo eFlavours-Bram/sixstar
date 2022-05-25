@@ -385,8 +385,14 @@ table.variations {
   &.open{
     max-height: 150%;
   }
+  @media all and (max-width:$break-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 #show-moto{
   display: block;
   text-align: center;
+  @media all and (max-width:$break-tablet) {
+    text-align: start;
+  }
 }

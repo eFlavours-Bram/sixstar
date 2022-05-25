@@ -2641,6 +2641,15 @@ table.variations td {
   max-height: 100%;
 }
 
+@media all and (max-width: 980px) {
+  .motorcycles{
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #show-moto{
+    text-align: start;
+  }
+}
+
 #show-moto{
   display: block;
   text-align: center;
