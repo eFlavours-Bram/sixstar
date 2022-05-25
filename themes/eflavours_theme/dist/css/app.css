@@ -2638,7 +2638,12 @@ table.variations td {
 }
 
 .motorcycles.open{
-  max-height: auto;
+  max-height: 100%;
+}
+
+#show-moto{
+  display: block;
+  text-align: center;
 }
 
 .woocommerce-page .headers {

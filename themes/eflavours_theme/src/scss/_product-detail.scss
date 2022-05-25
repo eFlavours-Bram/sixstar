@@ -383,6 +383,10 @@ table.variations {
   transition: $transition;
 
   &.open{
-    max-height: auto;
+    max-height: 150%;
   }
+}
+#show-moto{
+  display: block;
+  text-align: center;
 }
