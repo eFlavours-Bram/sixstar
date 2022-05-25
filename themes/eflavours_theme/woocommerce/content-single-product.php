@@ -73,7 +73,7 @@ if ( post_password_required() ) {
                     echo '<p class="motorcycle">'.get_the_title( $term ).'</p>';
                 endforeach;
             echo '</div>';
-            echo '<div id="show-moto" class="button">Show all</div>';
+            echo '<div id="show-moto"><div class="button">Show all</div></div>';
             endif;
             wc_get_template( 'single-product/price.php' ); 
             do_action( 'woocommerce_' . $product->get_type() . '_add_to_cart' );  

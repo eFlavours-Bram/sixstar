@@ -83,10 +83,10 @@ $(document).ready(function () {
   $('#show-moto').click(function () {
     if ($('.motorcycles').hasClass('open')) {
       $('.motorcycles').removeClass('open');
-      $(this).innerHTML('Show all');
+      $('#show-moto').innerHTML('Show all');
     }else{
       $('.motorcycles').addClass('open');
-      $(this).innerHTML('Hide some');
+      $('#show-moto').innerHTML('Hide some');
     }
   });
 });
