@@ -5318,13 +5318,13 @@ jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).ready(function () {
   });
 });
 jquery__WEBPACK_IMPORTED_MODULE_0___default()(document).ready(function () {
-  jquery__WEBPACK_IMPORTED_MODULE_0___default()('#show-moto').click(function () {
+  jquery__WEBPACK_IMPORTED_MODULE_0___default()('#show-moto .btn').click(function () {
     if (jquery__WEBPACK_IMPORTED_MODULE_0___default()('.motorcycles').hasClass('open')) {
       jquery__WEBPACK_IMPORTED_MODULE_0___default()('.motorcycles').removeClass('open');
-      jquery__WEBPACK_IMPORTED_MODULE_0___default()('#show-moto').text('Show all');
+      jquery__WEBPACK_IMPORTED_MODULE_0___default()('#show-moto .btn').text('Show all');
     } else {
       jquery__WEBPACK_IMPORTED_MODULE_0___default()('.motorcycles').addClass('open');
-      jquery__WEBPACK_IMPORTED_MODULE_0___default()('#show-moto').text('Hide some');
+      jquery__WEBPACK_IMPORTED_MODULE_0___default()('#show-moto .btn').text('Hide some');
     }
   });
 });

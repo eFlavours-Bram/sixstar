@@ -80,13 +80,13 @@ $(document).ready(function () {
 });
 
 $(document).ready(function () {
-  $('#show-moto').click(function () {
+  $('#show-moto .btn').click(function () {
     if ($('.motorcycles').hasClass('open')) {
       $('.motorcycles').removeClass('open');
-      $('#show-moto').text('Show all');
+      $('#show-moto .btn').text('Show all');
     }else{
       $('.motorcycles').addClass('open');
-      $('#show-moto').text('Hide some');
+      $('#show-moto .btn').text('Hide some');
     }
   });
 });
