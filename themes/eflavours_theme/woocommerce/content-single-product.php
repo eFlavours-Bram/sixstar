@@ -93,24 +93,7 @@ if ( post_password_required() ) {
       <p class="product-detail-header">Size Guide</p>
       <img class="size_modal_btn" src="<?php echo the_field('image_size_guide') ?>" alt="" />
     <?php endif; ?>
-    <p class="product-detail-header">Shipping</p>
-    <ul>
-      <li>Ordered before 23:59, delivered tomorrow for free</li>
-      <li>2 year warranty on your abdominal trainer</li>
-      <li>Free exchange within 30 days</li>
-    </ul>
-    <div class="shipping">
-      <p class="product-detail-header">
-        Shipping is free if your order fits specs below:
-      </p>
-      <div>
-        <ul>
-          <li><span>Benelux</span> <span> > </span> <span> €99</span></li>
-          <li><span>EUROPE</span> <span> > </span> <span> €199</span></li>
-          <li><span>world</span> <span> > </span> <span> €499</span></li>
-        </ul>
-      </div>
-    </div>
+      <?php echo get_field('right_shipping', 'options') ?>
     </div>
 </section>
 <section class="wrap sec-margin">
