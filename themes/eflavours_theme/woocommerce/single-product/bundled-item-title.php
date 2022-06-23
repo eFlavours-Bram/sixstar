@@ -23,7 +23,7 @@ if ( $title === '' ) {
 }
 
 ?><h4 class="bundled_product_title product_title"><?php
-		$title = $permalink ? apply_filters( 'woocommerce_bundled_item_link_html', '<span class="bundled_product_title_inner"><a class="bundled_product_permalink" href="' . $permalink . '" target="_blank" aria-label="' . __( 'View product', 'woocommerce-product-bundles' ) . '">' . WC_PB_Helpers::format_product_shop_title( $title, $quantity, '', $title_suffix ) . '</a></span>', $bundled_item, $bundle ) : '<span class="bundled_product_title_inner">'. WC_PB_Helpers::format_product_shop_title( $title, $quantity, '', $title_suffix ) . '</span>';
-		$link  = $permalink ? apply_filters( 'woocommerce_bundled_item_link_html', ' <span class="bundled_product_title_link"><a class="btn-bundle" href="' . $permalink . '" target="_blank" aria-label="' . __( 'View product', 'woocommerce-product-bundles' ) . '">View product</a></span>', $bundled_item, $bundle ) : '';
+		$title = $permalink ? apply_filters( 'woocommerce_bundled_item_link_html', '<span class="bundled_product_title_inner"><a class="bundled_product_permalink" href="' . $permalink . '" target="_blank" aria-label="' . __( 'View product', 'woocommerce-product-bundles' ) . '">' . WC_PB_Helpers::format_product_shop_title( $title, $quantity, '', $title_suffix ) . '</a></span>', $bundled_item, $bundle ) : '';
+		$link  = $permalink ? apply_filters( 'woocommerce_bundled_item_link_html', ' <span class="bundled_product_title_link"><a class="bundled_product_permalink" href="' . $permalink . '" target="_blank" aria-label="' . __( 'View product', 'woocommerce-product-bundles' ) . '"></a></span>', $bundled_item, $bundle ) : '';
 		echo $title . $link;
 ?></h4>
