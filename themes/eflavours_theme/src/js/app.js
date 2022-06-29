@@ -99,6 +99,22 @@ $(document).ready(function () {
   });
 });
 
+$(document).ready(function () {
+  const max = $(".input-text.qty").attr("max");
+  $(".input-text.qty").on("change", function () {
+    var val = $(".input-text.qty").val();
+    //console.log(max, val);
+    if (val >= max) {
+      console.log('less or even');
+      $(".checkout-button").removeClass("disabled");
+    } else {
+      console.log('more');
+      $(".checkout-button").addClass("disabled");
+    }
+  });
+});
+
+
 $("#brands").change(function () {
   var brands = $("#brands").val();
   var types = $("#types select").val();
