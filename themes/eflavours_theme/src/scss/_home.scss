@@ -75,6 +75,11 @@
   align-items: center;
 }
 
+.breadcrumb-container ol {
+  display: flex !important;
+  padding-inline-start: 0;
+}
+
 // .archive .breadcrumb-container {
 //   margin: 0 !important;
 // }
