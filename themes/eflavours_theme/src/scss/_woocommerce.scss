@@ -1,7 +1,8 @@
-.woocommerce-page{
-  .headers{
+.woocommerce-page {
+  .headers {
     margin: 0px 0 30px 0;
-    h3, h2{
+    h3,
+    h2 {
       margin: 0;
       font-size: 2.8rem;
       line-height: 1.2;
@@ -11,8 +12,10 @@
     }
   }
 }
-div.woocommerce, section.woocommerce{
-  h2, h3{
+div.woocommerce,
+section.woocommerce {
+  h2,
+  h3 {
     font-family: $primary-font;
     font-size: 2.4rem;
     margin: 1em 0;
@@ -118,8 +121,8 @@ button,
     font: inherit;
     font-weight: 500;
   }
-  .nf-form-content input[type='button'] {
-    font-family: 'fixturemedium', sans-serif;
+  .nf-form-content input[type="button"] {
+    font-family: "fixturemedium", sans-serif;
     font-size: inherit;
     height: unset;
   }
@@ -133,7 +136,6 @@ button,
 
 // van nicolas
 
-
 // van winkelmand and checkout
 
 .msg-box {
@@ -146,7 +148,6 @@ button,
     text-decoration: underline;
   }
 }
-
 
 .coupon-btn {
   background-color: #f7f7f7;
@@ -167,14 +168,24 @@ button,
   font-weight: 600;
 }
 
-
 .woocommerce-notice {
   margin-bottom: 2rem;
 }
 
-input[type='number']::-webkit-inner-spin-button,
-input[type='number']::-webkit-outer-spin-button {
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none !important;
   appearance: none !important;
   margin: 0;
+}
+
+.bundle_data {
+  .bundle_availability {
+    display: none;
+  }
+  .bundle_button {
+    .stock {
+      display: none;
+    }
+  }
 }
