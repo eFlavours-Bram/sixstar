@@ -38,6 +38,23 @@
         max-height: 500px;
       }
     }
+
+    .woocommerce-product-gallery__image{
+      text-align: center;
+      .img.wp-post-image{
+        padding: 20px;
+        border: 1px solid #E0E0E0;
+        border-radius: 7px;
+      }
+    }
+    
+    .ol{
+      list-style-type: none;
+      display: flex;
+      gap: 7px;
+      padding-inline-start: 0;
+      margin-top: 10px;
+    }
     .loop-img-cont {
       // display: flex;
       // margin: 5px -5px;

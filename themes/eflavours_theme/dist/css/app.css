@@ -2324,6 +2324,22 @@ p {
   height: unset;
   max-height: 500px;
 }
+.product-fotos .woocommerce-product-gallery__image {
+  text-align: center;
+}
+.product-fotos .woocommerce-product-gallery__image .img.wp-post-image {
+  padding: 20px;
+        border: 1px solid #E0E0E0;
+        border-radius: 7px;
+}
+.product-fotos ol {
+  list-style-type: none;
+      display: flex;
+      gap: 7px;
+      padding-inline-start: 0;
+      margin-top: 10px;
+}
+
 @media screen and (min-width: 980px) {
   .product-fotos .current-img-cont {
     min-height: 550px;
