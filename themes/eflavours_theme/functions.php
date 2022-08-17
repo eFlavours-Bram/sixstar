@@ -687,4 +687,14 @@ function my_hide_shipping_when_free_is_available( $rates ) {
 }
 add_filter( 'woocommerce_package_rates', 'my_hide_shipping_when_free_is_available', 100 );
 
+add_action( 'get_product_thumbnails', 'show_product_thumbnails', 20 );
 
+if ( ! function_exists( 'show_product_thumbnails' ) ) {
+
+	/**
+	 * Output the product thumbnails.
+	 */
+	function show_product_thumbnails() {
+		wc_get_template( 'single-product/product-thumbnails.php' );
+	}
+}
