@@ -695,6 +695,6 @@ if ( ! function_exists( 'show_product_thumbnails' ) ) {
 	 * Output the product thumbnails.
 	 */
 	function show_product_thumbnails() {
-		wc_get_template( 'single-product/product-thumbnails.php' );
+		wc_get_template( 'single-product/product-thumbnails-nolightbox.php' );
 	}
 }
