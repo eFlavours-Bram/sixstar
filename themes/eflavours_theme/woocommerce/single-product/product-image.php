@@ -48,7 +48,7 @@ $wrapper_classes   = apply_filters('woocommerce_single_product_image_gallery_cla
 
 		if (has_post_thumbnail()) {
 			echo '<div data-thumb="' . get_the_post_thumbnail_url($post->ID, 'shop_thumbnail') . '" class="slick-for current-img-cont">';
-			echo '<a href="'.get_the_post_thumbnail_url($post->ID).'" data-lightbox="product">'.get_the_post_thumbnail($post->ID, 'shop_single', $attributes).'</a>';
+			echo '<a href="'.get_the_post_thumbnail_url($post->ID, 'full').'" data-lightbox="product">'.get_the_post_thumbnail($post->ID, 'shop_single', $attributes).'</a>';
 				  do_action('woocommerce_product_thumbnails');
 			echo '</div>';
 		} else {
