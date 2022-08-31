@@ -662,9 +662,54 @@ function set_tax_partsfinder( $post_id, $post, $update ) {
 				wp_set_object_terms( $post_id, 'moto_'.$moto, 'partsfinder', true );
 			}
 		endif;
-		
-    }	
+	}
 }
+
+function show_editor_message($messages)
+{
+    global $post;
+	if ( 'motorcycle' == $post->post_type ) {
+		$update = FALSE;
+		$brands = wp_get_post_terms($post->ID, 'brands', array('fields' => 'ids'));
+		$type = wp_get_post_terms($post->ID, 'type', array('fields' => 'ids'));
+		$bouwjaar = wp_get_post_terms($post->ID, 'bouwjaar', array('fields' => 'ids'));
+		$args = array(
+			'post_type' => 'motorcycle',
+			'post_status' => array('publish', 'pending', 'draft', 'auto-draft', 'future', 'private', 'inherit'),
+			'tax_query' => array(
+				'relation' => 'AND',
+				array(
+					'taxonomy' => 'brands',
+					'terms'    => $brands,
+				),
+				array(
+					'taxonomy' => 'type',
+					'terms'    => $type
+				), 
+				array(
+					'taxonomy' => 'bouwjaar',
+					'terms'    => $bouwjaar,
+				),                                                          
+			),
+		);
+		$query = new WP_Query( $args );
+		if ($query->found_posts > 1) {
+			$update = TRUE;
+		}
+		wp_reset_postdata();
+		if ($update) {
+			$error_message = 'There is already a Motorcycle with the same Brand, Type and Construction Year';
+			add_settings_error('duplicate_motorcycle', '', $error_message, 'error');
+			settings_errors( 'duplicate_motorcycle' );
+			$post->post_status = 'trash';
+			wp_update_post($post);
+			return;
+		}
+		return $messages;
+	}
+}
+add_action('post_updated_messages', 'show_editor_message');
+
 
 //show only free shipping
 
