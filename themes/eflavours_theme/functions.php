@@ -326,10 +326,10 @@ function taxonomy_function()
 		'labels'                     => $labels,
 		'hierarchical'               => true,
 		'public'                     => true,
-		'show_ui'                    => true,
-		'show_admin_column'          => true,
-		'show_in_nav_menus'          => true,
-		'show_tagcloud'              => true,
+		'show_ui'                    => false,
+		'show_admin_column'          => false,
+		'show_in_nav_menus'          => false,
+		'show_tagcloud'              => false,
 		'rewrite'            		 => array( 'slug' => 'partsfinder' ),
 	);
 	register_taxonomy('partsfinder', 'product', $args);	
@@ -455,24 +455,6 @@ add_action("wp_ajax_filter_parts_brands", "filter_parts_brands");
 function filter_parts_brands()
 {
 	$brands = $_POST['brands'];
-	$types = $_POST['types'];
-	$years = $_POST['years'];
-	$type_array = '';
-	$year_array = '';
-	if ($types != "" ) {
-		$type_array = array(
-			'taxonomy' => 'type',
-			'field' => 'slug',
-			'terms' => $types
-		);
-	}
-	if ($years != "" ) {
-		$year_array = array(
-			'taxonomy' => 'type',
-			'field' => 'slug',
-			'terms' => $years
-		);
-	}
 	$response['types'] = [];
 	$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(
 		'relation' => 'AND',
@@ -480,10 +462,7 @@ function filter_parts_brands()
 			'taxonomy' => 'brands',
 			'field' => 'slug',
 			'terms' => $brands
-		),
-		$type_array,
-		$year_array
-		
+		)
 	), 'posts_per_page' => -1, 'orderby'  => 'name', 'order' => 'asc'));
 	if ( $query->have_posts() ) {
 		while ( $query->have_posts() ) {
@@ -498,9 +477,7 @@ function filter_parts_brands()
 		}
 	}
 	$response = json_encode($response);
-	//filter_parts($brands, $types, $years);
 	echo $response;
-	//var_dump($response['types']);
 	exit;
 }
 
@@ -511,15 +488,7 @@ function filter_parts_types()
 {
 	$brands = $_POST['brands'];
 	$types = $_POST['types'];
-	$years = $_POST['years'];
-	$year_array = '';
-	if ($years != "" ) {
-		$year_array = array(
-			'taxonomy' => 'type',
-			'field' => 'slug',
-			'terms' => $years
-		);
-	}
+
 	$response['years'] = [];
 	$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(
 		'relation' => 'AND',
@@ -532,8 +501,7 @@ function filter_parts_types()
 			'taxonomy' => 'type',
 			'field' => 'slug',
 			'terms' => $types
-		),
-		$year_array
+		)
 		
 	), 'posts_per_page' => -1, 'orderby'  => 'name'));
 	if ( $query->have_posts() ) {
@@ -549,9 +517,7 @@ function filter_parts_types()
 		}
 	}
 	$response = json_encode($response);
-	//filter_parts($brands, $types, $years);
 	echo $response;
-	//var_dump($response['years']);
 	exit;
 }
 
@@ -603,31 +569,6 @@ function filter_parts($brands, $types, $years)
 			break;
 		}
 	}	
-	/*if ( $query->have_posts() ) {
-		while ( $query->have_posts() ) {
-			$query->the_post();
-			if (!in_array(get_the_id(), $motorcycles['motorcycles'])) {
-				$motorcycles .= [get_the_ID()];
-			}
-		}
-	}
-	var_dump($motorcycles);
-	$query = new WP_Query(array('post_type' => 'product', 'meta_query' => array(
-		array(
-			'key' => 'product_related_motorcycle',
-			'value' => $motorcycles,
-			'compare' => 'IN'
-		),
-	), 'posts_per_page' => -1));
-	if ( $query->have_posts() ) {
-		while ( $query->have_posts() ) {
-			$query->the_post();
-			if (!in_array(get_the_id(), $motorcycles['motorcycles'])) {
-				$response['products'] .= wc_get_template_part('content', 'product');
-			}
-		}
-	}
-	$response = json_encode($response);*/
 	$response = ($motorcycle) ? get_term_link('moto_'.$motorcycle,'partsfinder') : __('No motorcycles found');
 	echo $response;
 }
@@ -662,6 +603,9 @@ function set_tax_partsfinder( $post_id, $post, $update ) {
 				wp_set_object_terms( $post_id, 'moto_'.$moto, 'partsfinder', true );
 			}
 		endif;
+	}
+	if ( 'motorcycle' == $post->post_type ) {
+		create_moto_term($post_id);
 	}
 }
 

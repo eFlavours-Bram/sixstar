@@ -3,12 +3,10 @@ $moto=0;
 if (is_tax('partsfinder')) {
 	$tax = get_queried_object();
 	$moto = substr($tax->slug, 5);
-	if ($moto) {
-		$brand = wp_get_post_terms($moto,'brands');
-		$brand = wp_get_post_terms($moto,'type');
-		$bouwjaar = wp_get_post_terms($moto,'bouwjaar');
-	}
 }
+$sbrand = ($moto) ? wp_get_post_terms($moto,'brands') : array();
+$stype = ($moto) ? wp_get_post_terms($moto,'type') : array();
+$syear = ($moto) ? wp_get_post_terms($moto,'bouwjaar') : array();
 ?>
 <div class="parts-finder">
 	<div class="parts-finder-image"><?php echo wp_get_attachment_image(get_field('partsfinder_image', 'option'),'medium'); ?></div>
@@ -21,13 +19,51 @@ if (is_tax('partsfinder')) {
 					<?php $brands = filter_terms_by_cpt('brands','motorcycle');
 					foreach($brands as $brand):
 					?>
-					<option value="<?php echo $brand->slug ?>"><?php echo $brand->name ?></option>
+					<option value="<?php echo $brand->slug ?>"<?php if ($sbrand) { if($brand->term_id == $sbrand[0]->term_id) { echo ' selected';}} ?>><?php echo $brand->name ?></option>
 					<?php endforeach; ?>
 				</select>
 			</div>
 			<div class="filter-types" id="types">
+				<?php if ($sbrand) : 
+				$types = [];
+				$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(array('taxonomy' => 'brands', 'terms' => $sbrand[0]->term_id)), 'posts_per_page' => -1));
+				if ( $query->have_posts() ) {
+					while ( $query->have_posts() ) {
+						$query->the_post();
+						$terms = wp_get_post_terms(get_the_ID(), 'type');
+						foreach ($terms as $term) {
+							$types[$term->term_id] = $term;
+						}
+					}
+				}
+				if ($types) { ?>
+				<select name="types" id="types">
+						<?php foreach ($types as $type) { ?>
+							<option value="<?php echo $type->slug; ?>"<?php if ($type->term_id == $stype[0]->term_id) { echo ' selected';} ?>><?php echo $type->name; ?></option>	
+						<?php } ?>
+				</select>
+			<?php } endif; wp_reset_postdata(); ?>
 			</div>
 			<div class="filter-years" id="years">
+			<?php if ($stype) : 
+				$years = [];
+				$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array('relation' => 'AND', array('taxonomy' => 'brands', 'terms' => $sbrand[0]->term_id), array('taxonomy' => 'type', 'terms' => $stype[0]->term_id)), 'posts_per_page' => -1));
+				if ( $query->have_posts() ) {
+					while ( $query->have_posts() ) {
+						$query->the_post();
+						$terms = wp_get_post_terms(get_the_ID(), 'bouwjaar');
+						foreach ($terms as $term) {
+							$years[$term->term_id] = $term;
+						}
+					}
+				}
+				if ($years) { ?>
+				<select name="years" id="years">
+						<?php foreach ($years as $year) { ?>
+							<option value="<?php echo $year->slug; ?>"<?php if ($year->term_id == $syear[0]->term_id) { echo ' selected';} ?>><?php echo $year->name; ?></option>	
+						<?php } ?>
+				</select>
+			<?php } endif; wp_reset_postdata(); ?>
 			</div>
 		</div>
 	</div>

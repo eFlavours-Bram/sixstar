@@ -32,3 +32,66 @@
 }
 
 .stock.in-stock {color: #67BC54;}
+
+.cli-tab-footer .wt-cli-privacy-accept-btn{
+	background-color: #ffe900;
+		color: black;
+}
+
+#ubermenu-main-17-menu-1-2 .ubermenu-active > .ubermenu-submenu-drop{
+	margin-top: 11px;
+}
+.contact .social a:first-child{
+	margin-right: 15px;
+}
+.payment_title{
+	position: relative;
+	left:6rem;
+	top: 3rem;
+	display: table;
+}
+.woocommerce-order-details__title, .woocommerce-column__title{
+	margin-top: 2rem;
+}
+.aws-search-result{
+	top: 120px !important;
+}
+.aws_result_excerpt{
+	display: none !important;
+}
+@media all and (max-width: 620px){
+	.aws-search-result{
+	top: 69px !important;
+		width: 100% !important;
+		left: 0% !important;
+}
+}
+
+.woocommerce-info{
+	display: block;
+}
+
+.woocommerce-columns--addresses{
+	display: flex;
+}
+
+.woocommerce-columns--addresses .col-1{
+	margin-right: 5rem;
+}
+
+.btn-bundle{
+	border: 1px solid #87cced;
+	color: #87cced;
+	font-size: 0.8em;
+	padding: 5px;
+	border-radius: 5px;
+	transition: 300ms all ease;
+}
+
+.btn-bundle:hover{
+	background: #87cced;
+	color: white;
+}
+.woocommerce-variation-add-to-cart .quantity{
+	display: none !important;
+}
