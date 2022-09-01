@@ -178,7 +178,7 @@ $("#years").change(function () {
   var brands = $("#brands").val();
   var types = $("#types select").val();
   var years = $("#years select").val();
-  //console.table(subjects, types);
+  $('.parts-finder-content').addClass('loading-background');
 
   var data = {
     action: "filter_parts_years",

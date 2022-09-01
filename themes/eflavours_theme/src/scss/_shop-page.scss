@@ -123,6 +123,29 @@
     }
   }
 
+  @keyframes placeHolderShimmer {
+    0% {
+      background-position: -800px 0
+    }
+    100% {
+      background-position: 800px 0
+    }
+  }
+  
+  .loading-background {
+    animation-duration: 4s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: placeHolderShimmer;
+    animation-timing-function: linear;
+    background-color: #000;
+    background: linear-gradient(to right, #000 10%, #444 20%, #000 40%);
+    background-size: 800px 104px;
+    position: relative;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;		
+  } 
+
   .filter-parts {
     display: grid;
     gap: 20px;
