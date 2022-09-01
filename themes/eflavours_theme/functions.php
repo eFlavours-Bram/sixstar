@@ -678,3 +678,12 @@ add_filter( 'woocommerce_package_rates', 'my_hide_shipping_when_free_is_availabl
 
 add_theme_support( 'wc-product-gallery-lightbox' );
 add_theme_support( 'wc-product-gallery-slider' );
+
+function product_tax( $query ) {
+	if( !is_admin() && $query->is_main_query() && $query->is_tax('brands')) {
+        $query->set( 'post_type', array('product' ) );
+    }
+
+  
+}
+add_action( 'pre_get_posts', 'product_tax', 1 );
