@@ -31,7 +31,11 @@
   color:#000 !important;
 }
 
-.stock.in-stock {color: #67BC54;}
+.stock{
+    padding: 5px 15px 5px 15px;
+    max-width: 320px;
+	&.in-stock {color: #67BC54; border: 1px solid #67BC54;}
+}
 
 .cli-tab-footer .wt-cli-privacy-accept-btn{
 	background-color: #ffe900;

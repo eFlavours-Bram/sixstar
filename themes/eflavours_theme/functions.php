@@ -602,7 +602,7 @@ function set_tax_partsfinder( $post_id, $post, $update ) {
 		endif;
 	}
 	if ( 'motorcycle' == $post->post_type ) {
-		create_moto_term($post_id);
+		//create_moto_term($post_id);
 	}
 }
 

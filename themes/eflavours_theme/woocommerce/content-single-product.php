@@ -97,7 +97,7 @@ if ( post_password_required() ) {
     </div>
 </section>
 <section class="wrap sec-margin">
-  <?php $upsells = $product->get_upsells(); ?>
+  <?php $upsells = $product->get_upsell_ids(); ?>
   <?php if ($upsells) :  ?>
 <?php echo woocommerce_upsell_display(); ?> 
 <?php else : ?>

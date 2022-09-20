@@ -1,20 +1,5 @@
-<?php
-
-/**
- * The template for displaying all pages
- *
- * This is the template that displays all pages by default.
- * Please note that this is the WordPress construct of pages
- * and that other 'pages' on your WordPress site may use a
- * different template.
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
- *
- * @package eflavours_theme
- */
-
-get_header();
-?>
+<?php /* Template Name: Homepage */ ?>
+<?php get_header();
 
 <section class="landing">
   <div class="landing-slider">
@@ -142,7 +127,7 @@ get_header();
     foreach ($cats as $cat) : ?>
       <div class="kaart-category">
         <a href="/category/<?php echo $cat->slug; ?>" class="foto-cont">
-          <?php $thumbnail_id = get_woocommerce_term_meta($cat->term_id, 'thumbnail_id', true);
+          <?php $thumbnail_id = get_term_meta($cat->term_id, 'thumbnail_id', true);
           $image = wp_get_attachment_url($thumbnail_id); ?>
           <img src="<?php echo $image; ?>" alt="" />
         </a>

@@ -221,11 +221,32 @@ ul.woocommerce-order-overview.woocommerce-thankyou-order-details {
 }
 
 .disabled {
-  background: transparent !important;
-  border-color: black !important;
-  color: black !important;
-  pointer-events: none;
+  cursor: not-allowed;
 }
+
+.variations{
+  li.value {
+    position:relative;
+    &:before {
+      content: attr(data-placeholder);
+      font-size: 12px;
+      position: absolute;
+      top: 3px;
+      left: 15px;
+      z-index: 1;
+      color: #aeacac;
+      display: block;
+    }
+    select {
+      padding: 13px 40px 0 15px;
+      min-height: 50px;
+      border: 1px solid rgb(27 31 35 / 15%);
+      border-radius: 3px;
+      cursor:pointer;
+      min-width:320px;
+      }    
+  }
+} 
 
 // van nicolas
 
