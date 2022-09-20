@@ -28,7 +28,7 @@ if ( $related_products ) : ?>
 
 		if ( $heading ) :
 			?>
-			<h2 class="mb-4"><?php echo esc_html( $heading ); ?></h2>
+			<h3 class="mb-4"><?php echo esc_html( $heading ); ?></h3>
 		<?php endif; ?>
 		<div class="kijker">
 			<?php woocommerce_product_loop_start(); ?>

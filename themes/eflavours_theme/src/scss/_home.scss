@@ -110,6 +110,9 @@
     color: $primary-color !important;
     background-image: url(../img/winkel-bag.svg) !important;
   }
+  @media screen and (max-width: $break-phone) {
+    width:100%;
+  }
 }
 
 .terug-btn.button,

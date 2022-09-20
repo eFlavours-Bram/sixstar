@@ -168,6 +168,11 @@ h3 {
 img {
   max-height: 100%;
   max-width: 100%;
+
+  .wp-post-image {
+    height:auto;
+    object-fit: contain;
+  }
 }
 .img-cont {
   position: relative;

@@ -260,11 +260,15 @@ ul.woocommerce-order-overview.woocommerce-thankyou-order-details {
     }
     select {
       padding: 13px 40px 0 10px;
-      min-height: 50px;
+      background: transparent;
+      height: 50px;
       border: 1px solid rgb(27 31 35 / 15%);
       border-radius: 3px;
       cursor:pointer;
       min-width:320px;
+      @media all and (max-width: $break-tablet) {
+        width:100%;
+      }
       }    
   }
 } 
