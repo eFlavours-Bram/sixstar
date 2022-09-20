@@ -32,9 +32,51 @@
 }
 
 .stock{
+	margin-top:15px;
     padding: 5px 15px 5px 15px;
     max-width: 320px;
 	&.in-stock {color: #67BC54; border: 1px solid #67BC54;}
+	&.out-of-stock {color:red ; border: 1px solid red;}
+	&.available-on-backorder {color: orange; border: 1px solid orange; }
+}
+
+.yith-wcwtl-output {
+    margin-top: 10px;
+
+	.yith-wcwtl-msg {
+		font-weight:bold;
+	}
+
+	.button.alt {
+		background:#1d1d1b;
+		color:#fff;
+		cursor:pointer;
+		min-width:200px;
+		padding: 1em 2em;
+		margin-left:0;
+		&:hover {
+			background-color: #fff;
+			color:#1d1d1b;
+		}
+	}
+
+	input[type=email] {
+		border-radius: 3px;
+		color: #1d1d1b;
+		border: 1px solid #e0e0e0;
+    	font-size: 1.6rem;
+		display: block;
+		margin-top:3px
+	}
+
+}
+
+.wed_estimated_date_text {
+	padding-top:15px;
+}
+
+.product-detail .quantity {
+	display: none;
 }
 
 .cli-tab-footer .wt-cli-privacy-accept-btn{
