@@ -224,6 +224,25 @@ ul.woocommerce-order-overview.woocommerce-thankyou-order-details {
   cursor: not-allowed;
 }
 
+.quantity {
+  position:relative;
+  &:before {
+    content: attr(data-placeholder);
+    font-size: 12px;
+    position: absolute;
+    top: 3px;
+    left: 15px;
+    z-index: 1;
+    color: #aeacac;
+    display: block;
+  }  
+  input {
+    padding: 13px 40px 0 15px;
+    min-height: 50px;
+    border-radius: 3px;
+  }
+}
+
 .variations{
   li.value {
     position:relative;
@@ -247,6 +266,30 @@ ul.woocommerce-order-overview.woocommerce-thankyou-order-details {
       }    
   }
 } 
+
+.select2-container--default .select2-selection--single {
+  border-radius: 0;
+  background-color: #f7f7f7;
+  border: 1px solid #c4c4c4;
+  border-radius: 0;
+  box-shadow: none;
+  color: #787878;
+  height: 50px;
+  font-family: "fixtureregular", sans-serif;
+  font-size: 1.6rem;
+  padding: 5px 10px;
+
+  .select2-selection__arrow {
+    height:50px;
+  }
+
+  .select2-selection__rendered {
+    color:#787878;
+    padding-left:0;
+    line-height: 40px;
+  }
+}
+
 
 // van nicolas
 

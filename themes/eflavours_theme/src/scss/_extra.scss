@@ -36,7 +36,7 @@
     padding: 5px 15px 5px 15px;
     max-width: 320px;
 	&.in-stock {color: #67BC54; border: 1px solid #67BC54;}
-	&.out-of-stock {color:red ; border: 1px solid red;}
+	&.out-of-stock {color:#fc003a ; border: 1px solid #fc003a;}
 	&.available-on-backorder {color: orange; border: 1px solid orange; }
 }
 
@@ -54,6 +54,7 @@
 		min-width:200px;
 		padding: 1em 2em;
 		margin-left:0;
+		text-align:center;
 		&:hover {
 			background-color: #fff;
 			color:#1d1d1b;
@@ -66,13 +67,19 @@
 		border: 1px solid #e0e0e0;
     	font-size: 1.6rem;
 		display: block;
-		margin-top:3px
+		margin-top:3px;
+		padding: 10px;
+		min-width: 320px;		
 	}
 
 }
 
 .wed_estimated_date_text {
-	padding-top:15px;
+	padding:0;
+	span {
+		margin:15px 0;
+		display: block;
+	}
 }
 
 .product-detail .quantity {

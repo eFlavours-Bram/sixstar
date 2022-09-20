@@ -1,5 +1,5 @@
 <?php /* Template Name: Homepage */ ?>
-<?php get_header();
+<?php get_header(); ?>
 
 <section class="landing">
   <div class="landing-slider">
