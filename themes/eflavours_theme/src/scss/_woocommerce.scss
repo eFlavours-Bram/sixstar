@@ -85,6 +85,7 @@ button,
   padding: 0.6em 1.2em 0.7em 1.2em;
   transition: $transition;
   width: unset;
+  cursor: pointer;
   &:hover {
     color: $white;
     background-color: $primary-color;
