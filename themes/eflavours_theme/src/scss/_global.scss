@@ -169,7 +169,7 @@ img {
   max-height: 100%;
   max-width: 100%;
 
-  .wp-post-image {
+  &.wp-post-image {
     height:auto;
     object-fit: contain;
   }
