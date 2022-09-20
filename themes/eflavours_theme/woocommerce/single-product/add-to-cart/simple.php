@@ -22,20 +22,7 @@ global $product;
 if ( ! $product->is_purchasable() ) {
 	return;
 }
-if($product->get_stock_quantity()>0) {
-    echo '<b>AVAILABILITY</b>';
-} else {
-    if($product->backorders_allowed()) { 
-		if ($product->backorders_require_notification()) {
-			echo '<b>AVAILABILITY</b>';
-		}
-		else{
-			echo '<b></b>';
-		}
-    } else {
-        echo '<b>AVAILABILITY</b>';
-    }
-}
+
 echo wc_get_stock_html( $product ); // WPCS: XSS ok.
 
 if ( $product->is_in_stock() ) : ?>

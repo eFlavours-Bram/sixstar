@@ -29,20 +29,6 @@ do_action( 'woocommerce_before_add_to_cart_form' ); ?>
 	<?php do_action( 'woocommerce_before_variations_form' ); ?>
 
 	<?php if ( empty( $available_variations ) && false !== $available_variations ) : ?>
-		<?php if($product->get_stock_quantity()>0) {
-    //echo '<b>AVAILABILITY</b>';
-} else {
-    if($product->backorders_allowed()) { 
-		if ($product->backorders_require_notification()) {
-			//echo '<b>AVAILABILITY</b>';
-		}
-		else{
-			//echo '<b></b>';
-		}
-    } else {
-        //echo '<b>AVAILABILITY</b>';
-    }
-} ?>
 		<p class="stock out-of-stock"><?php echo esc_html( apply_filters( 'woocommerce_out_of_stock_message', __( 'This product is currently out of stock and unavailable.', 'woocommerce' ) ) ); ?></p>
 	<?php else : ?>
 		<ul class="variations">
