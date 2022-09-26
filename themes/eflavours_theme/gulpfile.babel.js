@@ -15,14 +15,14 @@ import webpack from 'webpack-stream';
 import named from 'vinyl-named';
 import browserSync from "browser-sync";
 import zip from "gulp-zip";
-//import info from "./package.json";
+import info from "./package.json";
 import replace from "gulp-replace";
 import wpPot from "gulp-wp-pot";
   const PRODUCTION = yargs.argv.prod;
   const server = browserSync.create();
   export const serve = done => {
     server.init({
-      proxy: "http://comeet.local/"
+      proxy: "http://sixstar.local/"
     });
     done();
   };
