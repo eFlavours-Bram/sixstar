@@ -1,0 +1,439 @@
+.product {
+  margin-top: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  & > * {
+    width: 100%;
+  }
+  .product-name {
+    font-family: "fixturemedium", sans-serif;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  @media screen and(min-width:$break-tablet) {
+    flex-direction: row;
+    & > * {
+      width: 50%;
+    }
+  }
+  //product foto
+  &-fotos {
+    .current-img-cont {
+      border: 1px solid #e0e0e0;
+      padding: 20px;
+      width: 100%;
+      // min-height: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+
+      img {
+        display: block;
+        width: 100%;
+        object-fit: contain;
+        height: unset;
+        max-height: 500px;
+      }
+    }
+
+    .woocommerce-product-gallery__image {
+      text-align: center;
+      img.wp-post-image {
+        padding: 20px;
+      }
+    }
+
+    ol {
+      list-style-type: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-inline-start: 0;
+      margin-top: 10px;
+      li {
+        list-style-type: none;
+      }
+    }
+    .loop-img-cont {
+      // display: flex;
+      // margin: 5px -5px;
+      // .woocommerce-product-gallery__image {
+      //   border: 1px solid #e0e0e0;
+      //   width: 100%;
+      //   margin: 5px;
+      //   padding: 5px;
+      //   img {
+      //     width: 100%;
+      //     max-height: 200px;
+      //     object-fit: contain;
+      //     height: unset;
+      //   }
+      // }
+    }
+    @media screen and (min-width: $break-tablet) {
+      .current-img-cont {
+        min-height: 550px;
+        margin-top: 0;
+      }
+      .loop-img-cont {
+        margin: 15px 0;
+        .woocommerce-product-gallery__image {
+          padding: 15px;
+          img {
+            // min-height: 120px;
+          }
+        }
+      }
+    }
+  }
+  // product detail
+  &-detail {
+    padding-left: 0px;
+    font-size: 1.6rem;
+    //to be able to place the 'zoekwoorden at the bottom',i have set it to grid
+    // display: grid;
+    // grid-template-rows: repeat(6, auto) 1fr;
+    // justify-content: start;
+    //
+    .product-name {
+      display: none;
+    }
+    .product-category {
+      display: none;
+    }
+    .prijs {
+      font-family: "fixturesemibold", sans-serif;
+      font-weight: 600;
+      font-size: 3rem;
+      margin: 15px 0;
+      ins {
+        font-family: "fixturesemibold";
+        font-size: 3rem;
+        text-decoration: none;
+      }
+      .reg-price,
+      del {
+        text-decoration: line-through;
+        font-size: 2rem;
+        padding-right: 1rem;
+        opacity: 0.6;
+      }
+    }
+
+    select[title="Qty"] {
+      display: none;
+    }
+    @media screen and (min-width: $break-tablet) {
+      padding-left: 50px;
+      .product-name {
+        display: block;
+      }
+      .product-category {
+        display: block;
+      }
+      .add-btn {
+        margin: 60px 0;
+      }
+    }
+  }
+  //size selection at product detail
+  &-select {
+    display: flex;
+    form label {
+      display: block;
+    }
+    form,
+    .available {
+      width: 100%;
+    }
+    .check {
+      font-family: "fixturemedium", sans-serif;
+      font-weight: 500;
+      font-size: 2.2rem;
+    }
+  }
+}
+
+.zoekwoorden {
+  align-self: end;
+  margin-bottom: 25px;
+  margin-top: 25px;
+  a {
+    display: inline-block;
+    border: 1px solid #e0e0e0;
+    border-radius: 7px;
+    padding: 0em 0.5em 0.2em 0.5em;
+    margin: 5px;
+  }
+}
+
+//product info section
+.product-info {
+  display: flex;
+  flex-direction: column;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  h2 {
+    margin-bottom: 15px;
+  }
+  .left {
+    width: 100%;
+  }
+  .right {
+    width: 100%;
+    margin-top: 30px;
+    @media screen and (min-width: $break-tablet) {
+      padding-left: 70px;
+      margin-top: 0;
+    }
+  }
+  p {
+    font-size: 1.5rem;
+    margin-bottom: 1em;
+  }
+  h3 {
+    margin: 1em 0 0.5em 0;
+  }
+  .product-detail-header {
+    text-transform: uppercase;
+    font-family: "fixturemedium", sans-serif;
+    font-weight: 500;
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  ul {
+    margin-top: 20px;
+    padding: 0 13px;
+    margin-bottom: 20px;
+    li {
+      list-style: circle;
+    }
+  }
+  .shipping {
+    margin-top: 20px;
+    p span {
+      text-transform: uppercase;
+      display: inline-block;
+      margin-right: 5px;
+    }
+  }
+
+  @media screen and (min-width: $break-tablet) {
+    flex-direction: row;
+    margin-top: 70px;
+    margin-bottom: 70px;
+    padding-top: 70px;
+    padding-bottom: 30px;
+    .left {
+      width: 65%;
+    }
+    .right {
+      width: 35%;
+    }
+  }
+}
+// single product select size tables
+
+table.variations {
+  width: unset;
+  border: none;
+  box-shadow: none;
+  tr {
+    border: none;
+  }
+  td {
+    padding-right: 10px;
+  }
+  select {
+    display: inline-block;
+    margin-right: 10px;
+    font: inherit;
+    font-size: 1.5rem;
+    padding: 10px 30px 10px 10px;
+    border: 1px solid $primary-color;
+    color: $primary-color;
+    background-color: transparent;
+    border-radius: 3px;
+    -webkit-appearance: none;
+    background-image: url(../icons/chevron-down.svg);
+    background-size: 12px;
+    background-repeat: no-repeat;
+    background-position: 92% center;
+    position: relative;
+  }
+  // select:after {
+  //   position: absolute;
+  //   font-family: 'FontAwesome';
+  //   top: 50%;
+  //   right: -5%;
+  //   content: '\f005';
+  // }
+  .reset_variations {
+    display: inline-block;
+  }
+  .reset_bundled_variations_fixed {
+    display: inline-block;
+    margin-left: 5px;
+  }
+  th,
+  td {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}
+
+.selectie select {
+  display: inline-block;
+  margin-right: 10px;
+  font: inherit;
+  font-size: 1.5rem;
+  padding: 10px;
+  border: 1px solid $primary-color;
+  color: $primary-color;
+  background-color: transparent;
+  border-radius: 3px;
+}
+
+.single-product .details,
+.single-product .bundle_error {
+  font-size: 1.6rem;
+}
+
+// lightbox
+.product-fotos .slick-for .slick-prev::before {
+  content: url(../img/chevron-black-left.svg);
+}
+.product-fotos .slick-for .slick-next::before {
+  content: url(../img/chevron-black-right.svg);
+}
+.product-fotos.slick-for .slick-prev::before,
+.slick-for .slick-next::before {
+  color: #1d1d1b;
+}
+
+.product-fotos .slick-nav .slick-track {
+  display: flex;
+  margin: 5px -5px;
+}
+.product-fotos .slick-nav .slick-track .slick-slide {
+  border: 1px solid #e0e0e0;
+  width: 100%;
+  margin: 5px;
+  padding: 5px;
+}
+.product-fotos .slick-nav .slick-track .slick-slide.slick-current {
+  border: 1px solid #000;
+}
+.product-fotos .slick-nav .slick-track .slick-slide img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  height: unset;
+  max-height: 60px;
+  @media screen and (min-width: $break-phone) {
+    max-height: 90px;
+  }
+}
+
+.bundled_product .cart .variations a.reset_variations {
+  margin: 1rem 0 0;
+  display: inline-block;
+  visibility: hidden;
+}
+
+.woocommerce-product-details__short-description {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.size_modal_btn {
+  height: 200px;
+  cursor: pointer;
+  margin-bottom: 3rem;
+}
+
+.modal {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 999;
+  background-color: rgba($color: #000000, $alpha: 0.5);
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0s, opacity 0.5s;
+
+  &.bg-active {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+.size_modal {
+  height: 70%;
+  position: relative;
+  &_close {
+    position: absolute;
+    top: -3rem;
+    right: -2rem;
+    font-size: 2rem;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bolder;
+  }
+}
+.motorcycles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-size: 1.3rem;
+  max-height: 150px;
+  overflow: hidden;
+  position: relative;
+  transition: $transition;
+  &::after {
+    content: "";
+    width: 100%;
+    height: 50px;
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(0deg, white 6%, transparent);
+    transition: all 400ms ease;
+  }
+
+  &.open {
+    max-height: 150%;
+    &::after {
+      height: 0;
+    }
+  }
+  @media all and (max-width: $break-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+#show-moto {
+  display: block;
+  text-align: center;
+  @media all and (max-width: $break-tablet) {
+    text-align: start;
+  }
+}
+
+.pswp {
+  &__bg {
+    background: #000000d9;
+  }
+  &__item img {
+    border-radius: 20px;
+  }
+}

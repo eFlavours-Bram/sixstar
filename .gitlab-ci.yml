@@ -1,0 +1,27 @@
+image: ubuntu:18.04
+before_script:  
+  - apt-get clean
+  - apt-get update -qy
+  - apt-get install -y lftp=4.8.1-1ubuntu0.1 --allow-downgrades
+
+stages:
+  - deploy-staging
+  - deploy-prod
+deploy-staging:
+  stage: deploy-staging
+  variables:
+     ENV: "staging"
+     CI_BUILD_REF_NAME: "staging"
+  script:
+    - lftp sftp://$STAGING_FTP_USERNAME:$STAGING_FTP_PASSWORD@$STAGING_HOST -e "set sftp:auto-confirm yes; cd $STAGING_FOLDER; mirror -X .* -X .*/ --reverse --verbose --delete themes/ themes/; mirror -X .* -X .*/ --reverse --verbose plugins/ plugins/; mirror -X .* -X .*/ --reverse --verbose languages/ languages/; bye"
+  only:
+    - staging
+deploy-prod:
+  stage: deploy-prod
+  variables:
+     ENV: "prod"
+     CI_BUILD_REF_NAME: "prod"
+  script:
+    - lftp sftp://$LIVE_FTP_USERNAME:$LIVE_FTP_PASSWORD@$LIVE_HOST -e "set sftp:auto-confirm yes; cd $LIVE_FOLDER; mirror -X .* -X .*/ --reverse --verbose --delete themes/ themes/; mirror -X .* -X .*/ --reverse --verbose plugins/ plugins/; mirror -X .* -X .*/ --reverse --verbose languages/ languages/; bye"
+  only:
+    - main

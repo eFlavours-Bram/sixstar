@@ -1,0 +1,180 @@
+.shop-page {
+  display: flex;
+  flex-direction: column;
+  margin-top: 50px;
+  margin-bottom: 50px;
+
+  .side-menu {
+    flex-basis: 100%;
+    max-width: 100%;
+
+    .yith-wcan-filters {
+      input[type='checkbox'] {
+        margin-right: 5px;
+      }
+
+      .yith-wcan-filter .price-slider .irs-from,
+      .yith-wcan-filter .price-slider .irs-to,
+      .yith-wcan-filter .price-slider .irs-single {
+        font-size: 12px !important;
+      }
+
+      .yith-wcan-filter .price-slider.both .price-slider-min,
+      .yith-wcan-filter .price-slider.both .price-slider-max {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+    }
+  }
+  .shop-page-products {
+    flex-basis: 100%;
+    max-width: 100%;
+    .filters {
+      width: 100%;
+    }
+  }
+
+  .products-container {
+    width: 100%;
+    .kijker {
+      grid-template-columns: calc(50% - 5px) calc(50% - 5px);
+    }
+    @media screen and (min-width: $break-phone) {
+      .kijker {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+    @media screen and (min-width: $break-tablet) {
+      .kijker {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+      }
+    }
+  }
+  @media screen and (min-width: 1024px) {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-top: 80px;
+    margin-bottom: 80px;
+    .side-menu {
+      flex-basis: 25%;
+      max-width: 25%;
+      padding-right: 5%;
+    }
+    .shop-page-products {
+      flex-basis: 75%;
+      max-width: 75%;
+    }
+  }
+}
+
+.parts-finder {
+  background-color:#000;
+  display: flex;
+  width: 100%;
+  border-radius: 10px;
+  margin:2rem 0 7rem;
+  @media screen and (min-width: $break-tablet) {
+    max-height:230px;
+  }
+
+  .parts-finder-image {
+    width:40%;
+    img {
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;      
+    }
+  }
+  .parts-finder-content {
+    width:60%;
+    padding:4rem;
+
+    h3 {
+      display: block;
+      color:#fff;
+      margin-bottom: 3rem;
+      span:nth-child(1) {
+        font-family: $primary-font;
+        font-weight: 400;
+        @media screen and (max-width: $break-phone) {
+          font-size: 2rem;
+        }
+      }
+      span:nth-child(2) {
+        font-family: 'fixturecondensed_medium', sans-serif;
+        font-weight: 500;
+        @media screen and (max-width: $break-phone) {
+          font-size: 2rem;
+        }
+      }
+      span:nth-child(3) {
+        width:100%;
+        display: block;
+        font-family: 'fixtureexpanded_black', sans-serif;
+        @media screen and (max-width: $break-phone) {
+          font-size: 1.6rem;
+        }
+      }
+    }
+  }
+
+  @keyframes placeHolderShimmer {
+    0% {
+      background-position: -800px 0
+    }
+    100% {
+      background-position: 800px 0
+    }
+  }
+  
+  .loading-background {
+    animation-duration: 4s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: placeHolderShimmer;
+    animation-timing-function: linear;
+    background-color: #000;
+    background: linear-gradient(to right, #000 10%, #444 20%, #000 40%);
+    background-size: 800px 104px;
+    position: relative;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;		
+  } 
+
+  .filter-parts {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 1.5rem;
+    @media screen and (min-width: $break-tablet) {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 50px;
+    }
+    & > div select {
+      position: relative;
+      width: 100%;
+      color:#FFF;
+      border: 1px solid #ddd;
+      padding: 10px 15px;
+      padding-right: 32px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      font-family: 'fixtureregular', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      line-height: 26px;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      -ms-appearance: none;
+      background-position: calc(100% - 12px) center !important;
+      background-color:#fff;
+      background: url("data:image/svg+xml,<svg height='10px' width='10px' viewBox='0 0 16 16' fill='%23ffffff' xmlns='http://www.w3.org/2000/svg'><polyline class='b' points='15.54 .71 7.96 8.84 .37 .33'/></svg>")
+        no-repeat;
+    }
+  }
+}

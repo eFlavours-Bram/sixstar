@@ -1,0 +1,47 @@
+/* ubermenu */
+.ubermenu-item .ubermenu-submenu .ubermenu-item .ubermenu-submenu {
+  padding-bottom: 10px;
+}
+
+.ubermenu-main .ubermenu-nav .ubermenu-item-normal > .ubermenu-target {
+  color: #7c7c7c;
+  font-size: 1.6rem;
+}
+
+.ubermenu .ubermenu-colgroup .ubermenu-column,
+.ubermenu .ubermenu-custom-content-padded,
+.ubermenu .ubermenu-nonlink,
+.ubermenu .ubermenu-retractor,
+.ubermenu .ubermenu-submenu-padded,
+.ubermenu
+  .ubermenu-submenu-type-stack
+  > .ubermenu-item-normal
+  > .ubermenu-target,
+.ubermenu .ubermenu-target,
+.ubermenu .ubermenu-widget,
+.ubermenu-responsive-toggle {
+  padding: 10px 20px !important;
+}
+.ubermenu-item
+  .ubermenu-submenu
+  .ubermenu-item
+  .ubermenu-submenu
+  .ubermenu-item
+  .ubermenu-target {
+  padding: 10px 20px 5px 20px !important;
+  font-size: 1.4rem;
+}
+.ubermenu-sub-indicators.ubermenu-sub-indicators-align-text
+  .ubermenu-has-submenu-drop
+  > .ubermenu-target
+  > .ubermenu-sub-indicator {
+  position: relative;
+}
+
+// van nicolas
+#ubermenu-main-17-menu-1-2 .ubermenu-active > .ubermenu-submenu-drop {
+  padding-right: 20px;
+}
+.ubermenu .ubermenu-submenu .ubermenu-submenu-type-flyout {
+  left: calc(100% + 20px) !important;
+}

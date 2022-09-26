@@ -1,0 +1,172 @@
+.landing {
+  position: relative;
+  width: 100%;
+  margin-top: -46px;
+  overflow: hidden;
+
+  &-slider {
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: 0;
+      right: 0;
+      background-image: url(../img/texture-top.svg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 100px;
+      z-index: 1;
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      left: 0;
+      right: 0;
+      background-image: url(../img/texture-bottom.svg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 100px;
+      z-index: 1;
+    }
+    @media screen and (max-width:$break-phone){
+      &::before{
+        left: -50%;
+      }
+      &::after{
+        left: -50%;
+      }
+    }
+    .slick-list {
+      overflow-x: hidden;
+    }
+    .slick-dots {
+      width: 100px;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      li button {
+        height: 8px;
+        width: 8px;
+        border-radius: 50%;
+        background-color: $white;
+        padding: 1px;
+        opacity: 1;
+      }
+      li.slick-active button {
+        opacity: 1;
+      }
+      li button:before {
+        border: none;
+        top: -4px;
+        bottom: -4px;
+        left: -4px;
+        right: -4px;
+
+        height: 16px;
+        width: 16px;
+        background-color: transparent;
+        opacity: 1;
+      }
+      li.slick-active button:before {
+        background-color: transparent;
+        border: 1px solid #fff;
+        opacity: 1;
+      }
+    }
+  }
+  @media screen and (min-width: $break-phone) {
+    margin-top: -51px;
+  }
+  @media screen and (min-width: $break-tablet) {
+    margin-top: -51px;
+    &-slider {
+      .slick-dots {
+        bottom: 80px;
+      }
+    }
+  }
+}
+
+.myslide {
+  position: relative;
+  padding: 100px 0;
+  min-height: 600px;
+
+  &-foto {
+    position: absolute;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+
+    z-index: -1;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+  }
+  &-content {
+    color: $white;
+    position: absolute;
+    bottom: 80px;
+    left: 5%;
+
+    h1 {
+      max-width: 90%;
+      margin-bottom: 0.5em;
+      text-transform: uppercase;
+      & > *:nth-child(1) {
+        font-family: $primary-font;
+        font-weight: 400;
+      }
+      & > *:nth-child(2) {
+        font-family: 'fixturecondensed_semibold', sans-serif;
+      }
+      & > *:nth-child(3) {
+        font-family: 'fixtureexpanded_semibold', sans-serif;
+      }
+      & > *:nth-child(4) {
+        font-family: 'fixturelight', sans-serif;
+        font-weight: 300;
+      }
+      & > *:nth-child(5) {
+        font-family: 'fixtureexpanded_black', sans-serif;
+      }
+    }
+    p {
+      max-width: 90%;
+
+      text-transform: capitalize;
+    }
+    .btn {
+      transition: $transition;
+      cursor: pointer;
+      &:hover {
+        background-color: transparent;
+        color: $white;
+      }
+    }
+  }
+  @media screen and (min-width: $break-phone) {
+    &-content {
+      left: 7.5%;
+      bottom: 60px;
+      h1 {
+        max-width: 19ch;
+      }
+      p {
+        max-width: 48ch;
+      }
+    }
+  }
+  @media screen and (min-width: $break-tablet) {
+    height: calc(100vh - 200px);
+    min-height: 600px;
+  }
+}
