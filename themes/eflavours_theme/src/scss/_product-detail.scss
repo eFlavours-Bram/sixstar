@@ -343,9 +343,10 @@ table.variations {
   }
 }
 
-.product-fotos .woocommerce-product-gallery__image img{
+.product-fotos .woocommerce-product-gallery__image img {
   max-height: 600px;
-  @media screen and (min-width: $break-phone) {
+  object-fit: contain;
+  @media screen and (max-width: $break-phone) {
     max-height: 300px;
   }
 }
