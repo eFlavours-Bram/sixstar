@@ -343,6 +343,13 @@ table.variations {
   }
 }
 
+.product-fotos .woocommerce-product-gallery__image img{
+  max-height: 600px;
+  @media screen and (min-width: $break-phone) {
+    max-height: 300px;
+  }
+}
+
 .bundled_product .cart .variations a.reset_variations {
   margin: 1rem 0 0;
   display: inline-block;
