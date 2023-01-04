@@ -38,7 +38,7 @@ get_header('shop');
 	</div>	
 	<div class="headers">
 		<?php if (apply_filters('woocommerce_show_page_title', true)) : ?>
-			<h3><?php woocommerce_page_title(); ?></h3>
+			<h1 class="archive-name"><?php woocommerce_page_title(); ?></h1>
 		<?php endif; ?>
 	</div>
 </section>
