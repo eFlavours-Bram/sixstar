@@ -34,7 +34,7 @@ if ( post_password_required() ) {
 <section class="wrap">
     <div id="product-<?php the_ID(); ?>" class="product">
         <div class="hide-vanaf-tablet">
-            <?php wc_get_template( 'single-product/title.php' ); ?>
+            <h3><?php the_title(); ?></h3>
             <?php wc_get_template( 'single-product/meta.php' ); ?>
         </div>
         <div class="product-fotos">
