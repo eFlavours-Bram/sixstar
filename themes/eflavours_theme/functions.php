@@ -392,8 +392,9 @@ function filter_terms_by_cpt($taxonomy, $post_types=array() ){
     global $wpdb;
 
     $post_types=(array) $post_types;
-    $key = 'wpse_terms'.md5($taxonomy.serialize($post_types));
-    $results = wp_cache_get($key);
+    $cachekey = 'wpse_terms'.md5($taxonomy.serialize($post_types));
+    $results = wp_cache_get($cachekey, 'termsbycpt');
+	var_dump($results);
 
     if ( false === $results ) {
        $where =" WHERE 1=1";
@@ -414,7 +415,7 @@ function filter_terms_by_cpt($taxonomy, $post_types=array() ){
           GROUP BY t.term_id";
 
        $results = $wpdb->get_results( $query );
-       wp_cache_set( $key, $results );
+       wp_cache_set( $cachekey, $results, 'termsbycpt', 3600);
     }        
 
     return $results;
