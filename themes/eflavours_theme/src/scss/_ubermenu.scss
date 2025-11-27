@@ -36,6 +36,12 @@
   > .ubermenu-target
   > .ubermenu-sub-indicator {
   position: relative;
+  transform: none;
+}
+.ubermenu {
+  &.ubermenu-sub-indicators .ubermenu-submenu-type-flyout>.ubermenu-has-submenu-drop>.ubermenu-target>.ubermenu-sub-indicator, .ubermenu-sub-indicators .ubermenu-submenu-type-stack>.ubermenu-has-submenu-drop.ubermenu-has-submenu-flyout>.ubermenu-target>.ubermenu-sub-indicator {
+    transform: rotate(-90deg);
+  }
 }
 
 // van nicolas

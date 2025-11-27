@@ -1,4 +1,61 @@
-uploads/
-upgrade/
-index.php/
-node_modules
+### WordPress Project
+*.log
+.env
+### languages/*
+uploads/*
+upgrade/*
+plugins/*
+### mu-plugins/*
+### !plugins/prdctfltr
+CLAUDE.md
+.claude
+TODO.md
+TRANSLATION_SETUP.md
+WEBSITE STRUCTUUR.pdf
+WEBSITE STRUCTUUR.png
+
+vendor/
+public/
+cache/
+.env
+.budfiles
+npm-debug.log
+yarn-error.log
+
+### Node
+node_modules/
+
+### Composer
+composer.phar
+
+### Linux
+*~
+.Trash-*
+
+### Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+### OSX
+.DS_Store
+.AppleDouble
+.LSOverride
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+deploy/docker/logs/*.log
+gitlab
+
+gitlab.pub
+yarn.lock
+wp-cli.phar

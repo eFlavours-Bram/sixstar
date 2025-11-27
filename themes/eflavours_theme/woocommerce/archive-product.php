@@ -32,9 +32,9 @@ get_header('shop');
 <section class="wrap">
 	<div class="filters">
 		<?php 
-		global $wp;
+		/*global $wp;
 		$url = home_url($wp->request);
-		if ( strpos($url, '/parts')  == true || is_tax('partsfinder')){ get_template_part('content','partsfinder');} ?>
+		if ( strpos($url, '/parts')  == true || is_tax('partsfinder')){ get_template_part('content','partsfinder');}*/ ?>
 	</div>	
 	<div class="headers">
 		<?php if (apply_filters('woocommerce_show_page_title', true)) : ?>
