@@ -136,11 +136,16 @@ add_action('after_setup_theme', 'eflavours_theme_content_width', 0);
  */
 function eflavours_theme_scripts()
 {
-	wp_enqueue_style('_themename-stylesheet', get_template_directory_uri() . '/dist/css/app.css', array(), '1.0.0', 'all');
+	wp_enqueue_style('_themename-stylesheet', get_template_directory_uri() . '/dist/css/app.css', array(), '1.0.1', 'all');
 
 	wp_register_script('_themename-scripts', get_template_directory_uri() . '/dist/js/app.js', array("jquery"), '1.0.0', true);
 	wp_localize_script('_themename-scripts', 'ajax_object', array('ajax_url' => admin_url('admin-ajax.php')));
 	wp_enqueue_script('_themename-scripts');
+    if ( ! is_user_logged_in() ) {
+        //wp_deregister_style('dashicons');
+		wp_dequeue_style( 'wp-block-library' );
+		wp_dequeue_style( 'wc-blocks-style' );
+    }	
 
 }
 add_action('wp_enqueue_scripts', 'eflavours_theme_scripts');
@@ -192,7 +197,14 @@ function socials_func($atts)
 }
 add_shortcode('socials', 'socials_func');
 
+add_filter( 'woocommerce_enable_legacy_rest_api', '__return_false' );
+
 // custom taxonomy
+function disable_woocommerce_product_tags() {
+    unregister_taxonomy_for_object_type( 'product_tag', 'product' );
+}
+//add_action( 'init', 'disable_woocommerce_product_tags' );
+
 function taxonomy_function()
 {
 	$labels = array(
@@ -392,8 +404,8 @@ function filter_terms_by_cpt($taxonomy, $post_types=array() ){
     global $wpdb;
 
     $post_types=(array) $post_types;
-    $key = 'wpse_terms'.md5($taxonomy.serialize($post_types));
-    $results = wp_cache_get($key);
+    $cachekey = 'wpse_terms'.md5($taxonomy.serialize($post_types));
+    $results = wp_cache_get($cachekey, 'termsbycpt');
 
     if ( false === $results ) {
        $where =" WHERE 1=1";
@@ -414,7 +426,7 @@ function filter_terms_by_cpt($taxonomy, $post_types=array() ){
           GROUP BY t.term_id";
 
        $results = $wpdb->get_results( $query );
-       wp_cache_set( $key, $results );
+       wp_cache_set( $cachekey, $results, 'termsbycpt', 3600);
     }        
 
     return $results;
@@ -444,6 +456,22 @@ function get_category_filter($catid)
 // Remove cross-sells at cart
 // remove_action('woocommerce_cart_collaterals', 'woocommerce_cross_sell_display');
 
+add_filter( 'woocommerce_get_availability_text', 'sixstar_get_availability_text', 5, 2 );
+
+function sixstar_get_availability_text( $availability, $product ) {
+
+	$product_id = $product->get_id();
+	
+	$backorder_description = __( "Temporarily out of stock, but you can order today and we’ll ship when it’s restocked (1-2 days)", "woocommerce" );
+
+	if ( $product->managing_stock() && $product->is_on_backorder( 1 ) ) {
+		$availability = $product->backorders_require_notification() ? esc_html( $backorder_description ) : '';
+	} elseif ( ! $product->managing_stock() && $product->is_on_backorder( 1 ) ) {
+		$availability = esc_html( $backorder_description );
+	}
+
+	return $availability;
+}
 
 //Part finder filter
 add_action("wp_ajax_nopriv_filter_parts_brands", "filter_parts_brands");
@@ -566,17 +594,19 @@ function filter_parts($brands, $types, $years)
 			break;
 		}
 	}	
-	$response = ($motorcycle) ? get_term_link('moto_'.$motorcycle,'partsfinder') : __('No motorcycles found');
+	$response = ($motorcycle) ? get_term_link(sanitize_title(get_the_title($motorcycle)).'_'.$motorcycle,'partsfinder') : __('No motorcycles found');
 	echo $response;
 }
 
 function create_moto_term($post_id) {
-	if (!term_exists( 'moto_'.$post_id, 'partsfinder' )) {
+	$title = get_the_title($post_id);
+	$slug = sanitize_title($title).'_'.$post_id;
+	if (!term_exists( $slug, 'partsfinder' )) {
 		wp_insert_term(
-			get_the_title($post_id),
+			$title,
 			'partsfinder',
 			array(
-				'slug' => 'moto_'.$post_id,
+				'slug' => $slug,
 			)
 		);
 	}
@@ -585,7 +615,6 @@ function create_moto_term($post_id) {
 add_action( 'save_post', 'set_tax_partsfinder', 10,3 );
  
 function set_tax_partsfinder( $post_id, $post, $update ) {
-    
     if ( 'product' == $post->post_type ) {
 		$terms = wp_get_post_terms($post_id, 'partsfinder');
 		if ($terms) :
@@ -597,7 +626,7 @@ function set_tax_partsfinder( $post_id, $post, $update ) {
 		if ($related_motos) :
 			foreach ($related_motos as $moto) {
 				create_moto_term($moto);
-				wp_set_object_terms( $post_id, 'moto_'.$moto, 'partsfinder', true );
+				wp_set_object_terms( $post_id, sanitize_title(get_the_title($moto)).'_'.$moto, 'partsfinder', true );
 			}
 		endif;
 	}

@@ -15,6 +15,7 @@
 <html <?php language_attributes(); ?>>
 
 <head>
+    <meta name="google-site-verification" content="G4sUz2bY9TJXdMTAP_-NDMItZNknhcvsOR5CHIDYycY" />
 	<meta charset="<?php bloginfo('charset'); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
@@ -86,7 +87,7 @@
 		</div>
 		<!-- header 3rd section / menu / MOBILE HEADER-->
 		<?php if (get_field('show_banner', 'options')) : ?>
-			<div class="mini-popup <?php if (($_COOKIE["mini_banner"])) : ?>close<?php endif; ?>">
+			<div class="mini-popup <?php if ((isset($_COOKIE["mini_banner"]) && $_COOKIE["mini_banner"])) : ?>close<?php endif; ?>">
 				<div class="wrap">
 					<div class="mini-popup-content">
 						<p><?php echo get_field('banner_text', 'options'); ?></p>

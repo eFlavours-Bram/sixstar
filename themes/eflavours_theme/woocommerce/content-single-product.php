@@ -34,7 +34,7 @@ if ( post_password_required() ) {
 <section class="wrap">
     <div id="product-<?php the_ID(); ?>" class="product">
         <div class="hide-vanaf-tablet">
-            <?php wc_get_template( 'single-product/title.php' ); ?>
+            <h3><?php the_title(); ?></h3>
             <?php wc_get_template( 'single-product/meta.php' ); ?>
         </div>
         <div class="product-fotos">
@@ -66,9 +66,13 @@ if ( post_password_required() ) {
             wc_get_template( 'single-product/meta.php' ); 
             wc_get_template( 'single-product/short-description.php' );
             wc_get_template( 'single-product/price.php' ); 
-            do_action( 'woocommerce_' . $product->get_type() . '_add_to_cart' );  
-            //do_action( 'woocommerce_single_product_summary' );
             $pid = $product->get_id();
+            if ( get_field( 'product_pickup', $pid ) ) {
+                echo '<p class="product-pickup-message">'.__('This product can only be bought in our physical shop','sixstar').'</p>';
+            } else {
+                do_action( 'woocommerce_' . $product->get_type() . '_add_to_cart' );  
+            }
+            //do_action( 'woocommerce_single_product_summary' );
             $terms = get_field('product_related_motorcycle');
             if ($terms) :
             echo '<b>Suitable for motorcycle: </b><div class="motorcycles">';
@@ -97,12 +101,17 @@ if ( post_password_required() ) {
     </div>
 </section>
 <section class="wrap sec-margin">
-  <?php $upsells = $product->get_upsell_ids(); ?>
-  <?php if ($upsells) :  ?>
-<?php echo woocommerce_upsell_display(); ?> 
-<?php else : ?>
-      <?php echo woocommerce_output_related_products(); ?>
-<?php endif; ?>
+<?php
+$upsells = $product->get_upsell_ids();
+if ( $upsells ) :
+    woocommerce_upsell_display();
+else :
+    woocommerce_related_products( array(
+        'posts_per_page' => 8,
+        'orderby'        => 'date',
+        'order'          => 'DESC',
+    ) );
+endif; ?>
 </section>
 <?php if (get_field('show_size_guide')):?>
 <div class="modal">

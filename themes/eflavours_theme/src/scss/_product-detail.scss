@@ -12,7 +12,7 @@
     font-weight: 500;
     margin-bottom: 10px;
   }
-  @media screen and(min-width:$break-tablet) {
+  @media screen and (min-width:$break-tablet) {
     flex-direction: row;
     & > * {
       width: 50%;
@@ -444,4 +444,11 @@ table.variations {
   &__item img {
     border-radius: 20px;
   }
+}
+
+.product-pickup-message {
+    font-size: 18px;
+    color: #e74c3c;
+    font-weight: bold;
+    margin: 2rem 0;
 }
