@@ -190,3 +190,212 @@ input[type="number"]::-webkit-outer-spin-button {
     }
   }
 }
+
+.side-menu {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 40px;
+
+  @media screen and (min-width: $break-laptop) {
+    display: block;
+  } 
+
+  &-toggle {
+    display: block;
+    background-color: $offwhite;
+    border-radius: 5px;
+    padding: .75rem 2rem;
+    cursor: pointer;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    transition: all .3s;
+
+    &:hover {
+      background-color: #eee;
+    }
+
+    svg {
+      width: 24px;
+      margin-right: .5rem;
+    }
+
+    @media screen and (min-width: $break-laptop) {
+      display: none;
+    }    
+  }
+
+  &-sort {
+    h4 {
+      display: none;
+
+      @media screen and (min-width: $break-laptop) {
+        display: block;
+      }         
+    }
+
+    .facetwp-facet {
+      margin-bottom: 0;
+
+      @media screen and (min-width: $break-laptop) {
+        margin-bottom: 40px;
+      }     
+
+    }
+    
+  }
+
+  &-filter {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: -100%;
+    height: 80vh; /* tot 20% vh open */
+    background: #fff;
+    z-index: 999;
+    transition: bottom 0.35s ease;
+    border-radius: 16px 16px 0 0;
+    overflow-y: auto;
+    padding: 1.5rem;    
+    font-size: 16px !important;
+
+    @media screen and (min-width: $break-laptop) {
+      position: relative;
+      bottom: 0;
+      height: auto;
+      padding: 0;    
+      overflow: visible;
+    }      
+
+    &-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0 1rem;
+
+      @media screen and (min-width: $break-laptop) {
+        display: none; 
+      }       
+
+    }
+
+    .filter-close {
+        font-size: 24px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        margin: 0;
+        padding: 0;
+        &:hover {
+          color: #000;
+        }
+    }
+
+    > h4 {
+      margin:2rem 0 1rem;
+    } 
+
+  }
+
+  nav.product-category-menu {
+    margin-bottom: 40px;
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    li {
+        position: relative; 
+    }    
+  }
+
+  nav.product-category-menu a {
+      display: block;
+      padding: 0px;
+      height: 30px;
+      color: #333;
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative; 
+  }
+
+  nav.product-category-menu a:hover,
+  nav.product-category-menu .current-cat > a {
+      color: $blue;
+      font-weight: 600;
+  }
+
+  nav.product-category-menu ul.children {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding-left: 16px;
+  }
+
+  nav.product-category-menu li.open > ul.children {
+      max-height: 1000px;
+      position: relative;
+
+      &:before {
+        content: " ";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 1px;
+        background-color: #e3e3e3;
+      }
+
+  }
+
+  nav.product-category-menu .chevron {
+      background-size: 50% auto;
+      background-position: center center;
+      background-repeat: no-repeat;
+      cursor: pointer;
+      display: block;
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      width: 20px;
+      height: 20px;
+      transition: transform 0.2s, color 0.2s;
+      user-select: none;
+      background-image: url(../img/arrow-down.svg);
+  }
+
+  nav.product-category-menu li.open > .chevron {
+      transform: rotate(180deg);
+      color: $blue;
+  }
+
+  .noUi-connect {
+    background-color: $blue;
+  }
+
+  .facetwp-counter {
+    color: #ccc;
+  }
+
+  .facetwp-toggle {
+    color: #666;
+    font-size: 12px;
+    text-decoration: underline;
+  }
+
+  .facetwp-slider-reset {
+    display: none;
+  }
+
+  select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+
+}

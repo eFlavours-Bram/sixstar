@@ -19,6 +19,7 @@ html {
 }
 
 body {
+  transition: background-color 0.3s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-family: $primary-font;
@@ -35,6 +36,40 @@ body {
     cursor: pointer;
     color: inherit;
   }
+
+  &:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 998;
+  }
+
+  &.filters-open {
+    overflow: hidden;
+  
+    &:before {
+      opacity: 1;
+      pointer-events: auto;    
+    }
+
+    @media screen and (min-width: $break-laptop) {
+      overflow: visible;
+      &:before {
+        opacity: 0;
+        pointer-events: none;    
+      }
+    }
+
+    .side-menu-filter {
+        bottom: 0;
+    }
+
+  }
+
 }
 
 ul {

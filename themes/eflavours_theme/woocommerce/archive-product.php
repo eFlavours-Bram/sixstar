@@ -44,8 +44,38 @@ get_header('shop');
 </section>
 <section class="wrap shop-page">
 	<div class="side-menu">
-		<?php echo do_shortcode('[yith_wcan_mobile_modal_opener]'); ?>
-		<?php echo do_shortcode('[yith_wcan_filters slug="draft-preset"]'); ?>
+		<a id="filter-toggle" class="side-menu-toggle">
+			<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+			</svg>
+			<?php _e('Filters','sixstar'); ?>
+		</a>
+		<div class="side-menu-sort">
+			<h4><?php _e('Sort by','sixstar'); ?></h4>
+			<?php echo do_shortcode('[facetwp facet="sort_"]'); ?>
+		</div>
+		<div class="side-menu-filter">
+			<div class="side-menu-filter-head">
+				<h3><?php _e('Filters','sixstar'); ?></h3>
+				<button class="filter-close" aria-label="Sluiten">✕</button>
+			</div>
+			<h4><?php _e('Products','sixstar'); ?></h4>
+			<nav class="product-category-menu">
+				<ul>
+					<?php
+					wp_list_categories([
+						'taxonomy'     => 'product_cat',
+						'hierarchical' => true,
+						'title_li'     => '',
+					]);
+					?>
+				</ul>
+			</nav>
+			<h4><?php _e('Brands','sixstar'); ?></h4>
+			<?php echo do_shortcode('[facetwp facet="brand"]'); ?>
+			<h4><?php _e('Price','sixstar'); ?></h4>
+			<?php echo do_shortcode('[facetwp facet="price"]'); ?>
+		</div>
 	</div>
 	<div class="shop-page-products">
 		<!-- ARCHIVE PRODUCT -->

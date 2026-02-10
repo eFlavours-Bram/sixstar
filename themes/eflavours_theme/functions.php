@@ -117,6 +117,21 @@ if (!function_exists('eflavours_theme_setup')) :
 endif;
 add_action('after_setup_theme', 'eflavours_theme_setup');
 
+/** PERFORMANCE DISABLES */
+add_filter('wpml_show_notice', '__return_false');
+add_filter('wpml_admin_show_language_switcher_notice', '__return_false');
+add_filter('wpml_hide_upgrade_notice', '__return_true');
+add_filter('wpml_st_load_string_package', '__return_false' );
+add_filter('woocommerce_admin_disabled', '__return_true' );
+add_filter( 'woocommerce_cart_hash', '__return_false' );
+add_filter( 'woocommerce_cart_fragments', '__return_empty_array' );
+add_filter('action_scheduler_enable_logging', '__return_false' );
+add_filter('wpseo_indexing_enabled', '__return_false');
+add_action('admin_head', function() {
+    remove_all_actions('admin_notices');
+    remove_all_actions('all_admin_notices');
+});
+
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.
  *
@@ -136,7 +151,7 @@ add_action('after_setup_theme', 'eflavours_theme_content_width', 0);
  */
 function eflavours_theme_scripts()
 {
-	wp_enqueue_style('_themename-stylesheet', get_template_directory_uri() . '/dist/css/app.css', array(), '1.0.1', 'all');
+	wp_enqueue_style('_themename-stylesheet', get_template_directory_uri() . '/dist/css/app.css', array(), '1.0.2', 'all');
 
 	wp_register_script('_themename-scripts', get_template_directory_uri() . '/dist/js/app.js', array("jquery"), '1.0.0', true);
 	wp_localize_script('_themename-scripts', 'ajax_object', array('ajax_url' => admin_url('admin-ajax.php')));
@@ -400,36 +415,29 @@ if (function_exists('acf_add_options_page')) {
 	acf_add_options_page();
 }
 
-function filter_terms_by_cpt($taxonomy, $post_types=array() ){
-    global $wpdb;
+function filter_terms_by_cpt($taxonomy, $post_types=array()) {
+    $cache_key = 'filter_terms_' . md5($taxonomy . serialize($post_types));
+    $terms = get_transient($cache_key);
+    if ($terms !== false) return $terms;
 
-    $post_types=(array) $post_types;
-    $cachekey = 'wpse_terms'.md5($taxonomy.serialize($post_types));
-    $results = wp_cache_get($cachekey, 'termsbycpt');
+    $args = array(
+        'post_type'      => $post_types,
+        'posts_per_page' => -1,
+        'fields'         => 'ids',
+        'no_found_rows'  => true
+    );
+    $posts = get_posts($args);
 
-    if ( false === $results ) {
-       $where =" WHERE 1=1";
-       if( !empty($post_types) ){
-            $post_types_str = implode(',',$post_types);
-            $where.= $wpdb->prepare(" AND p.post_type IN(%s)", $post_types_str);
-       }
+    if (empty($posts)) return array();
 
-       $where .= $wpdb->prepare(" AND tt.taxonomy = %s",$taxonomy);
+    $terms = get_terms(array(
+        'taxonomy'   => $taxonomy,
+        'hide_empty' => true,
+        'object_ids' => $posts
+    ));
 
-       $query = "
-          SELECT t.*, COUNT(*) 
-          FROM $wpdb->terms AS t 
-          INNER JOIN $wpdb->term_taxonomy AS tt ON t.term_id = tt.term_id 
-          INNER JOIN $wpdb->term_relationships AS r ON r.term_taxonomy_id = tt.term_taxonomy_id 
-          INNER JOIN $wpdb->posts AS p ON p.ID = r.object_id 
-          $where
-          GROUP BY t.term_id";
-
-       $results = $wpdb->get_results( $query );
-       wp_cache_set( $cachekey, $results, 'termsbycpt', 3600);
-    }        
-
-    return $results;
+    set_transient($cache_key, $terms, HOUR_IN_SECONDS);
+    return $terms;
 }
 
 function get_category_filter($catid)
@@ -473,129 +481,135 @@ function sixstar_get_availability_text( $availability, $product ) {
 	return $availability;
 }
 
-//Part finder filter
-add_action("wp_ajax_nopriv_filter_parts_brands", "filter_parts_brands");
-add_action("wp_ajax_filter_parts_brands", "filter_parts_brands");
+add_action('rest_api_init', function () {
+    register_rest_route('sixstar/v1', '/filter-parts', array(
+        'methods'  => 'POST',
+        'callback' => 'sixstar_filter_parts_rest',
+        'permission_callback' => '__return_true' // public endpoint
+    ));
+});
 
-function filter_parts_brands()
-{
-	$brands = $_POST['brands'];
-	$response['types'] = [];
-	$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(
-		'relation' => 'AND',
-		array(
-			'taxonomy' => 'brands',
-			'field' => 'slug',
-			'terms' => $brands
-		)
-	), 'posts_per_page' => -1, 'orderby'  => 'name', 'order' => 'asc'));
-	if ( $query->have_posts() ) {
-		while ( $query->have_posts() ) {
-			$query->the_post();
-			$terms = wp_get_post_terms(get_the_ID(), 'type');
-			foreach ($terms as $term) {
-				$term_slug = $term->slug;
-				if (!in_array($term_slug, $response['types'])) {
-					$response['types'][$term->slug] = $term->name;
-				}	
-			}
-		}
-	}
-	$response = json_encode($response);
-	echo $response;
-	exit;
-}
+function sixstar_filter_parts_rest(WP_REST_Request $request) {
 
-add_action("wp_ajax_nopriv_filter_parts_types", "filter_parts_types");
-add_action("wp_ajax_filter_parts_types", "filter_parts_types");
+    $brands = (array) $request->get_param('brands');
+    $types  = (array) $request->get_param('types');
+    $years  = (array) $request->get_param('years');
 
-function filter_parts_types()
-{
-	$brands = $_POST['brands'];
-	$types = $_POST['types'];
+    $cache_key = 'rest_parts_' . md5(wp_json_encode([$brands,$types,$years]));
+    $cached = get_transient($cache_key);
+    if ($cached !== false) {
+        return $cached;
+    }
 
-	$response['years'] = [];
-	$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(
-		'relation' => 'AND',
-		array(
-			'taxonomy' => 'brands',
-			'field' => 'slug',
-			'terms' => $brands
-		),
-		array(
-			'taxonomy' => 'type',
-			'field' => 'slug',
-			'terms' => $types
-		)
-		
-	), 'posts_per_page' => -1, 'orderby'  => 'name'));
-	if ( $query->have_posts() ) {
-		while ( $query->have_posts() ) {
-			$query->the_post();
-			$terms = wp_get_post_terms(get_the_ID(), 'bouwjaar');
-			foreach ($terms as $term) {
-				$term_slug = $term->slug;
-				if (!in_array($term_slug, $response['years'])) {
-					$response['years'][$term->slug] = $term->name;
-				}	
-			}
-		}
-	}
-	$response = json_encode($response);
-	echo $response;
-	exit;
-}
+    // ---------------------------
+    // 1. TYPES (filter by brands)
+    // ---------------------------
+    $types_result = array();
+    if (!empty($brands)) {
+        $args = array(
+            'post_type'      => 'motorcycle',
+            'posts_per_page' => -1,
+            'fields'         => 'ids',
+            'tax_query'      => array(
+                array(
+                    'taxonomy' => 'brands',
+                    'field'    => 'slug',
+                    'terms'    => $brands
+                )
+            ),
+            'no_found_rows'  => true
+        );
+        $q = new WP_Query($args);
+        foreach ($q->posts as $id) {
+            foreach (wp_get_post_terms($id, 'type') as $t) {
+                $types_result[$t->slug] = $t->name;
+            }
+        }
+    }
 
-add_action("wp_ajax_nopriv_filter_parts_years", "filter_parts_years");
-add_action("wp_ajax_filter_parts_years", "filter_parts_years");
+    // ---------------------------
+    // 2. YEARS (filter by brands + types)
+    // ---------------------------
+    $years_result = array();
+    if (!empty($brands) && !empty($types)) {
+        $args = array(
+            'post_type'      => 'motorcycle',
+            'posts_per_page' => -1,
+            'fields'         => 'ids',
+            'tax_query'      => array(
+                'relation' => 'AND',
+                array(
+                    'taxonomy' => 'brands',
+                    'field'    => 'slug',
+                    'terms'    => $brands
+                ),
+                array(
+                    'taxonomy' => 'type',
+                    'field'    => 'slug',
+                    'terms'    => $types
+                )
+            ),
+            'no_found_rows'  => true
+        );
+        $q = new WP_Query($args);
+        foreach ($q->posts as $id) {
+            foreach (wp_get_post_terms($id, 'bouwjaar') as $t) {
+                $years_result[$t->slug] = $t->name;
+            }
+        }
+    }
 
-function filter_parts_years()
-{
-	$brands = $_POST['brands'];
-	$types = $_POST['types'];
-	$years = $_POST['years'];
+    // ---------------------------
+    // 3. FINAL LINK
+    // ---------------------------
+    $final_link = '';
+    if (!empty($brands) && !empty($types) && !empty($years)) {
+        $args = array(
+            'post_type'      => 'motorcycle',
+            'posts_per_page' => 1,
+            'fields'         => 'ids',
+            'tax_query'      => array(
+                'relation' => 'AND',
+                array(
+                    'taxonomy' => 'brands',
+                    'field'    => 'slug',
+                    'terms'    => $brands
+                ),
+                array(
+                    'taxonomy' => 'type',
+                    'field'    => 'slug',
+                    'terms'    => $types
+                ),
+                array(
+                    'taxonomy' => 'bouwjaar',
+                    'field'    => 'slug',
+                    'terms'    => $years
+                )
+            ),
+            'no_found_rows' => true
+        );
+        $q = new WP_Query($args);
 
-	filter_parts($brands, $types, $years);
-	wp_die();
-}
+        if ($q->have_posts()) {
+            $id = $q->posts[0];
+            $final_link = get_term_link(
+                sanitize_title(get_the_title($id)) . "-$id",
+                'partsfinder'
+            );
+        } else {
+            $final_link = "No motorcycles found";
+        }
+    }
 
-function filter_parts($brands, $types, $years)
-{
-	$type_array = $year_array = array();
-	$motorcycle = 0;
-	if ($types != "" ) {
-		$type_array = array(
-			'taxonomy' => 'type',
-			'field' => 'slug',
-			'terms' => $types
-		);
-	}
-	if ($years != "" ) {
-		$year_array = array(
-			'taxonomy' => 'bouwjaar',
-			'field' => 'slug',
-			'terms' => $years
-		);
-	}
-	$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(
-		'relation' => 'AND',
-		array(
-			'taxonomy' => 'brands',
-			'field' => 'slug',
-			'terms' => $brands
-		),
-		$type_array,
-		$year_array
-	), 'posts_per_page' => -1));
-	if ( $query->have_posts() ) {
-		while ( $query->have_posts() ) {
-			$query->the_post();
-			$motorcycle = get_the_ID();
-			break;
-		}
-	}	
-	$response = ($motorcycle) ? get_term_link(sanitize_title(get_the_title($motorcycle)).'_'.$motorcycle,'partsfinder') : __('No motorcycles found');
-	echo $response;
+    $response = array(
+        'types' => $types_result,
+        'years' => $years_result,
+        'link'  => $final_link
+    );
+
+    set_transient($cache_key, $response, 10 * MINUTE_IN_SECONDS);
+
+    return $response;
 }
 
 function create_moto_term($post_id) {
@@ -612,73 +626,72 @@ function create_moto_term($post_id) {
 	}
 }
 
-add_action( 'save_post', 'set_tax_partsfinder', 10,3 );
- 
-function set_tax_partsfinder( $post_id, $post, $update ) {
-    if ( 'product' == $post->post_type ) {
-		$terms = wp_get_post_terms($post_id, 'partsfinder');
-		if ($terms) :
-			foreach ($terms as $term) {
-				wp_remove_object_terms( $post_id, $term->term_id, 'partsfinder' );
-			}
-		endif;
-		$related_motos = get_field('product_related_motorcycle', $post_id);
-		if ($related_motos) :
-			foreach ($related_motos as $moto) {
-				create_moto_term($moto);
-				wp_set_object_terms( $post_id, sanitize_title(get_the_title($moto)).'_'.$moto, 'partsfinder', true );
-			}
-		endif;
-	}
-	if ( 'motorcycle' == $post->post_type ) {
-		//create_moto_term($post_id);
-	}
-}
+function set_tax_partsfinder_optimized($post_id, $post, $update) {
+    if ('product' !== $post->post_type) return;
 
-function show_editor_message($messages)
-{
-    global $post;
-	if ( 'motorcycle' == $post->post_type ) {
-		$update = FALSE;
-		$brands = wp_get_post_terms($post->ID, 'brands', array('fields' => 'ids'));
-		$type = wp_get_post_terms($post->ID, 'type', array('fields' => 'ids'));
-		$bouwjaar = wp_get_post_terms($post->ID, 'bouwjaar', array('fields' => 'ids'));
-		$args = array(
-			'post_type' => 'motorcycle',
-			'post_status' => array('publish', 'pending', 'draft', 'auto-draft', 'future', 'private', 'inherit'),
-			'tax_query' => array(
-				'relation' => 'AND',
-				array(
-					'taxonomy' => 'brands',
-					'terms'    => $brands,
-				),
-				array(
-					'taxonomy' => 'type',
-					'terms'    => $type
-				), 
-				array(
-					'taxonomy' => 'bouwjaar',
-					'terms'    => $bouwjaar,
-				),                                                          
-			),
-		);
-		$query = new WP_Query( $args );
-		if ($query->found_posts > 1) {
-			$update = TRUE;
-		}
-		wp_reset_postdata();
-		if ($update) {
-			$error_message = 'There is already a Motorcycle with the same Brand, Type and Construction Year';
-			add_settings_error('duplicate_motorcycle', '', $error_message, 'error');
-			settings_errors( 'duplicate_motorcycle' );
-			$post->post_status = 'trash';
-			wp_update_post($post);
-			return;
-		}
-		return $messages;
-	}
+    $related_motos = get_field('product_related_motorcycle', $post_id);
+    if (empty($related_motos)) return;
+
+    // Get current terms
+    $current_terms = wp_get_post_terms($post_id, 'partsfinder', array('fields' => 'slugs'));
+    $new_terms = [];
+
+    foreach ($related_motos as $moto_id) {
+        $slug = sanitize_title(get_the_title($moto_id)) . '-' . $moto_id;
+        $new_terms[] = $slug;
+
+        if (!term_exists($slug, 'partsfinder')) {
+            wp_insert_term(get_the_title($moto_id), 'partsfinder', ['slug' => $slug]);
+        }
+    }
+
+    // Only update if terms changed
+    if (array_diff($current_terms, $new_terms) || array_diff($new_terms, $current_terms)) {
+        wp_set_object_terms($post_id, $new_terms, 'partsfinder');
+    }
 }
-add_action('post_updated_messages', 'show_editor_message');
+add_action('save_post', 'set_tax_partsfinder_optimized', 10, 3);
+
+function show_editor_message_optimized($messages) {
+    global $post;
+    if ('motorcycle' !== $post->post_type) return $messages;
+
+    $brands = wp_get_post_terms($post->ID, 'brands', ['fields' => 'ids']);
+    $types  = wp_get_post_terms($post->ID, 'type', ['fields' => 'ids']);
+    $years  = wp_get_post_terms($post->ID, 'bouwjaar', ['fields' => 'ids']);
+
+    if (empty($brands) || empty($types) || empty($years)) return $messages;
+
+    $args = [
+        'post_type'      => 'motorcycle',
+        'post_status'    => ['publish', 'draft', 'pending'],
+        'fields'         => 'ids', // lightweight
+        'posts_per_page' => 2,     // stop after 2 posts
+        'tax_query'      => [
+            'relation' => 'AND',
+            ['taxonomy' => 'brands',   'terms' => $brands],
+            ['taxonomy' => 'type',     'terms' => $types],
+            ['taxonomy' => 'bouwjaar', 'terms' => $years],
+        ],
+        'exclude' => [$post->ID],
+    ];
+
+    $query = new WP_Query($args);
+    if ($query->have_posts()) {
+        add_settings_error(
+            'duplicate_motorcycle',
+            '',
+            'There is already a Motorcycle with the same Brand, Type and Construction Year',
+            'error'
+        );
+        settings_errors('duplicate_motorcycle');
+        // Optionally: set status to draft instead of trash
+        wp_update_post(['ID' => $post->ID, 'post_status' => 'draft']);
+    }
+    wp_reset_postdata();
+    return $messages;
+}
+add_action('post_updated_messages', 'show_editor_message_optimized');
 
 
 //show only free shipping
@@ -713,3 +726,7 @@ function product_tax( $query ) {
   
 }
 add_action( 'pre_get_posts', 'product_tax', 1 );
+
+add_filter( 'facetwp_indexer_post_types', function( $post_types ) {
+    return array( 'product', 'product_variation' );
+});
