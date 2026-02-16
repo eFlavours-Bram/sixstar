@@ -273,6 +273,14 @@ ul.woocommerce-order-overview.woocommerce-thankyou-order-details {
   }
 } 
 
+.woo-variation-swatches ul.variations>li {
+    margin-top:25px !important;
+    &:before {
+      top: -20px;
+      left: 4px;
+    } 
+}
+
 .cart_item .product-thumbnail {
   border: 1px solid rgb(27 31 35 / 15%);
 }
