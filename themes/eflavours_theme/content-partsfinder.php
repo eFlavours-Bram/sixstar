@@ -1,4 +1,4 @@
-<?php 
+<?php
 $moto=0;
 if (is_tax('partsfinder')) {
 	$tax = get_queried_object();
@@ -23,16 +23,15 @@ $syear = ($moto) ? wp_get_post_terms($moto,'bouwjaar') : array();
 					<?php endforeach; ?>
 				</select>
 			</div>
-			<div class="filter-types" id="types">
+			<div class="filter-types">
 				<?php if ($sbrand) : 
 				$types = [];
-				$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array(array('taxonomy' => 'brands', 'terms' => $sbrand[0]->term_id)), 'posts_per_page' => -1));
-				if ( $query->have_posts() ) {
-					while ( $query->have_posts() ) {
-						$query->the_post();
-						$terms = wp_get_post_terms(get_the_ID(), 'type');
+				$query = new WP_Query(array('post_type' => 'motorcycle', 'fields' => 'ids', 'tax_query' => array(array('taxonomy' => 'brands', 'terms' => $sbrand[0]->term_id)), 'posts_per_page' => -1));
+				if ( !empty($query->posts) ) {
+					foreach ( $query->posts as $post_id ) { // loop directly over IDs
+						$terms = wp_get_post_terms($post_id, 'type');
 						foreach ($terms as $term) {
-							$types[$term->term_id] = $term;
+							$years[$term->term_id] = $term;
 						}
 					}
 				}
@@ -44,14 +43,13 @@ $syear = ($moto) ? wp_get_post_terms($moto,'bouwjaar') : array();
 				</select>
 			<?php } endif; wp_reset_postdata(); ?>
 			</div>
-			<div class="filter-years" id="years">
+			<div class="filter-years">
 			<?php if ($stype) : 
 				$years = [];
-				$query = new WP_Query(array('post_type' => 'motorcycle', 'tax_query' => array('relation' => 'AND', array('taxonomy' => 'brands', 'terms' => $sbrand[0]->term_id), array('taxonomy' => 'type', 'terms' => $stype[0]->term_id)), 'posts_per_page' => -1));
-				if ( $query->have_posts() ) {
-					while ( $query->have_posts() ) {
-						$query->the_post();
-						$terms = wp_get_post_terms(get_the_ID(), 'bouwjaar');
+				$query = new WP_Query(array('post_type' => 'motorcycle', 'fields' => 'ids', 'tax_query' => array('relation' => 'AND', array('taxonomy' => 'brands', 'terms' => $sbrand[0]->term_id), array('taxonomy' => 'type', 'terms' => $stype[0]->term_id)), 'posts_per_page' => -1));
+				if ( !empty($query->posts) ) {
+					foreach ( $query->posts as $post_id ) { // loop directly over IDs
+						$terms = wp_get_post_terms($post_id, 'bouwjaar');
 						foreach ($terms as $term) {
 							$years[$term->term_id] = $term;
 						}

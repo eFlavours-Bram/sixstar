@@ -16,6 +16,15 @@ import { elementScrollIntoView } from "seamless-scroll-polyfill";
 //   );
 // });
 
+function debounce(fn, delay) {
+  let timer = null;
+  return function () {
+    clearTimeout(timer);
+    const context = this;
+    const args = arguments;
+    timer = setTimeout(() => fn.apply(context, args), delay);
+  };
+}
 
 $(document).ready(function () {
   $(function () {
@@ -27,9 +36,19 @@ $(document).ready(function () {
     $("#mobile-menu").toggleClass("open");
   });
 
+  $("#filter-toggle").click(function (e) {
+     e.preventDefault();
+    $("body").toggleClass("filters-open");
+  });
+
+  $('.side-menu-filter .filter-close').on('click', function () {
+      $('body').removeClass('filters-open');
+  });   
+
   $("#search-icon-mobile").click(function () {
     $("#searchbar-mobile").toggleClass("open");
   });
+
   $(".cross-img").click(function () {
     $(".mini-popup").toggleClass("close");
     Cookies.set("mini_banner", "true");
@@ -48,7 +67,58 @@ $(document).ready(function () {
   $(".size_modal_close").click(function () {
     $(".modal").removeClass("bg-active");
   });
+
+  const $menu = $('nav.product-category-menu');
+  if (!$menu.length) return;
+
+  $menu.find('li').each(function () {
+      const $li = $(this);
+      const $children = $li.children('ul.children');
+      if (!$children.length) return;
+
+      const $link = $li.children('a');
+
+      // Voeg chevron buiten link
+      const $chevron = $('<span class="chevron"></span>');
+      $link.after($chevron); // naast link, niet erin
+
+      // Init: open current-cat path
+      if (
+          $li.hasClass('current-cat') ||
+          $li.hasClass('current-cat-parent') ||
+          $li.hasClass('current-cat-ancestor')
+      ) {
+          $li.addClass('open');
+      }
+
+      // Toggle submenu bij chevron click
+      $chevron.on('click', function (e) {
+          e.stopPropagation(); // link niet triggeren
+          $li.toggleClass('open');
+      });
+  });
+
 });
+
+$(document).on('click', 'body.filters-open::before', function () {
+    $('body').removeClass('filters-open');
+});
+
+$(document).on('keydown', function (e) {
+    if (e.key === 'Escape') {
+        $('body').removeClass('filters-open');
+    }
+}); 
+
+$(document).on('click', function (e) {
+    if (
+        $('body').hasClass('filters-open') &&
+        !$(e.target).closest('.side-menu-filter, .open-filters').length
+    ) {
+        $('body').removeClass('filters-open');
+    }
+});
+
 
 $(document).ready(function () {
   //slider
@@ -117,96 +187,100 @@ $(document).ready(function () {
   });
 });
 
-$("#brands").change(function () {
-  var brands = $("#brands").val();
-  var types = $("#types select").val();
-  var years = $("#years select").val();
-  //console.table(subjects, types);
-
-  var data = {
-    action: "filter_parts_brands",
-    brands: brands,
-    types: types,
-    years,
-    years,
-  };
-  $.ajax({
-    url: ajax_object.ajax_url,
-    dataType: "json",
-    data: data,
-    type: "POST",
-    success: function (data) {
-      //console.table(data.types);
-      var types =
-        '<select name="types" id="types"><option value="">All Types</option>';
-      for (let type in data.types) {
-        types += `<option value="${type}">${data.types[type]}</option>`;
-      }
-      types += "</select>";
-      document.querySelector(".filter-types").innerHTML = types;
-      document.querySelector(".filter-years").innerHTML = "";
+/**************************************************************
+ * Utility: call REST endpoint
+ *************************************************************/
+function fetchMotorData(params, callback) {
+  fetch(`/wp-json/sixstar/v1/filter-parts`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
     },
-  });
-});
+    body: JSON.stringify(params)
+  })
+    .then((res) => res.json())
+    .then((data) => callback(data))
+    .catch((err) => console.error("REST ERROR:", err));
+}
 
-$("#types").change(function () {
-  var brands = $("#brands").val();
-  var types = $("#types select").val();
-  var years = $("#years select").val();
-  //console.table(subjects, types);
+/**************************************************************
+ * BRAND CHANGED → Get Types
+ *************************************************************/
+$(document).on(
+  "change",
+  "#brands",
+  debounce(function () {
+    const brands = $("#brands").val();
 
-  var data = {
-    action: "filter_parts_types",
-    brands: brands,
-    types: types,
-    years,
-    years,
-  };
-  $.ajax({
-    url: ajax_object.ajax_url,
-    data: data,
-    dataType: "json",
-    type: "POST",
-    success: function (data) {
-      //console.table(data.years);
-      var years =
-        '<select name="years" id="years"><option value="">All Years</option>';
-      for (let year in data.years) {
-        years += `<option value="${year}">${data.years[year]}</option>`;
+    fetchMotorData(
+      { brands },
+      function (data) {
+        // Build TYPES dropdown
+        let html =
+          `<select id="types" name="types"><option value="">All Types</option>`;
+        for (const slug in data.types) {
+          html += `<option value="${slug}">${data.types[slug]}</option>`;
+        }
+        html += `</select>`;
+
+        document.querySelector(".filter-types").innerHTML = html;
+
+        // Reset years
+        document.querySelector(".filter-years").innerHTML = "";
       }
-      years += "</select>";
-      document.querySelector(".filter-years").innerHTML = years;
-    },
-  });
-});
+    );
+  }, 300)
+);
 
-$("#years").change(function () {
-  var brands = $("#brands").val();
-  var types = $("#types select").val();
-  var years = $("#years select").val();
-  $('.parts-finder-content').addClass('loading-background');
+/**************************************************************
+ * TYPE CHANGED → Get Years
+ *************************************************************/
+$(document).on(
+  "change",
+  "#types",
+  debounce(function () {
+    const brands = $("#brands").val();
+    const types = $("#types").val();
 
-  var data = {
-    action: "filter_parts_years",
-    brands: brands,
-    types: types,
-    years,
-    years,
-  };
-  $.ajax({
-    url: ajax_object.ajax_url,
-    data: data,
-    type: "POST",
-    success: function (data) {
-      if (data) {
-        window.location.href = data;
+    fetchMotorData(
+      { brands, types },
+      function (data) {
+        // Build YEARS dropdown
+        let html =
+          `<select id="years" name="years"><option value="">All Years</option>`;
+        for (const slug in data.years) {
+          html += `<option value="${slug}">${data.years[slug]}</option>`;
+        }
+        html += `</select>`;
+
+        document.querySelector(".filter-years").innerHTML = html;
       }
-      if (data.indexOf("https://") >= 0) {
-        window.location.href = data;
-      } else {
-        alert(data);
-      }
-    },
-  });
-});
+    );
+  }, 300)
+);
 
+/**************************************************************
+ * YEAR CHANGED → Final Redirect URL
+ *************************************************************/
+$(document).on(
+  "change",
+  "#years",
+  debounce(function () {
+    const brands = $("#brands").val();
+    const types = $("#types").val();
+    const years = $("#years").val();
+
+    $(".parts-finder-content").addClass("loading-background");
+
+    fetchMotorData(
+      { brands, types, years },
+      function (data) {
+        if (data && data.link) {
+          window.location.href = data.link;
+        } else {
+          alert("No result URL returned.");
+        }
+      }
+    );
+  }, 300)
+);
