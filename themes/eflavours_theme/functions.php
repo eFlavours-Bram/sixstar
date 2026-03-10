@@ -151,9 +151,9 @@ add_action('after_setup_theme', 'eflavours_theme_content_width', 0);
  */
 function eflavours_theme_scripts()
 {
-	wp_enqueue_style('_themename-stylesheet', get_template_directory_uri() . '/dist/css/app.css', array(), '1.0.3', 'all');
+	wp_enqueue_style('_themename-stylesheet', get_template_directory_uri() . '/dist/css/app.css', array(), '1.1.0', 'all');
 
-	wp_register_script('_themename-scripts', get_template_directory_uri() . '/dist/js/app.js', array("jquery"), '1.0.3', true);
+	wp_register_script('_themename-scripts', get_template_directory_uri() . '/dist/js/app.js', array("jquery"), '1.1.0', true);
 	wp_localize_script('_themename-scripts', 'ajax_object', array('ajax_url' => admin_url('admin-ajax.php')));
 	wp_enqueue_script('_themename-scripts');
     if ( ! is_user_logged_in() ) {
@@ -626,31 +626,76 @@ function create_moto_term($post_id) {
 	}
 }
 
-function set_tax_partsfinder_optimized($post_id, $post, $update) {
+function schedule_partsfinder_update($post_id, $post, $update) {
     if ('product' !== $post->post_type) return;
 
+    // Skip WPML translations
+    if ( function_exists('wpml_get_original_element') && wpml_get_original_element($post_id) ) {
+        return;
+    }
+
+    // Schedule async job if not already scheduled
+    if ( ! as_next_scheduled_action('update_partsfinder_terms', [$post_id]) ) {
+        as_schedule_single_action(time(), 'update_partsfinder_terms', [$post_id]);
+    }
+}
+add_action('save_post', 'schedule_partsfinder_update', 10, 3);
+
+function async_update_partsfinder_terms($post_id) {
     $related_motos = get_field('product_related_motorcycle', $post_id);
     if (empty($related_motos)) return;
 
-    // Get current terms
-    $current_terms = wp_get_post_terms($post_id, 'partsfinder', array('fields' => 'slugs'));
+    global $wpdb;
+
     $new_terms = [];
+    $slug_to_name = [];
 
     foreach ($related_motos as $moto_id) {
         $slug = sanitize_title(get_the_title($moto_id)) . '-' . $moto_id;
         $new_terms[] = $slug;
+        $slug_to_name[$slug] = get_the_title($moto_id);
+    }
 
-        if (!term_exists($slug, 'partsfinder')) {
-            wp_insert_term(get_the_title($moto_id), 'partsfinder', ['slug' => $slug]);
+    $placeholders = implode(',', array_fill(0, count($slug_to_name), '%s'));
+    $existing_slugs = $wpdb->get_col(
+        $wpdb->prepare(
+            "SELECT slug FROM {$wpdb->terms} WHERE slug IN ($placeholders)",
+            ...array_keys($slug_to_name)
+        )
+    );
+
+    $terms_to_create = array_diff(array_keys($slug_to_name), $existing_slugs);
+    $term_ids_to_create = [];
+
+    if (!empty($terms_to_create)) {
+        $insert_values = [];
+        foreach ($terms_to_create as $slug) {
+            $insert_values[] = $wpdb->prepare("(%s,%s,0)", $slug_to_name[$slug], $slug);
+        }
+        $sql = "INSERT INTO {$wpdb->terms} (name, slug, term_group) VALUES " . implode(',', $insert_values);
+        $wpdb->query($sql);
+
+        $term_ids = $wpdb->get_col(
+            "SELECT term_id FROM {$wpdb->terms} WHERE slug IN ('" . implode("','", $terms_to_create) . "')"
+        );
+
+        $taxonomy_values = [];
+        foreach ($term_ids as $term_id) {
+            $taxonomy_values[] = $wpdb->prepare("(%d,%s,'',0,0)", $term_id, 'partsfinder');
+        }
+
+        if (!empty($taxonomy_values)) {
+            $sql = "INSERT INTO {$wpdb->term_taxonomy} (term_id, taxonomy, description, parent, count) VALUES " . implode(',', $taxonomy_values);
+            $wpdb->query($sql);
         }
     }
 
-    // Only update if terms changed
-    if (array_diff($current_terms, $new_terms) || array_diff($new_terms, $current_terms)) {
+    $current_terms = wp_get_post_terms($post_id, 'partsfinder', ['fields' => 'slugs']);
+    if ( array_diff($current_terms, $new_terms) || array_diff($new_terms, $current_terms) ) {
         wp_set_object_terms($post_id, $new_terms, 'partsfinder');
     }
 }
-add_action('save_post', 'set_tax_partsfinder_optimized', 10, 3);
+add_action('update_partsfinder_terms', 'async_update_partsfinder_terms');
 
 function show_editor_message_optimized($messages) {
     global $post;

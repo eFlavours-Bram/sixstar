@@ -7,7 +7,7 @@ get_header(); ?>
 </section>
 <section class="wrap">
   <div class="headers">
-    <h3>Brands</h3>
+    <h3><?php _e('Brands','sixstar'); ?></h3>
   </div>
   <div class="product-categories">
     <!-- exemple Category KAART -->

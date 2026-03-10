@@ -40,31 +40,38 @@
 	<header class="header">
 		<div class="header-top">
 			<div class="wrap">
-				<?php echo the_custom_logo(); ?>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo-cont" rel="home" aria-current="page">
+					<img src="<?php echo esc_url( get_template_directory_uri() . '/dist/img/sixstar.svg' ); ?>" alt="Sixstar Racing" class="custom-logo" decoding="async">
+				</a>
 				<div class="right">
-					<div class="icon-cont">
-						<div class="search-container">
-							<?php aws_get_search_form(true); ?>
-						</div>
-						<a class="search-btn">
-							<img src="<?php echo get_template_directory_uri(); ?>/dist/img/search-button.svg" alt="">
-						</a>
+					<div class="right-top">
+<?php wp_nav_menu(array('theme_location' => 'header-menu', 'menu_class' => 'header-top-menu hide-tot-tablet', 'container' => false));  ?>
 					</div>
-					<?php if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_option('active_plugins')))) {
-						$count = WC()->cart->cart_contents_count; ?>
-						<a class="winkel-btn" href="<?php echo wc_get_cart_url() ?>" title="<?php _e('View your shopping cart'); ?>">
-							<?php if($count > 0): ?>
-							<span class="item-count"><?php echo esc_html($count);?></span>
-							<?php endif; ?>
-							<img src="<?php echo get_template_directory_uri(); ?>/dist/img/winkel-bag.svg" alt="#" />
-						</a>
-					<?php } ?>
-					<?php wp_nav_menu(array('theme_location' => 'header-menu', 'menu_class' => 'header-top-menu hide-tot-tablet', 'container' => false));  ?>
-					<div class="hamburger hide-vanaf-tablet">
-						<span class="burger"></span>
-						<span class="burger"></span>
-						<span class="burger"></span>
-						<span class="burger"></span>
+					<div class="right-bottom">
+						<div class="icon-cont">
+							<div class="search-container">
+								<?php aws_get_search_form(true); ?>
+							</div>
+							<a class="search-btn">
+								<img src="<?php echo get_template_directory_uri(); ?>/dist/img/search-button.svg" alt="">
+							</a>
+						</div>
+						<?php if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_option('active_plugins')))) {
+							$count = WC()->cart->cart_contents_count; ?>
+							<a class="winkel-btn" href="<?php echo wc_get_cart_url() ?>" title="<?php _e('View your shopping cart'); ?>">
+								<?php if($count > 0): ?>
+								<span class="item-count"><?php echo esc_html($count);?></span>
+								<?php endif; ?>
+								<img src="<?php echo get_template_directory_uri(); ?>/dist/img/winkel-bag.svg" alt="#" />
+							</a>
+						<?php } ?>
+						
+						<div class="hamburger hide-vanaf-tablet">
+							<span class="burger"></span>
+							<span class="burger"></span>
+							<span class="burger"></span>
+							<span class="burger"></span>
+						</div>
 					</div>
 				</div>
 				<nav id="mobile-menu">

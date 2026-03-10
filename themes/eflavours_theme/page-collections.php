@@ -7,7 +7,7 @@ get_header(); ?>
 </section>
 <section>
   <div class="headers">
-    <h3>Our collections</h3>
+    <h3><?php _e('Our collections','sixstar'); ?></h3>
   </div>
 
   <div class="banners">
