@@ -11,7 +11,7 @@
 <section class="wrap">
 	<div class="headers">
 		<?php if (apply_filters('woocommerce_show_page_title', true)) : ?>
-			<h3><?php _e('Partsfinder'); ?></h3>
+			<h3><?php _e('Partsfinder', 'sixstar'); ?></h3>
 		<?php endif; ?>
 	</div>
 </section>
