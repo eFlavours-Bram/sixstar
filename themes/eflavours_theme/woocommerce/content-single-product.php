@@ -94,7 +94,7 @@ if ( post_password_required() ) {
     </div>
     <div class="right">
     <?php if(get_field('show_size_guide')): ?>
-      <p class="product-detail-header">Size Guide</p>
+      <p class="product-detail-header"><?php _e('Size Guide','sixstar'); ?></p>
       <img class="size_modal_btn" src="<?php echo the_field('image_size_guide') ?>" alt="" />
     <?php endif; ?>
       <?php echo get_field('right_shipping', 'options') ?>
